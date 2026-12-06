@@ -1,0 +1,47 @@
+name: Isolated IdeaMiner smoke test
+on:
+  push:
+    branches: [lab/upstream-deployment-smoke]
+    paths: ['.github/workflows/upstream-smoke.yml']
+permissions: {}
+jobs:
+  ideaminer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Build public upstream in isolated container
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          cat > Dockerfile <<'EOF'
+          FROM node:22-bookworm
+          RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv curl git && rm -rf /var/lib/apt/lists/*
+          RUN git clone --depth 1 https://github.com/dykuang/idea-manager.git /opt/app
+          WORKDIR /opt/app
+          RUN git rev-parse HEAD
+          RUN python3 -m venv /opt/venv && /opt/venv/bin/pip install -r backend/requirements.txt
+          RUN npm ci && npm run build
+          ENV PATH="/opt/venv/bin:$PATH" IDEAMINER_DB="/tmp/ideaminer-smoke.db" BROWSER="/bin/true"
+          RUN chown -R node:node /opt/app
+          USER node
+          EOF
+          docker build --tag idea-miner-smoke .
+      - name: Run isolated localhost smoke test
+        shell: bash
+        run: |
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --memory 2g --cpus 2 idea-miner-smoke bash -lc '
+            set -eu
+            python launcher.py > /tmp/launch.log 2>&1 &
+            pid=$!
+            trap "kill $pid 2>/dev/null || true; cat /tmp/launch.log" EXIT
+            for i in $(seq 1 45); do
+              if curl -fsS http://127.0.0.1:8000/api/health && { curl -fsS http://127.0.0.1:8000/ > /tmp/ui.html || curl -fsS http://127.0.0.1:5173/ > /tmp/ui.html; }; then
+                test -s /tmp/ui.html
+                echo "API and HTTP page responded"
+                exit 0
+              fi
+              sleep 2
+            done
+            exit 1
+          '

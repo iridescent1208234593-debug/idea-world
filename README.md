@@ -6,10 +6,15 @@ An idea incubator for open collaboration, technical experiments, and playable pr
 
 ## 项目愿景 / Vision
 
+把想法视为可版本化、分叉、合并和复用的资源，允许不同贡献者自主维护与发展点子，而不是由单一团队分配全部任务。
+
 让想法从记录、讨论、验证逐步走向可复用的原型。欢迎开发者贡献创意、代码、设计与研究成果，允许 AI 辅助开发，不限定技术栈或游戏引擎。
 
 ## 创意基底 / Idea Atlas
 
+- [Git 式创意协作协议 v0.1](docs/idea-collaboration-protocol.md)
+- [创意发现与贡献原型](prototypes/idea-discovery/index.html)：下载后在浏览器打开，支持关键词检索及贡献提案生成。
+- [开放解决路径](docs/open-solution-pathways.md)
 - [人类文明与科研进步图谱](docs/civilization-atlas.md)：以历史发现、重大理论、发明和未解难题为宏观节点，具体项目作为实现与参考证据。
 - [全球开放创意与实现索引（首批 16 项）](docs/open-idea-atlas.md)：跨领域的外部参考项目与待验证衍生点子。
 - [统一点子提案模板](ideas/TEMPLATE.md)：记录问题、来源、创新、验证与贡献方式。
@@ -39,7 +44,7 @@ prototypes/   可运行原型
 docs/         研究与接口文档
 ```
 
-目前已建立 ideas/ 与 docs/ 的初始文档；experiments/ 和 prototypes/ 为后续规划。
+目前已建立 ideas/、docs/ 与 prototypes/ 的初始内容；experiments/ 为后续规划。
 
 ## 第三方代码与许可 / Licensing
 
@@ -47,4 +52,4 @@ docs/         研究与接口文档
 
 ## 当前状态 / Status
 
-已建立首批跨领域创意索引和提案模板；尚未引入第三方源码或完成实验原型。欢迎通过 Issue 提议第一个实验。
+已建立跨领域创意索引、协作协议、Issue 贡献模板及静态 HTML 原型。检索函数通过四项基础断言；浏览器交互尚未验收，未部署或导入第三方源码。私人仓库的协作限于已获授权的成员。

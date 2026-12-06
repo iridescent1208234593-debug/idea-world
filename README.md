@@ -10,6 +10,7 @@ An idea incubator for open collaboration, technical experiments, and playable pr
 
 ## 创意基底 / Idea Atlas
 
+- [人类文明与科研进步图谱](docs/civilization-atlas.md)：以历史发现、重大理论、发明和未解难题为宏观节点，具体项目作为实现与参考证据。
 - [全球开放创意与实现索引（首批 16 项）](docs/open-idea-atlas.md)：跨领域的外部参考项目与待验证衍生点子。
 - [统一点子提案模板](ideas/TEMPLATE.md)：记录问题、来源、创新、验证与贡献方式。
 

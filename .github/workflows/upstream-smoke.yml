@@ -22,6 +22,76 @@ jobs:
           RUN git rev-parse HEAD
           RUN python3 -m venv /opt/venv && /opt/venv/bin/pip install -r backend/requirements.txt
           RUN npm ci && npm run build && cp -a dist web-dist
+          # The pinned upstream mounts StaticFiles but omits its import.
+          RUN test "$(grep -c '^    app.mount("/", StaticFiles(directory=WEB_DIST, html=True), name="web")' backend/app/main.py)" = 1 && sed -i '/^    app.mount("\/", StaticFiles(directory=WEB_DIST, html=True), name="web")/i\    from fastapi.staticfiles import StaticFiles' backend/app/main.py && grep -q '^    from fastapi.staticfiles import StaticFiles
+          ENV PATH="/opt/venv/bin:$PATH" IDEAMINER_DB="/tmp/ideaminer-smoke.db" BROWSER="/bin/true"
+          RUN chown -R node:node /opt/app
+          USER node
+          EOF
+          docker build --tag idea-miner-smoke .
+      - name: Run isolated localhost smoke test
+        shell: bash
+        run: |
+          docker run --rm -i --network none --cap-drop ALL --security-opt no-new-privileges --memory 2g --cpus 2 idea-miner-smoke bash -s <<'SMOKE'
+          set -euo pipefail
+          cd /opt/app
+          /opt/venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 > /tmp/launch.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/launch.log' EXIT
+          ready=0
+          for i in $(seq 1 30); do
+            if curl -fsS --max-time 2 http://127.0.0.1:8000/api/health >/tmp/health.json; then
+              ready=1
+              break
+            fi
+            if ! kill -0 "$pid" 2>/dev/null; then exit 1; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          /opt/venv/bin/python - <<'PY'
+          import json
+          import re
+          from urllib.parse import urlsplit
+          from urllib.request import Request, urlopen
+
+          def request(path, payload=None):
+              data = None if payload is None else json.dumps(payload).encode()
+              req = Request("http://127.0.0.1:8000" + path, data=data,
+                            headers={"Content-Type": "application/json"} if data else {})
+              with urlopen(req, timeout=5) as response:
+                  return response.status, response.headers.get_content_type(), response.read()
+
+          status, mime, body = request("/")
+          assert status == 200 and mime == "text/html"
+          candidates = re.findall(r'<script[^>]+src="([^"]+\.js)"', body.decode())
+          assert candidates, "No compiled JS bundle reference"
+          bundle = urlsplit(candidates[0])
+          assert not bundle.netloc and not bundle.scheme and bundle.path.startswith("/assets/")
+          status, _, body = request(bundle.path)
+          assert status == 200 and len(body) > 500
+          print("COMPILED_UI_HTTP=pass", flush=True)
+
+          def make(title):
+              status, _, data = request("/api/ideas", {"title":title, "content":"Synthetic smoke-test fixture"})
+              assert status in (200, 201)
+              return json.loads(data)["id"]
+
+          parent = make("Smoke fixture: common parent")
+          children = [make("Smoke fixture: route A"), make("Smoke fixture: route B")]
+          for child in children:
+              status, _, _ = request("/api/relations", {
+                  "source_id": parent, "target_id": child, "relation_type": "develops-into"})
+              assert status == 201
+          _, _, data = request("/api/relations")
+          edges = {(row["source_id"], row["target_id"], row["relation_type"]) for row in json.loads(data)}
+          assert {(parent, child, "develops-into") for child in children} <= edges
+          for item in [parent, *children]:
+              status, _, data = request(f"/api/ideas/{item}")
+              assert status == 200 and json.loads(data)["id"] == item
+          print("LINEAGE_TWO_CHILDREN=pass", flush=True)
+          PY
+          SMOKE
+ backend/app/main.py
           ENV PATH="/opt/venv/bin:$PATH" IDEAMINER_DB="/tmp/ideaminer-smoke.db" BROWSER="/bin/true"
           RUN chown -R node:node /opt/app
           USER node

@@ -51,3 +51,21 @@ English summary: TerminusDB is a candidate versioned graph store; Qdrant is a ca
 ### 前次部署复核 / Previous deployment follow-up
 
 [IdeaMiner Actions run 47714288259](https://github.com/iridescent1208234593-debug/idea-world/actions/runs/47714288259)：容器构建步骤成功，localhost smoke test 失败，整体 failure。尚未取得具体失败日志，不推断根因；不能视为已部署。下一步核对启动命令、实际监听端口和健康检查路径后复测。
+
+
+## 2026-12-09 调研增量 / Research increment
+
+本轮补足成果交换与可复现证据层，不重复引入图数据库或检索引擎。核对现有协作协议及静态原型：原型仍使用五个示例节点、单 parent 字段和关键词匹配，尚未实现协议所述多父节点或证据交换。
+
+|候选|上游许可（2026-12-09 核对）|复用价值|不足|
+|---|---|---|---|
+|[RO-Crate](https://github.com/ResearchObject/ro-crate) · [规范](https://www.researchobject.org/ro-crate/specification) · [1.3 发布记录](https://github.com/ResearchObject/ro-crate/releases)|规范及文档 Apache-2.0；规范 JSON-LD context 和示例 CC0-1.0|用 JSON-LD 打包研究输入、输出、软件、作者、许可和来源；允许引用外部资源；1.3 发布于 2026-06-22|不是版本数据库或事实验证器；包内各资源许可独立，不能因元数据开放而复制论文全文|
+|[DataLad](https://github.com/datalad/datalad) · [文档](https://docs.datalad.org/)|上游 README 声明 MIT/Expat|Git/git-annex 管理数据、代码及嵌套数据集；适合大型实验资产和可复用成果的版本引用|需 git-annex 等依赖；远端可用性和访问授权仍需管理；不提供创意语义合并或任务调度|
+
+### 最小接入设计 / Minimal integration design
+
+保留现有 GitHub 提案与版本记录；新增可选 evidence package 导出层，而非立即部署新服务。每个实验结果可关联多个点子；每个点子也可关联多个独立实验。建议内部字段 evidence_id、idea_ids、source_uri、source_revision、artifact_digest、agent_id、authorized_by、method、result_status、license_uri、access_scope、verification_status。字段是 Idea World 候选内部设计，并非 RO-Crate 官方字段；导出时映射到 JSON-LD 实体与关系，使用固定规范版本并进行验证。AI 执行者和授权人分别记录，失败结果同样保留。禁止将未知许可默认为开放许可；外部受限资源仅保存允许保存的引用。
+
+验收建议：构造两个点子共用一个实验、同一实验两次独立运行（一次失败）、一个受限数据引用；验证导出导入后关系和版本不丢失，未知许可不触发复制，失败不被标记为成功。先做小型 JSON-LD 导出验证，再考虑 DataLad 大文件后端。两项均未安装、运行或集成，本轮只核验上游公开文档及许可声明，未审计依赖。
+
+English summary: RO-Crate provides a portable research-evidence metadata format; DataLad provides decentralized versioned research data management. Keep idea identity, evidence identity, execution provenance and access rights separate. Reuse existing standards before adding infrastructure. No upstream code was executed or imported.

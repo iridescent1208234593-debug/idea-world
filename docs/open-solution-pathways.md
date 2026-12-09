@@ -69,3 +69,37 @@ English summary: TerminusDB is a candidate versioned graph store; Qdrant is a ca
 验收建议：构造两个点子共用一个实验、同一实验两次独立运行（一次失败）、一个受限数据引用；验证导出导入后关系和版本不丢失，未知许可不触发复制，失败不被标记为成功。先做小型 JSON-LD 导出验证，再考虑 DataLad 大文件后端。两项均未安装、运行或集成，本轮只核验上游公开文档及许可声明，未审计依赖。
 
 English summary: RO-Crate provides a portable research-evidence metadata format; DataLad provides decentralized versioned research data management. Keep idea identity, evidence identity, execution provenance and access rights separate. Reuse existing standards before adding infrastructure. No upstream code was executed or imported.
+
+
+## 2026-12-10 调研增量 / Research increment
+
+本轮聚焦跨语言创意召回与图谱结构校验。已复核协作协议及静态原型；原型仍只有关键词匹配、五个节点、单 parent 和单 related_id，未实现语义检索或多对多关系。
+
+|候选|上游许可（2026-12-10 核对）|复用价值|不足|
+|---|---|---|---|
+|[BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3) · [固定版本模型卡](https://huggingface.co/BAAI/bge-m3/blob/a12bcd780a35568b0f3dc7c16da902622fe6af0f/README.md)|模型卡声明 MIT|多语言稠密、稀疏及多向量检索，1024 维稠密向量，最长 8192 tokens；可作为 Qdrant 的候选编码器|未验证中英创意召回效果；模型权重、依赖及训练数据授权应分别审查；相似度不能判定同一创意或事实|
+|[pySHACL](https://github.com/RDFLib/pySHACL) · [W3C SHACL](https://www.w3.org/TR/shacl/)|上游 README 声明 Apache-2.0|校验 RDF 图的类型、必填属性、关系目标等约束，可用于 RO-Crate 映射后的创意图谱导入检查|不直接校验任意 JSON；结构合规不代表科学证据真实或许可证有效；需编写领域 shapes|
+
+### 关键词基线实测 / Keyword baseline test
+复现原型 dd7331529ce812d59c7b48814535cb67887242f6 的 rank 函数及五节点数据，执行 14 条本轮人工构造的单目标查询（非独立评测集）。Top-1 命中 9/14，候选命中 9/14。由于总共五个节点，候选命中等价于此小样本 Recall@5。未运行浏览器或 BGE-M3。
+
+|查询|预期节点|首位结果|候选命中|
+|---|---|---|---|
+|公平食品供应|food|food|是|
+|food distribution|food|food|是|
+|equitable access to meals|food|none|否|
+|世界和平|peace|peace|是|
+|world peace|peace|peace|是|
+|prevent armed conflict|peace|none|否|
+|公共协商|dialogue|dialogue|是|
+|public deliberation|dialogue|none|否|
+|集体讨论形成共识|dialogue|dialogue|是|
+|全球创意协作|collab|collab|是|
+|global idea collaboration|collab|none|否|
+|相似创意检索|search|search|是|
+|semantic duplicate detection|search|none|否|
+|AI 创意检索|search|search|是|
+
+建议下一步固定模型 revision，扩充至至少 30 条独立标注查询并加入反例（相似但不同、矛盾、无关），比较关键词与稠密/混合检索；私有点子默认本地编码，不向外部模型服务发送。图谱校验先覆盖关系端点存在、证据来源必填、未知许可禁止自动复制、两个点子共享证据合法。结构检查与事实验证分离。未安装或集成上游代码，未改动原型。
+
+English summary: BGE-M3 is a candidate multilingual encoder; pySHACL is a candidate RDF structural validator. The existing keyword baseline achieved 9/14 top-1 hits and 9/14 candidate hits on a small synthetic query set. Neither upstream component was executed. Preserve human review and independent idea identities.

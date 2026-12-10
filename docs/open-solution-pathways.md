@@ -103,3 +103,19 @@ English summary: RO-Crate provides a portable research-evidence metadata format;
 建议下一步固定模型 revision，扩充至至少 30 条独立标注查询并加入反例（相似但不同、矛盾、无关），比较关键词与稠密/混合检索；私有点子默认本地编码，不向外部模型服务发送。图谱校验先覆盖关系端点存在、证据来源必填、未知许可禁止自动复制、两个点子共享证据合法。结构检查与事实验证分离。未安装或集成上游代码，未改动原型。
 
 English summary: BGE-M3 is a candidate multilingual encoder; pySHACL is a candidate RDF structural validator. The existing keyword baseline achieved 9/14 top-1 hits and 9/14 candidate hits on a small synthetic query set. Neither upstream component was executed. Preserve human review and independent idea identities.
+
+
+## 2026-12-11 调研增量 / Research increment
+
+复核原型 blob dd7331529ce812d59c7b48814535cb67887242f6 和协议 blob 7db69ca1493eb38e8e519344c3b66af90a01e1c2：仍为单 parent、单 related_id、关键词匹配；本轮不重复推荐图数据库或编码器。
+
+- [Automerge](https://github.com/automerge/automerge) · [文档](https://automerge.org/docs/) · [LICENSE](https://github.com/automerge/automerge/blob/main/LICENSE)：已读取上游 MIT 许可文本。CRDT 支持离线编辑、并发同步和结构化文档合并；适合作为创意草稿协作层，不替代 Git 审查或图谱权威存储。并发收敛不代表语义冲突解决；访问控制、授权、同步边界需要单独设计。未安装或测试。
+- [SPDX License List](https://spdx.org/licenses/) · [机器可读数据](https://github.com/spdx/license-list-data) · [源数据](https://github.com/spdx/license-list-XML)：标准许可标识符、例外及 JSON/JSON-LD 数据，可用于资源许可规范化。仅引用标准标识符及链接，不复制许可数据集；数据集再分发授权需单独核验。标识符有效不证明上传者拥有权利，也不证明特定使用场景兼容。
+
+### 候选设计 / Proposed design
+
+区分 draft_id（协作草稿）、idea_id（稳定创意身份）、revision_id（审核后的版本）、relation_id（多对多关系）与 evidence_id（成果证据）。CRDT 只负责同一草稿同步；不同创意的合并须提交审查，保留原始节点。许可字段建议 license_expression、license_source_uri、rights_holder、verification_status、access_scope；未知许可默认禁止自动复制，允许经授权的引用。许可审查不能由模型相似度或 SPDX 字符串自动替代。
+
+验收计划：两个离线编辑者分别添加不同关系，重连后均保留；并发修改同一假设时显式保留冲突候选；未获授权的 AI 不能读取私人草稿；MIT 代码与 CC-BY 数据分别记录许可；未知许可资源不进入自动复制流程。上述均为待测试场景，不是已通过的测试。本轮仅文档调研，不引入依赖、不修改原型或项目许可证。
+
+English summary: Automerge is a candidate local-first draft collaboration layer, not an authority for semantic merges. SPDX provides standardized license identifiers and machine-readable reference data, not proof of ownership or permission. Separate draft synchronization, reviewed revisions, idea identity and evidence rights. No upstream software was executed.

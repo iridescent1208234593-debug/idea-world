@@ -119,3 +119,17 @@ English summary: BGE-M3 is a candidate multilingual encoder; pySHACL is a candid
 验收计划：两个离线编辑者分别添加不同关系，重连后均保留；并发修改同一假设时显式保留冲突候选；未获授权的 AI 不能读取私人草稿；MIT 代码与 CC-BY 数据分别记录许可；未知许可资源不进入自动复制流程。上述均为待测试场景，不是已通过的测试。本轮仅文档调研，不引入依赖、不修改原型或项目许可证。
 
 English summary: Automerge is a candidate local-first draft collaboration layer, not an authority for semantic merges. SPDX provides standardized license identifiers and machine-readable reference data, not proof of ownership or permission. Separate draft synchronization, reviewed revisions, idea identity and evidence rights. No upstream software was executed.
+
+
+## 2026-12-12 调研增量 / Research increment
+
+复核协议 blob 7db69ca1493eb38e8e519344c3b66af90a01e1c2 与原型 blob dd7331529ce812d59c7b48814535cb67887242f6，仍为关键词、单 parent 和单 related_id。新增候选聚焦关系型版本存储与 AI 成果证明，不改变现有架构。
+
+- [Dolt](https://github.com/dolthub/dolt) · [合并文档](https://www.dolthub.com/docs/concepts/dolt/git/merge/)：Apache-2.0，已读取 LICENSE blob d645695673349e3947e8e5ae42332d0ac3164cd7。MySQL 兼容 SQL 接口，表及 schema 可分支、提交、差异比较和合并。作为 TerminusDB 的替代候选，而非叠加部署。单次合并提交最多两个父提交；创意多父关系应通过独立关系表表达。单元格合并不代表科学假设一致，仍需审核。
+- [in-toto Attestation](https://github.com/in-toto/attestation) · [规范](https://github.com/in-toto/attestation/tree/main/spec)：已读取 Apache-2.0 LICENSE blob 702a3365c0666d8dd0658820ebaa157e7c2f5c27。借鉴 subject digest、predicate type、认证 envelope，绑定 AI 或人类提交的实验产物、执行记录和验证声明。签名证明声明来源及完整性，不证明科研结论真实、授权有效或执行者诚实；私有材料不得写入公开证明。与 RO-Crate 互补而非替代。未审计各语言实现及依赖。
+
+### 最小验收设计 / Minimal acceptance design
+
+用同一份合成数据比较 Dolt 与 TerminusDB：两个创意共享一个证据；两个分支各添加一条关系后合并；两个分支修改同一假设产生冲突；恢复历史版本；保留失败实验。另测试证据摘要篡改、未授权签名者、未知许可、有效签名但未经独立验证的结果。将 idea_id、revision_id、relation_id、evidence_id 与 attestation_id 分开；验证状态分为完整性、身份授权、独立复现、许可四个维度。以上为待执行验收，不是测试结果。暂不安装第三方组件，不上传私人数据，不修改项目许可证或原型。
+
+English summary: Dolt is a relational alternative to TerminusDB for versioned graph storage. in-toto offers a standard structure for authenticated artifact claims, complementary to RO-Crate. Neither database merges nor authenticated claims establish scientific truth. Both upstream LICENSE files were inspected; no dependencies were audited or executed.

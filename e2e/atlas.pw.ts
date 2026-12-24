@@ -1,0 +1,71 @@
+import { test, expect } from '@playwright/test'
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+
+test('首页访问图谱、旋转和缩放，浏览历史恢复节点和证据页', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: '下一个问题' }).click()
+  await page.getByRole('button', { name: '进入图谱' }).click()
+  const canvas = page.locator('.workspace .map')
+  const node = canvas.getByRole('button', { name: '清洁能源普及' })
+  await expect(canvas.locator('.anchor')).toHaveCount(57)
+  const before = await node.boundingBox()
+  await page.mouse.move(510, 460)
+  await page.mouse.down()
+  await page.mouse.move(555, 486, { steps: 6 })
+  await page.mouse.up()
+  await expect.poll(async () => Math.abs((await node.boundingBox())!.x - before!.x)).toBeGreaterThan(5)
+  await page.getByRole('button', { name: '放大' }).click()
+  await expect(page.getByRole('button', { name: '重置缩放' })).toHaveText('120%')
+  await node.click()
+  const detail = page.getByRole('complementary')
+  await detail.getByRole('button', { name: /^证据/ }).click()
+  await expect(page).toHaveURL(/idea=clean-energy.*tab=evidence/)
+  await page.reload()
+  await expect(detail.getByRole('heading', { name: '清洁能源普及' })).toBeVisible()
+  await expect(detail.locator('.ref a')).toHaveCount(1)
+  await page.goBack()
+  await expect(detail.getByText('最小验证步骤')).toBeVisible()
+  expect(await page.pageErrors()).toEqual([])
+})
+
+test('点子库按领域和类型过滤，排序后可打开、关闭详情', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: '浏览点子库' }).click()
+  await expect(page.locator('.db-row')).toHaveCount(57)
+  await page.getByRole('button', { name: /能源材料 10/ }).click()
+  await page.locator('.database [data-kind="problem"]').click()
+  await expect(page.locator('.db-row')).toHaveCount(2)
+  await page.locator('[data-sort="links"]').click()
+  await page.locator('.db-row').first().click()
+  await expect(page.getByRole('complementary')).toBeVisible()
+  const selected = new URL(page.url()).hash.split('idea=')[1].split('&')[0]
+  await page.getByRole('button', { name: '在图谱定位' }).click()
+  await expect(page.locator('.anchor.current')).toHaveAttribute('data-id', selected)
+  await page.goBack()
+  await expect(page.getByRole('button', { name: '在图谱定位' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.db-row')).toHaveCount(2)
+})
+
+test('离线成品能在断网时从首页打开实验、存证、刷新和检索', async ({ page, context }) => {
+  const file = resolve('dist/index.html')
+  test.skip(!existsSync(file), 'npm run build 后执行成品检查')
+  const requests: string[] = []
+  page.on('request', (r) => {
+    if (r.url().startsWith('http')) requests.push(r.url())
+  })
+  await context.setOffline(true)
+  await page.goto(pathToFileURL(file).href)
+  await page.getByRole('button', { name: '进入图谱' }).click()
+  const q = page.getByLabel('搜索图谱')
+  await q.fill('光伏供需错配')
+  await q.press('Enter')
+  await page.getByRole('button', { name: /光伏移峰实验/ }).click()
+  await page.getByRole('button', { name: '保存实验记录' }).click()
+  await page.reload()
+  await expect(page.getByText(/合成数据 solar-day-v1/)).toBeVisible()
+  expect(requests).toEqual([])
+  expect(await page.pageErrors()).toEqual([])
+})

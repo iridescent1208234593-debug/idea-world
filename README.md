@@ -1,55 +1,68 @@
 # 点子世界 · Idea World
 
-收集、整理和试验新点子。
+从一个问题出发，找到已有研究和开源实现，提出自己的方案，把实验结果留给下一个人。
 
-An idea incubator for open collaboration, technical experiments, and playable prototypes.
+*Explore questions across disciplines, fork an idea, and share what you tried and what happened.*
 
-## 项目愿景 / Vision
+![点子世界首页，金色树冠和象牙白纸船映在湖面上](docs/home.jpg)
 
-把想法视为可版本化、分叉、合并和复用的资源，允许不同贡献者自主维护与发展点子，而不是由单一团队分配全部任务。
+0.2 版的[初始图谱](content/)收录 **57 个点子、97 条关系和 55 项来源**，涵盖自然生态、能源材料、地球与太空、社会协作、知识共享和教育文化。你可以按关键词或项目名查找点子，从文明时间线回看一项发明，也可以沿着关系找到另一个领域的解决思路。
 
-让想法从记录、讨论、验证逐步走向可复用的原型。欢迎开发者贡献创意、代码、设计与研究成果，允许 AI 辅助开发，不限定技术栈或游戏引擎。
+从首页进入图谱，拖动旋转，按住 Shift 拖动平移，滚轮缩放。选择亮点可以查看直接关联。也可从「点子库」按领域、类型和关联数量筛选或排序，再通过详情右上角的「在图谱定位」回到对应节点。
 
-## 创意基底 / Idea Atlas
+## 试一条路线
 
-- [Git 式创意协作协议 v0.1](docs/idea-collaboration-protocol.md)
-- [创意发现与贡献原型](prototypes/idea-discovery/index.html)：下载后在浏览器打开，支持关键词检索及贡献提案生成。
-- [开放解决路径](docs/open-solution-pathways.md)
-- [人类文明与科研进步图谱](docs/civilization-atlas.md)：以历史发现、重大理论、发明和未解难题为宏观节点，具体项目作为实现与参考证据。
-- [全球开放创意与实现索引（首批 16 项）](docs/open-idea-atlas.md)：跨领域的外部参考项目与待验证衍生点子。
-- [统一点子提案模板](ideas/TEMPLATE.md)：记录问题、来源、创新、验证与贡献方式。
+1. **发现问题**　搜索「光伏供需错配」。查看午间余电与傍晚需求之间的矛盾，再沿关联找到「弹性用电排程」与「社区共享储能」。
+2. **验证想法**　打开[光伏移峰实验](docs/experiment.md)，把一部分用电挪到中午，观察购电峰值如何变化。保存后，四个相关点子可以共用这一条记录。实验使用合成数据，尚未经过现场验证。
+3. **分叉方案**　试着加上一条限制，例如「每户可推迟用电的时间不同」。选一个或多个来源点子，为新路线写下待验证问题、步骤和判据。分叉会保留来源版本。
+4. **补充证据**　关联公开资料或实验记录，写明结果和局限。反例、失败和暂无定论的结果都可以保留。
+5. **交换记录**　在「我的贡献」中导出 JSON，与使用同版图谱的人交换，或预览单条 GitHub 提案。详见[本地贡献记录](docs/contributions.md)。
 
-项目不限于游戏或软件，也面向科学、教育、环境、硬件与社会协作。
+点子保存在当前浏览器中。清除站点数据、更换浏览器或切换到另一个地址前，请先导出备份。JSON 包含全部本地历史和署名。打开 GitHub 填写链接会把预填内容传给 GitHub，请提前核对隐私和授权。
 
-## 探索方向 / Exploration
+## 在本机运行
 
-- 游戏机制、交互与生态模拟 / Game mechanics, interaction, and ecosystem simulation
-- 跨引擎工具与通用接口 / Engine-agnostic tools and interfaces
-- AI 辅助创作与多智能体协作 / AI-assisted creation and multi-agent collaboration
-- 可复用的开源技术研究 / Research into reusable open-source technologies
+准备 Node.js 22.12 或更高版本与 npm。在包含 `package.json` 的仓库根目录执行以下命令。
 
-## 如何参与 / Contributing
-
-1. 使用 Issue 提出点子，说明目标、使用场景与验证方式。
-2. 讨论可行性、现有方案和依赖，优先制作小型可运行原型。
-3. 通过独立分支与 Pull Request 提交实验成果，并附运行说明、测试结果与来源。
-4. 尊重第三方许可；禁止提交密钥、私人数据或未经授权的素材。
-
-## 建议目录 / Proposed structure
-
-```text
-ideas/        创意提案
-experiments/  技术实验
-prototypes/   可运行原型
-docs/         研究与接口文档
+```sh
+npm ci
+npm run dev -- --host 127.0.0.1
 ```
 
-目前已建立 ideas/、docs/ 与 prototypes/ 的初始内容；experiments/ 为后续规划。
+打开终端显示的本机地址。开发服务和图谱均可在本机运行，无需配置数据库、模型服务或 API 密钥。当前版本尚未部署为公共网站。
 
-## 第三方代码与许可 / Licensing
+### 构建离线版
 
-引用外部项目时应记录原始仓库、版本、许可证与修改内容。仓库公开不等于授予开源许可；本项目自身的许可证待维护者确定。
+```sh
+npm run build
+```
 
-## 当前状态 / Status
+构建会先检查 TypeScript 类型，再生成独立文件 `dist/index.html`。可以双击该文件离线使用，访问资料原站和 GitHub 时需要联网。也可运行 `npm run preview -- --host 127.0.0.1` 预览构建结果。浏览器对本地文件的存储支持可能不同，长期编辑建议使用固定的本机地址并定期导出。仓库不提交 `dist/`。
 
-已建立跨领域创意索引、协作协议、Issue 贡献模板及静态 HTML 原型。检索函数通过四项基础断言；浏览器交互尚未验收，未部署或导入第三方源码。私人仓库的协作限于已获授权的成员。
+### 运行测试
+
+```sh
+npm test
+npm run build
+npx playwright install chromium --only-shell
+npx playwright test
+```
+
+[单元测试](tests/)覆盖图谱完整性、检索、寻路、版本冲突、文件导入和实验模型。首次运行[浏览器测试](e2e/)前需安装 Chromium 无头浏览器。测试会自行启动本机 4186 端口的开发服务，检查分叉、证据、导入导出、提案预览和窄屏触控等流程。
+
+## 参与协作
+
+公开仓库接受 [Issue](https://github.com/iridescent1208234593-debug/idea-world/issues/new/choose) 和 Pull Request。可以带来一条待验证的问题、一个开源实现、一份失败记录或可运行的原型。欢迎 AI 辅助开发，贡献者需说明来源与验证范围。项目接纳不同技术栈，也欢迎游戏、科学、教育、环境、硬件和社会协作等方向的方案。
+
+个人记录不会自动同步。共享图谱通过 Git 分支和 Pull Request 人工审查后更新。参阅[贡献指南](CONTRIBUTING.md)、[点子提案模板](ideas/TEMPLATE.md)和[创意协作协议](docs/idea-collaboration-protocol.md)。
+
+## 代码与研究资料
+
+- [架构与数据流](docs/architecture.md) · [图谱数据类型](src/model.ts) · [本地版本与证据交换](docs/contributions.md)
+- [人类文明与科研进步图谱](docs/civilization-atlas.md) · [首批 16 项开放创意与实现索引](docs/open-idea-atlas.md)
+- [开放解决路径与历次调研](docs/open-solution-pathways.md) · [上游项目部署预检记录](docs/upstream-deployment-evaluation.md)
+- [2026 年 12 月的五节点原型](prototypes/idea-discovery/index.html)保留早期关键词检索和提案生成实验。当前应用从仓库根目录构建。
+
+## 许可
+
+原创代码采用 [AGPL-3.0-only](LICENSE)，原创图谱文字采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。品牌与标识由权利人保留。第三方项目、数据和素材遵循各自许可。详见[授权范围与署名说明](docs/licensing.md)及[第三方声明](THIRD-PARTY.txt)。

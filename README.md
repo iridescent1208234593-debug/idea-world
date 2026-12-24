@@ -65,6 +65,6 @@ npx playwright test
 
 ## 许可
 
-原创代码采用 [AGPL-3.0-only](LICENSE)，原创图谱文字采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本项目的具体许可和既有授权继续有效。品牌与标识由权利人保留。第三方项目、数据和素材遵循各自许可。详见[授权范围与署名说明](docs/licensing.md)及[第三方声明](THIRD-PARTY.txt)。
+未经权利人另行书面许可，不得利用 iridescently 有权独立许可的原创代码、图谱文字、文档、图像和标识直接或间接获利。公开可读不代表获准转载或改编。既有授权、第三方许可和其他贡献者的权利不受影响。详见[作品使用声明](LICENSE.md)、[授权范围与署名说明](docs/licensing.md)及[第三方声明](THIRD-PARTY.txt)。
 
 引用外部项目时应记录原始仓库、版本、许可证与修改内容。仓库公开不等于授予开源许可；未经另行书面许可，不得利用 iridescently 保留权利的原创内容获利。见[作品使用声明](LICENSE.md)。

@@ -12,6 +12,7 @@ import { library, detail, timeline, contributions, changeTarget, row, routes } f
 import { experiment } from './experiment'
 import mark from './brand.svg?raw'
 import agpl from '../LICENSE?raw'
+import reserved from '../LICENSE.md?raw'
 import thirdParty from '../THIRD-PARTY.txt?raw'
 const logo = 'data:image/svg+xml,' + encodeURIComponent(mark)
 
@@ -213,13 +214,14 @@ function about() {
   dialog(
     heading('关于点子世界') +
       `
- <div class="info"><p>点子可以像代码一样分叉。选一个问题，打开问题，提出另一条路线，再把验证或失败记录留给下一个人。</p>
+ <div class="info"><p>点子可以像代码一样分叉。选一个问题，提出另一条路线，再把验证结果或失败记录留给下一个人。</p>
  <p>当前有 ${index.data.nodes.length} 个点子、${index.data.edges.length} 条关系和 ${index.data.evidence.length} 项来源及证据。每种颜色代表一个领域。点的大小反映关联数量，选中点子可以查看具体关系与依据。</p>
  <p>个人操作保存在这台设备的浏览器中。导出 JSON 可离线交换记录。GitHub 提案需由你手动确认。</p>
  <button class="lab" data-do="lab">${icon('SlidersHorizontal')} 试一试光伏移峰实验 ${icon('ArrowUpRight')}</button>
- <p>© 2026 佳霖 · iridescently 和贡献者。原创代码 AGPL-3.0-only，原创图谱文字 ${external('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}。品牌标识单独保留。外部材料各自授权，软件按原样提供。</p>
+ <p>© 2026 佳霖 · iridescently 和贡献者。原创代码 AGPL-3.0-only，原创图谱文字 ${external('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}。品牌标识等保留权利的内容受作品使用声明约束。外部材料各自授权，软件按原样提供。</p>
  ${external(source, '查看对应源代码 ' + icon('ArrowUpRight'), 'ghost')}
  <details><summary>AGPL-3.0-only</summary><pre>${esc(agpl)}</pre></details>
+ <details><summary>iridescently 作品使用声明</summary><pre>${esc(reserved)}</pre></details>
  <details><summary>第三方开源许可</summary><pre>${esc(thirdParty)}</pre></details></div>`,
   )
 }

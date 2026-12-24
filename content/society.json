@@ -1,0 +1,983 @@
+{
+  "nodes": [
+    {
+      "id": "peace",
+      "title": "世界和平",
+      "domain": "society",
+      "kind": "vision",
+      "summary": "把冲突带回可以协商的空间，让受影响的人有机会提出诉求、听见分歧、追踪承诺。",
+      "question": "各方能说出对方最在意什么，也愿意继续谈吗？",
+      "test": "请两组志愿者就虚构的公共用地纠纷协商。分别记录会前会后对彼此诉求的复述准确率和继续参与意愿。",
+      "tags": [
+        "和平",
+        "冲突",
+        "国际合作",
+        "世界和平",
+        "world peace",
+        "prevent armed conflict"
+      ]
+    },
+    {
+      "id": "agenda-2030",
+      "title": "2030 议程通过",
+      "domain": "society",
+      "kind": "milestone",
+      "summary": "2015 年，联合国通过《2030 年可持续发展议程》，把和平、粮食与教育等目标放在同一框架中。",
+      "question": "社区项目声称支持一个目标时，究竟改变了哪个可观察的结果？",
+      "test": "挑选三个公开项目，请两人独立匹配具体子目标和指标，记录匹配分歧、证据缺口及无法归类的项目。",
+      "tags": [
+        "可持续发展目标",
+        "联合国",
+        "SDGs",
+        "2030 Agenda"
+      ],
+      "year": 2015
+    },
+    {
+      "id": "dialogue",
+      "title": "公共协商",
+      "domain": "society",
+      "kind": "method",
+      "summary": "把一场争论拆成可逐条回应的陈述，找出立场不同的人都能接受的行动。",
+      "question": "少数意见会不会在整理共识时消失？",
+      "test": "给两组参与者相同的 24 条模拟意见，一组看总票数，一组看分组意见。比对共同接受的提议数与被遗漏的异议数。",
+      "tags": [
+        "和平",
+        "协商",
+        "共识",
+        "冲突",
+        "集体讨论形成共识",
+        "public deliberation",
+        "Polis"
+      ]
+    },
+    {
+      "id": "missing-voices",
+      "title": "谁缺席了讨论",
+      "domain": "society",
+      "kind": "problem",
+      "summary": "只在晚上开会，可能让夜班工人的需求从一份看似一致的意见书里消失。",
+      "question": "增加留言和纸质渠道后，新增的是不同的观点，还是相同的人反复发言？",
+      "test": "用含时段限制的 60 个虚构角色模拟两轮征询。比较各组覆盖率、重复计数和新发现的诉求数。",
+      "tags": [
+        "代表性",
+        "参与门槛",
+        "数字鸿沟",
+        "representation",
+        "participation gap"
+      ]
+    },
+    {
+      "id": "promise-tracker",
+      "title": "承诺追踪簿",
+      "domain": "society",
+      "kind": "method",
+      "summary": "为每项公共提议保留原文、回应、期限与结果，让没有采纳的建议也有解释。",
+      "question": "一位刚加入的居民能查明提议为什么没通过吗？",
+      "test": "制作十条虚构提案，混入延期、合并和拒绝。让五人查找最终处理人和理由，记录答对率与耗时。",
+      "tags": [
+        "公众参与",
+        "议事记录",
+        "决策透明",
+        "Decidim",
+        "accountability"
+      ]
+    },
+    {
+      "id": "food",
+      "title": "公平食品供应",
+      "domain": "society",
+      "kind": "vision",
+      "summary": "让不同收入、住址和作息的人，都能在可承受的时间和费用内获得足够的食品。",
+      "question": "发放总量增加时，最难到达的社区是否也分到了更多？",
+      "test": "给五个虚构社区设置相同人均需求。比较平均配给和按缺口补给下的未满足份数、最差社区满足率与运输成本。",
+      "tags": [
+        "食品",
+        "粮食",
+        "食物",
+        "资源分配",
+        "food",
+        "food distribution",
+        "equitable access to meals"
+      ]
+    },
+    {
+      "id": "route-access",
+      "title": "最后一公里取餐",
+      "domain": "society",
+      "kind": "problem",
+      "summary": "直线距离最近的领取点，可能隔着河、缺少过街通道，或在下班前就关门。",
+      "question": "加入道路和开放时段后，哪些街区会从覆盖范围里消失？",
+      "test": "在带桥梁和营业时段的虚构路网上布置 30 个起点，比较直线半径与实际步行 15 分钟可达的误判数。",
+      "tags": [
+        "步行",
+        "可达性",
+        "地图",
+        "服务半径",
+        "last mile",
+        "OSRM"
+      ]
+    },
+    {
+      "id": "pantry-exchange",
+      "title": "余量互助调拨",
+      "domain": "society",
+      "kind": "method",
+      "summary": "把各站点已确认的多余份数、缺口和可调拨时段放在一起，先匹配最难补足的站点。",
+      "question": "多跑一次车，能减少多少未满足的需求？",
+      "test": "为十个站点生成一周的供需记录，重放独立发放与跨站调拨，逐日核对库存守恒、缺口份数和新增里程。",
+      "tags": [
+        "库存",
+        "食物银行",
+        "粮食调配",
+        "food bank",
+        "Pantry for Good"
+      ]
+    },
+    {
+      "id": "pickup-window",
+      "title": "错峰自提",
+      "domain": "society",
+      "kind": "method",
+      "summary": "在居民经过的交通节点增加可预约时段，让固定站点以外的人也有领取机会。",
+      "question": "扩大时间选择会不会让没有智能手机的人更难拿到名额？",
+      "test": "用同一批模拟预约比较先到先得和分时保留名额。分别统计电话与线上申请的成功率、等待时间和空置率。",
+      "tags": [
+        "预约",
+        "排队",
+        "供需匹配",
+        "pickup",
+        "Open Food Network"
+      ]
+    },
+    {
+      "id": "collab",
+      "title": "全球创意协作",
+      "domain": "knowledge",
+      "kind": "vision",
+      "summary": "不同语言、不同专业的人可以接着同一个问题往下做，保留各自的分支与贡献记录。",
+      "question": "新来者能从一条点子找到值得尝试、也做得完的下一步吗？",
+      "test": "让五位首次参与者各挑一个陌生项目，限时十分钟找到待解问题、原始出处和验证步骤，记录完成率与卡住的位置。",
+      "tags": [
+        "创意",
+        "点子",
+        "协作",
+        "AI",
+        "全球协作",
+        "global idea collaboration",
+        "open innovation"
+      ]
+    },
+    {
+      "id": "web-proposal",
+      "title": "万维网提案",
+      "domain": "knowledge",
+      "kind": "milestone",
+      "summary": "1989 年，蒂姆·伯纳斯-李在 CERN 提出用超文本连接分散在不同系统中的信息。",
+      "question": "在跨学科资料中，哪些链接能让读者少走弯路？",
+      "test": "为同样的 15 份资料分别制作目录和带关系说明的链接页。交叉安排检索任务，记录找到原始出处所需的点击数。",
+      "tags": [
+        "超文本",
+        "互联网",
+        "链接",
+        "World Wide Web",
+        "hypertext",
+        "CERN"
+      ],
+      "year": 1989
+    },
+    {
+      "id": "search",
+      "title": "相似创意检索",
+      "domain": "knowledge",
+      "kind": "method",
+      "summary": "把同义词、跨语言表达和相关方法一起纳入检索，给贡献者一组可自行核对的候选点子。",
+      "question": "换一种语言表述问题，仍能找到原来的方案吗？",
+      "test": "请两人独立为 30 条中英查询标注相关节点，比较关键词和向量检索的前五位命中率、误荐数与响应时间。",
+      "tags": [
+        "创意",
+        "点子",
+        "检索",
+        "AI",
+        "重复",
+        "AI 创意检索",
+        "semantic duplicate detection",
+        "similarity search",
+        "Qdrant"
+      ]
+    },
+    {
+      "id": "merge-risk",
+      "title": "相似却相反",
+      "domain": "knowledge",
+      "kind": "problem",
+      "summary": "“取消预约”和“只允许预约”用词相近，一次错误的合并就可能抹掉争论的核心。",
+      "question": "检索器能同时找出两条方案，又提醒读者它们的限制条件不同吗？",
+      "test": "整理各十对同义、前提不同和结论相反的句子。请评审盲判可否合并，记录相反方案被误判为重复的比例。",
+      "tags": [
+        "重复检测",
+        "立场冲突",
+        "语义相似",
+        "false merge",
+        "negation"
+      ]
+    },
+    {
+      "id": "claim-context",
+      "title": "给结论标条件",
+      "domain": "knowledge",
+      "kind": "method",
+      "summary": "把地点、时段、样本与来源贴在具体结论旁，让互相矛盾的结果保留成立时的条件。",
+      "question": "两条相反结论，是出自不同条件，还是在同一条件下有分歧？",
+      "test": "将六组结论做成有无条件标注的卡片，请读者判断能否直接比较，统计误判数和找到各自来源的耗时。",
+      "tags": [
+        "来源",
+        "限定词",
+        "断言",
+        "Wikidata",
+        "provenance",
+        "qualifier"
+      ]
+    },
+    {
+      "id": "offline-branches",
+      "title": "离线分支汇合",
+      "domain": "knowledge",
+      "kind": "method",
+      "summary": "两人断网时各自补充材料，重新联机后合并独立修改，把同一处的不同主张交给作者判断。",
+      "question": "一人修改条件，另一人删除同一段时，怎样让双方都看见冲突？",
+      "test": "从同一草稿分出两份副本，分别添加引用、改标题和删段落。交换同步顺序，核对保留的引用、冲突提示和可恢复的版本。",
+      "tags": [
+        "版本控制",
+        "分叉",
+        "离线协作",
+        "冲突",
+        "CRDT",
+        "Automerge"
+      ]
+    },
+    {
+      "id": "reproduction",
+      "title": "实验能否复现",
+      "domain": "knowledge",
+      "kind": "problem",
+      "summary": "别人拿到一张结果图，却找不到当时的数据版本、参数和失败记录，往往只能重新猜测实验过程。",
+      "question": "独立复核者只看记录，能重做出同一结论并说明偏差吗？",
+      "test": "用公开的合成数据做一次排序实验。请另一人仅凭记录重跑，比较结果、缺失依赖和为澄清步骤提问的次数。",
+      "tags": [
+        "复现",
+        "验证",
+        "科研",
+        "失败记录",
+        "reproducibility",
+        "DataLad"
+      ]
+    },
+    {
+      "id": "evidence-pack",
+      "title": "实验随行包",
+      "domain": "knowledge",
+      "kind": "method",
+      "summary": "让每次实验带上输入版本、运行步骤、结果与责任人。多个点子可引用同一次实验，失败也留档。",
+      "question": "文件改名、移动或仅允许引用时，研究者还能追溯到正确的那一次运行吗？",
+      "test": "给两个点子关联同一实验，记录一成一败两次运行。将资料包移到另一台机器，检查引用能否解析、失败状态是否保留。",
+      "tags": [
+        "证据包",
+        "开放科学",
+        "元数据",
+        "RO-Crate",
+        "research object"
+      ]
+    },
+    {
+      "id": "first-task",
+      "title": "第一次贡献",
+      "domain": "knowledge",
+      "kind": "method",
+      "summary": "把一个大问题拆出一件可以独立完成的小事，例如复核一条来源，并附上验收条件与反馈入口。",
+      "question": "给出一条完整示范，能让新参与者更容易交出可审阅的结果吗？",
+      "test": "让两组新人完成同一份模拟勘误任务，其中一组可看样例。统计首次通过率、首次反馈时间及返工次数。",
+      "tags": [
+        "新手",
+        "开源贡献",
+        "认领",
+        "good first issue",
+        "first contribution"
+      ]
+    },
+    {
+      "id": "learning-access",
+      "title": "人人可及的教育",
+      "domain": "learning",
+      "kind": "vision",
+      "summary": "无论网络、语言或感官条件如何，每位学习者都能找到合适的课程、完成练习并得到反馈。",
+      "question": "一门免费课，究竟在哪一步把学习者挡在了门外？",
+      "test": "沿找课、打开、理解、练习、反馈五步测试同一节课，分别记录断网、静音与键盘操作下最先受阻的环节。",
+      "tags": [
+        "教育公平",
+        "学习机会",
+        "无障碍",
+        "优质教育",
+        "education for all",
+        "inclusive education"
+      ]
+    },
+    {
+      "id": "oer-2019",
+      "title": "开放教育资源建议书",
+      "domain": "learning",
+      "kind": "milestone",
+      "summary": "2019 年，联合国教科文组织通过关于开放教育资源的建议书，鼓励共享、改编和再分发教学材料。",
+      "question": "一位教师在备课时，能迅速看出哪些材料可以翻译和重新编排吗？",
+      "test": "制作十份附有不同授权说明的模拟课件，请教师分别标出可改编的部分和缺失信息，统计误选数和判断耗时。",
+      "tags": [
+        "开放教材",
+        "开放教育资源",
+        "UNESCO",
+        "OER",
+        "open educational resources"
+      ],
+      "year": 2019
+    },
+    {
+      "id": "offline-classroom",
+      "title": "断网教室",
+      "domain": "learning",
+      "kind": "method",
+      "summary": "将课程、练习和反馈放在教室的一台设备上，学生通过局域网学习，恢复联网后再更新内容。",
+      "question": "外网中断一整周，课堂还剩多少环节能照常进行？",
+      "test": "用五台设备断开外网完成十节模拟课，中途重启服务。统计可打开的资源、成功保存的作答和恢复后丢失的进度。",
+      "tags": [
+        "离线教育",
+        "本地学习",
+        "局域网",
+        "Kolibri",
+        "offline learning"
+      ]
+    },
+    {
+      "id": "offline-library",
+      "title": "背包里的图书馆",
+      "domain": "learning",
+      "kind": "method",
+      "summary": "把精选的百科、图册与地方资料装入离线文档包，供流动课堂和图书角随时查阅。",
+      "question": "在有限的存储空间里，按课程选文和按热度选文哪种更实用？",
+      "test": "给两份文档包相同的容量上限，用 30 道真实课后问题查找资料，比较可答题数、断链数和查找时长。",
+      "tags": [
+        "离线百科",
+        "移动图书馆",
+        "本地资源",
+        "Kiwix",
+        "ZIM",
+        "offline library"
+      ]
+    },
+    {
+      "id": "course-update",
+      "title": "课本变了哪一页",
+      "domain": "learning",
+      "kind": "problem",
+      "summary": "教师给旧版课件写了批注，一旦原课更新了页码、题目或图表，批注就可能贴错地方。",
+      "question": "怎样发现一条批注已经失去原来的上下文？",
+      "test": "在一份带十条批注的课件中插页、换图并删题，对比按页码和按段落标识重连时的误挂数与待复核数。",
+      "tags": [
+        "版本迁移",
+        "批注",
+        "同步",
+        "course update",
+        "annotation"
+      ]
+    },
+    {
+      "id": "local-course",
+      "title": "乡音里的课堂",
+      "domain": "learning",
+      "kind": "method",
+      "summary": "由当地讲授者把陌生例子改成在地场景，让术语、原文、译文和修订理由可以逐条核对。",
+      "question": "换成学习者熟悉的例子后，他们还能把概念用到陌生问题上吗？",
+      "test": "为同一概念准备两种语言版本和两组情境题，交叉安排学习顺序，记录迁移题正确率和产生误解的术语。",
+      "tags": [
+        "本地化",
+        "方言",
+        "翻译",
+        "文化",
+        "Weblate",
+        "localization"
+      ]
+    },
+    {
+      "id": "sound-captions",
+      "title": "把声音写进字幕",
+      "domain": "learning",
+      "kind": "method",
+      "summary": "字幕除了对白，还要说清谁在发言，以及哪些提示音、停顿和环境声影响理解。",
+      "question": "关掉声音，学习者还能辨认演示中的关键时刻吗？",
+      "test": "选一段含五次声音提示的自制演示，请志愿者静音观看两种字幕，记录漏掉的事件、反应延迟和阅读负担。",
+      "tags": [
+        "听障",
+        "字幕",
+        "听觉提示",
+        "captions",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "diagram-text",
+      "title": "会说话的图表",
+      "domain": "learning",
+      "kind": "method",
+      "summary": "为复杂图表准备一句主要发现、详细的趋势说明和可逐行读取的数值表。",
+      "question": "只听文字说明，能否找到拐点、读出数值并分辨两条曲线？",
+      "test": "用屏幕阅读器测试三张自制图表。分别询问走势、极值和指定年份的差值，记录答对率及跳转次数。",
+      "tags": [
+        "视障",
+        "文字替代",
+        "读屏",
+        "屏幕阅读器",
+        "alt text",
+        "accessible charts"
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "一周后还记得吗",
+      "domain": "learning",
+      "kind": "problem",
+      "summary": "刚上完课能答对的知识，一周后可能难以回忆，更难在新情境下运用。",
+      "question": "学习总时间相同，分散复习能提高一周后的迁移表现吗？",
+      "test": "把难度相近的两组卡片随机分配给集中和分散复习，一周后换题测试，分开记录记忆题与应用题的得分。",
+      "tags": [
+        "学习效果",
+        "间隔复习",
+        "记忆",
+        "Anki",
+        "spaced repetition",
+        "retention"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "agenda-2030",
+      "to": "peace",
+      "type": "related_to",
+      "reason": "议程的目标 16 给出了观察和平与包容的具体方向。"
+    },
+    {
+      "from": "dialogue",
+      "to": "peace",
+      "type": "subgoal_of",
+      "reason": "和平处理分歧需要给各方表达和回应的空间。"
+    },
+    {
+      "from": "food",
+      "to": "peace",
+      "type": "subgoal_of",
+      "reason": "让各方能稳定获取食物，是探索减少资源争端的一条路径。"
+    },
+    {
+      "from": "missing-voices",
+      "to": "dialogue",
+      "type": "subgoal_of",
+      "reason": "没有发言机会的群体很容易被排除在共识之外。"
+    },
+    {
+      "from": "promise-tracker",
+      "to": "dialogue",
+      "type": "subgoal_of",
+      "reason": "协商结束后，参与者需要知道哪些意见改变了决策。"
+    },
+    {
+      "from": "food",
+      "to": "agenda-2030",
+      "type": "related_to",
+      "reason": "公平获得足够的食物对应目标 2.1。"
+    },
+    {
+      "from": "route-access",
+      "to": "food",
+      "type": "subgoal_of",
+      "reason": "有配额却无法按时到达领取点，仍会留下实际缺口。"
+    },
+    {
+      "from": "pantry-exchange",
+      "to": "food",
+      "type": "subgoal_of",
+      "reason": "站点间共享余量可用于检验局部短缺能否缓解。"
+    },
+    {
+      "from": "pickup-window",
+      "to": "route-access",
+      "type": "subgoal_of",
+      "reason": "调整发放时间可以检验距离以外的到达障碍。"
+    },
+    {
+      "from": "pickup-window",
+      "to": "pantry-exchange",
+      "type": "alternative_to",
+      "reason": "当物资滞留在站点时，可先试调整领取安排，也可转运至别处。"
+    },
+    {
+      "from": "pantry-exchange",
+      "to": "route-access",
+      "type": "depends_on",
+      "reason": "决定把物资送去哪里前，需要知道领取者能否到达。"
+    },
+    {
+      "from": "pickup-window",
+      "to": "missing-voices",
+      "type": "related_to",
+      "reason": "只统计线上预约和只接受线上意见，都会漏掉一部分需求。"
+    },
+    {
+      "from": "web-proposal",
+      "to": "collab",
+      "type": "related_to",
+      "reason": "可跨系统引用的文档让团队能接续前人留下的工作。"
+    },
+    {
+      "from": "search",
+      "to": "collab",
+      "type": "subgoal_of",
+      "reason": "发现其他人已在探索的路径，是选择合作或独立尝试的起点。"
+    },
+    {
+      "from": "merge-risk",
+      "to": "search",
+      "type": "subgoal_of",
+      "reason": "检索结果要容纳立场相反的近邻，避免把相关误作重复。"
+    },
+    {
+      "from": "claim-context",
+      "to": "merge-risk",
+      "type": "subgoal_of",
+      "reason": "先核对适用条件，再讨论两条主张是否可以合并。"
+    },
+    {
+      "from": "offline-branches",
+      "to": "collab",
+      "type": "subgoal_of",
+      "reason": "不同地区的作者可各自工作，在网络恢复后整合改动。"
+    },
+    {
+      "from": "reproduction",
+      "to": "collab",
+      "type": "subgoal_of",
+      "reason": "接手人需要能够独立复核上一位贡献者的结果。"
+    },
+    {
+      "from": "first-task",
+      "to": "collab",
+      "type": "subgoal_of",
+      "reason": "降低首次参与的难度，有助于扩大协作者来源。"
+    },
+    {
+      "from": "evidence-pack",
+      "to": "reproduction",
+      "type": "subgoal_of",
+      "reason": "通过固定输入和步骤，减少重做实验时要靠猜测的部分。"
+    },
+    {
+      "from": "evidence-pack",
+      "to": "claim-context",
+      "type": "depends_on",
+      "reason": "保存结果时还需记录结论的适用范围，后人才知道能否复用。"
+    },
+    {
+      "from": "claim-context",
+      "to": "web-proposal",
+      "type": "related_to",
+      "reason": "逐条给主张附上链接，让读者能直接回到原始材料。"
+    },
+    {
+      "from": "claim-context",
+      "to": "dialogue",
+      "type": "subgoal_of",
+      "reason": "给主张标出成立条件，便于区分事实分歧和偏好差异。"
+    },
+    {
+      "from": "promise-tracker",
+      "to": "claim-context",
+      "type": "depends_on",
+      "reason": "一项承诺只有保留原来的范围与时限，才方便事后核对。"
+    },
+    {
+      "from": "merge-risk",
+      "to": "offline-branches",
+      "type": "related_to",
+      "reason": "两份草稿即使能自动汇合，作者仍可能持相反主张。"
+    },
+    {
+      "from": "oer-2019",
+      "to": "learning-access",
+      "type": "related_to",
+      "reason": "可依法调整和分享的学习材料为本地适配提供了基础。"
+    },
+    {
+      "from": "offline-classroom",
+      "to": "learning-access",
+      "type": "subgoal_of",
+      "reason": "将练习和反馈留在本地，降低对持续联网的依赖。"
+    },
+    {
+      "from": "offline-library",
+      "to": "learning-access",
+      "type": "subgoal_of",
+      "reason": "为缺少稳定网络的学习者保留查资料的途径。"
+    },
+    {
+      "from": "offline-library",
+      "to": "offline-classroom",
+      "type": "alternative_to",
+      "reason": "只需要查阅资料时，可用轻量离线书库代替完整课堂服务。"
+    },
+    {
+      "from": "course-update",
+      "to": "offline-classroom",
+      "type": "subgoal_of",
+      "reason": "周期性更新课程时需要保护教师已经做的本地修改。"
+    },
+    {
+      "from": "course-update",
+      "to": "local-course",
+      "type": "subgoal_of",
+      "reason": "原文修订时，需要找出必须重新审校的本地译文。"
+    },
+    {
+      "from": "local-course",
+      "to": "learning-access",
+      "type": "subgoal_of",
+      "reason": "熟悉的语言和案例能降低进入课堂的理解门槛。"
+    },
+    {
+      "from": "local-course",
+      "to": "oer-2019",
+      "type": "related_to",
+      "reason": "翻译和改编课程前要核实每份素材的开放范围。"
+    },
+    {
+      "from": "sound-captions",
+      "to": "learning-access",
+      "type": "subgoal_of",
+      "reason": "把有意义的声音转为文字，使静音学习也能跟上演示。"
+    },
+    {
+      "from": "diagram-text",
+      "to": "learning-access",
+      "type": "subgoal_of",
+      "reason": "让依靠读屏工具的学习者也能查阅复杂图表。"
+    },
+    {
+      "from": "retention",
+      "to": "learning-access",
+      "type": "subgoal_of",
+      "reason": "能否学会并长期使用，比仅能打开课程更接近教学目标。"
+    },
+    {
+      "from": "retention",
+      "to": "reproduction",
+      "type": "related_to",
+      "reason": "评估复习效果时，需要保存试题版本、复习间隔和评分规则。"
+    },
+    {
+      "from": "course-update",
+      "to": "offline-branches",
+      "type": "related_to",
+      "reason": "课程维护也要处理远端原文和本地副本同时被改动的情况。"
+    },
+    {
+      "from": "first-task",
+      "to": "local-course",
+      "type": "subgoal_of",
+      "reason": "复核一条双语术语或在地例子，可以成为新贡献者的独立小任务。"
+    },
+    {
+      "from": "diagram-text",
+      "to": "missing-voices",
+      "type": "subgoal_of",
+      "reason": "用读屏工具也能理解公开数据，有助于减少讨论前的信息障碍。"
+    },
+    {
+      "from": "learning-access",
+      "to": "agenda-2030",
+      "type": "related_to",
+      "reason": "公共教育机会与学习成效都在议程的目标 4 中。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ref-agenda",
+      "targets": [
+        "agenda-2030",
+        "peace",
+        "food",
+        "learning-access"
+      ],
+      "title": "联合国《2030 年可持续发展议程》",
+      "url": "https://sdgs.un.org/2030agenda",
+      "note": "可查阅 2015 年通过的议程和各目标的联系。共同列入议程的目标仍需分别验证。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-goal16",
+      "targets": [
+        "peace",
+        "dialogue",
+        "missing-voices"
+      ],
+      "title": "联合国可持续发展目标 16",
+      "url": "https://sdgs.un.org/goals/goal16",
+      "note": "子目标 16.7 关注参与和代表性。一次协商的投票数无法说明全部群体是否有机会参与。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-polis",
+      "targets": [
+        "dialogue",
+        "missing-voices"
+      ],
+      "title": "Polis",
+      "url": "https://github.com/compdemocracy/polis",
+      "note": "可参考大规模开放式意见收集方式。平台只能分析已收集的意见，仍要追问谁没来。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-decidim",
+      "targets": [
+        "promise-tracker",
+        "dialogue"
+      ],
+      "title": "Decidim",
+      "url": "https://github.com/decidim/decidim",
+      "note": "可参考公众参与和提案管理流程。承诺能否兑现，还得查看实际执行记录。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-goal2",
+      "targets": [
+        "food",
+        "route-access"
+      ],
+      "title": "联合国可持续发展目标 2",
+      "url": "https://sdgs.un.org/goals/goal2",
+      "note": "子目标 2.1 关注全年获得充足食物的机会。本地图上的步行时间只覆盖其中一个因素。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-osrm",
+      "targets": [
+        "route-access",
+        "pantry-exchange"
+      ],
+      "title": "Open Source Routing Machine",
+      "url": "https://github.com/Project-OSRM/osrm-backend",
+      "note": "可估算路网上的距离和时间。道路数据、通行限制与营业时段仍需单独核对。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-pantry",
+      "targets": [
+        "pantry-exchange",
+        "food"
+      ],
+      "title": "Pantry for Good",
+      "url": "https://github.com/freeCodeCamp/pantry-for-good",
+      "note": "可参考食物银行库存和物流管理。跨站调拨的额外开销与受益分布需要重新测量。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-ofn",
+      "targets": [
+        "food",
+        "pickup-window"
+      ],
+      "title": "Open Food Network",
+      "url": "https://github.com/openfoodfoundation/openfoodnetwork",
+      "note": "可参考本地供货、分发与消费者之间的订单流程。不同渠道怎样分配名额仍需试验。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-osi",
+      "targets": [
+        "collab",
+        "first-task"
+      ],
+      "title": "Open Source Ideas",
+      "url": "https://github.com/open-source-ideas/ideas",
+      "note": "可观察如何公开征集项目构想。提案有人回应以后，还需跟踪实际交付和贡献署名。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-web-first",
+      "targets": [
+        "web-proposal",
+        "collab"
+      ],
+      "title": "Tim Berners-Lee · Information Management: A Proposal",
+      "url": "https://www.w3.org/History/1989/proposal.html",
+      "note": "W3C 保存的 1989 年提案解释了为何需要跨系统链接。如何在今天组织协作仍有多种选择。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-qdrant",
+      "targets": [
+        "search",
+        "merge-risk"
+      ],
+      "title": "Qdrant",
+      "url": "https://github.com/qdrant/qdrant",
+      "note": "可作为向量和混合检索的实验工具。相似度无法决定两条提议能否合并。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-embedding",
+      "targets": [
+        "search",
+        "merge-risk"
+      ],
+      "title": "FlagEmbedding",
+      "url": "https://github.com/FlagOpen/FlagEmbedding",
+      "note": "可参考文本向量检索与排序方法。中文否定句和跨语言短查询需要另做评测。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-statements",
+      "targets": [
+        "claim-context",
+        "merge-risk"
+      ],
+      "title": "Wikidata · Statements",
+      "url": "https://www.wikidata.org/wiki/Help:Statements",
+      "note": "可借鉴在具体陈述上附限定词和来源的做法。引用本身仍有可能不适用于该陈述。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-automerge",
+      "targets": [
+        "offline-branches",
+        "course-update"
+      ],
+      "title": "Automerge",
+      "url": "https://github.com/automerge/automerge",
+      "note": "可试验离线并发修改与同步。自动合并数据后，仍须由作者确认语义和批注落点。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-datalad",
+      "targets": [
+        "reproduction",
+        "course-update"
+      ],
+      "title": "DataLad",
+      "url": "https://github.com/datalad/datalad",
+      "note": "可参考代码和数据的版本管理。记录了版本也可能缺少读取文件的权限和实际运行环境。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-rocrate",
+      "targets": [
+        "evidence-pack",
+        "reproduction"
+      ],
+      "title": "Research Object Crate",
+      "url": "https://www.researchobject.org/ro-crate/",
+      "note": "可参考研究材料与元数据的打包方式。资料齐全与独立复现是两件需要分别检查的事。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-first-contributions",
+      "targets": [
+        "first-task"
+      ],
+      "title": "First Contributions",
+      "url": "https://github.com/firstcontributions/first-contributions",
+      "note": "可参考引导新手完成第一次贡献的分步练习。科研和内容贡献还需自己的验收条件。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-goal4",
+      "targets": [
+        "learning-access",
+        "retention"
+      ],
+      "title": "联合国可持续发展目标 4",
+      "url": "https://sdgs.un.org/goals/goal4",
+      "note": "可查阅机会公平和学习成果的指标。一次小测只能反映有限的课程表现。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-unesco-oer",
+      "targets": [
+        "oer-2019",
+        "learning-access",
+        "local-course"
+      ],
+      "title": "联合国教科文组织《关于开放教育资源的建议书》",
+      "url": "https://www.unesco.org/en/legal-affairs/recommendation-open-educational-resources-oer",
+      "note": "可查阅 2019 年通过的文件与开放教育资源定义。复用时要另外核对具体课件及插图的授权。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-kolibri",
+      "targets": [
+        "offline-classroom",
+        "course-update"
+      ],
+      "title": "Kolibri",
+      "url": "https://github.com/learningequality/kolibri",
+      "note": "可参考离线教学平台。特定网络中能支持的设备数与进度恢复表现需在当地实测。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-kiwix-tools",
+      "targets": [
+        "offline-library"
+      ],
+      "title": "Kiwix Tools",
+      "url": "https://github.com/kiwix/kiwix-tools",
+      "note": "可参考如何管理 ZIM 资料包并在本地提供查阅服务。选文是否覆盖学习需要另行评估。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-weblate",
+      "targets": [
+        "local-course",
+        "course-update"
+      ],
+      "title": "Weblate",
+      "url": "https://github.com/WeblateOrg/weblate",
+      "note": "可参考与版本控制结合的翻译流程。文化语境和教学效果仍需本地使用者审校。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-wai-captions",
+      "targets": [
+        "sound-captions"
+      ],
+      "title": "W3C WAI · Captions/Subtitles",
+      "url": "https://www.w3.org/WAI/media/av/captions/",
+      "note": "可参考对白之外需要写进字幕的声音信息。具体字幕的可读性与同步效果需要观众试用。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-wai-complex",
+      "targets": [
+        "diagram-text"
+      ],
+      "title": "W3C WAI · Complex Images",
+      "url": "https://www.w3.org/WAI/tutorials/images/complex/",
+      "note": "可参考复杂图形的简短介绍与详细说明。读者能否据此回答具体问题还需实测。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-anki",
+      "targets": [
+        "retention"
+      ],
+      "title": "Anki",
+      "url": "https://github.com/ankitects/anki",
+      "note": "可参考间隔复习工具的卡片和调度机制。记得卡片内容与能在新情境中应用仍需分开检验。",
+      "kind": "implementation"
+    }
+  ]
+}

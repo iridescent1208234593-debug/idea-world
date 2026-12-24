@@ -1,0 +1,121 @@
+.node-pick {
+  min-width: 0;
+}
+
+.route-select,
+.pick-relation {
+  align-items: start;
+}
+
+.pick-search {
+  position: relative;
+  margin: 6px 0;
+}
+
+.pick-search svg {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--muted);
+}
+
+dialog .pick-search input[type='search'] {
+  padding: 8px 10px 8px 33px;
+  background: white;
+}
+
+.pick-status:not(:empty) {
+  display: block;
+  margin-top: 6px;
+}
+
+.node-pick select {
+  text-overflow: ellipsis;
+}
+
+.node-pick select[size] {
+  padding: 0;
+}
+
+.node-pick option {
+  padding: 7px 9px;
+  text-overflow: ellipsis;
+}
+
+.pick-many {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 11px 13px;
+}
+
+.pick-many summary {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.pick-count {
+  float: right;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.pick-many .pick-search {
+  margin-top: 10px;
+}
+
+.pick-list {
+  overflow: auto;
+  max-height: clamp(108px, 19dvh, 165px);
+  overscroll-behavior: contain;
+}
+
+.pick-list label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 35px;
+  padding: 6px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.pick-list label:hover,
+.pick-list label:focus-within {
+  background: #f4f7fa;
+}
+
+.pick-list label:has(:checked) {
+  background: #eaf2f8;
+  color: #153e5b;
+}
+
+.pick-list label:has(:disabled) {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.pick-list input {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.pick-list small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 540px) {
+  .pair.route-select,
+  .pair.pick-relation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pick-list label {
+    min-height: 40px;
+  }
+}

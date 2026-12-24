@@ -1,0 +1,10 @@
+[
+{"from":"pollinator-count","to":"learning-access","type":"related_to","reason":"把花期和访花次数制成可离线的观察练习，检验没有实验室的班级能否重复计数。"},
+{"from":"collab","to":"biodiversity","type":"related_to","reason":"允许不同地方小组分叉同一套生境观察方案，标明物种记录的适用范围。"},
+{"from":"observation-bias","to":"search","type":"related_to","reason":"相似检索可以协助发现重复上传，仍需人工区分重复记录和两次独立观察。"},
+{"from":"food","to":"agrivoltaics","type":"related_to","reason":"同时记录作物产出、用电和销售去向，检查能否兼顾供电与本地食物供应。"},
+{"from":"openstreetmap","to":"dialogue","type":"related_to","reason":"把协商中的地点争议标回同一张底图，分别记录参与者的提议和可核查的现状。"},
+{"from":"clean-energy","to":"learning-access","type":"related_to","reason":"以离网教室实测的用电曲线检验小型供电方案能维持几小时教学。"},
+{"from":"earth-observation","to":"collab","type":"related_to","reason":"共享一张可追溯日期的公开影像，比较不同小组对同一区域变化的判读。"},
+{"from":"peace","to":"biodiversity","type":"related_to","reason":"跨界栖息地可以作为合作议题，合作监测本身不能证明冲突已经缓和。"}
+]

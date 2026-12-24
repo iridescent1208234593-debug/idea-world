@@ -1,0 +1,1134 @@
+{
+  "nodes": [
+    {
+      "id": "biodiversity",
+      "title": "生物多样性保护",
+      "domain": "ecology",
+      "kind": "vision",
+      "summary": "让本地物种有地方栖息，也有途径在不同栖息地之间移动。",
+      "question": "扩大保护面积时，哪些物种依然找不到连续的栖息地？",
+      "test": "选一条河谷，分别标出保护地和三类物种的活动范围，统计每类物种可达的斑块数与缺口长度。",
+      "tags": [
+        "自然保护",
+        "物种多样性",
+        "栖息地",
+        "生态系统",
+        "biodiversity conservation",
+        "habitat"
+      ]
+    },
+    {
+      "id": "ramsar",
+      "title": "湿地公约",
+      "domain": "ecology",
+      "kind": "milestone",
+      "summary": "各国代表在伊朗拉姆萨尔通过《湿地公约》，为湿地保护和合理利用建立合作框架。",
+      "question": "一片湿地列入名录后，枯水期的水面发生了什么变化？",
+      "test": "选取有列名日期与边界记录的湿地，比较列名前后各五年的同期水面面积，同时报告降水和观测缺口。",
+      "tags": [
+        "国际公约",
+        "拉姆萨尔",
+        "水鸟",
+        "Ramsar Convention",
+        "wetlands"
+      ],
+      "year": 1971
+    },
+    {
+      "id": "cbd",
+      "title": "生物多样性公约",
+      "domain": "ecology",
+      "kind": "milestone",
+      "summary": "《生物多样性公约》在里约地球峰会开放签署，将保护、可持续利用和遗传资源惠益分享纳入同一框架。",
+      "question": "一份地方保护计划能否让公众追踪每项承诺的进度？",
+      "test": "选三份公开行动计划，逐条查找基准年、量化指标、责任主体和更新日期，公布四项信息齐全的比例。",
+      "tags": [
+        "地球峰会",
+        "国际合作",
+        "里约",
+        "Convention on Biological Diversity",
+        "CBD"
+      ],
+      "year": 1992
+    },
+    {
+      "id": "urban-habitat",
+      "title": "城市栖息地",
+      "domain": "ecology",
+      "kind": "problem",
+      "summary": "找出公园、河岸和街角绿地之间的断点，判断小动物能否穿过街区。",
+      "question": "同样面积的绿地，集中在一处和分散在街区有什么差别？",
+      "test": "固定绿地总面积，绘制集中、分散和带状三种布局，在三档活动距离下比较可达斑块比例。",
+      "tags": [
+        "公园",
+        "绿地",
+        "城市生态",
+        "urban habitat",
+        "green spaces"
+      ]
+    },
+    {
+      "id": "migration-corridor",
+      "title": "迁徙廊道",
+      "domain": "ecology",
+      "kind": "problem",
+      "summary": "寻找迁徙动物在栖息地之间最难通过、绕行代价最高的地段。",
+      "question": "一条被道路切断的通道，有没有可供绕行的第二条路线？",
+      "test": "在模拟地形上依次封闭三个狭窄通道，记录剩余路线与绕行距离，再用公开的粗尺度分布图交叉核查。",
+      "tags": [
+        "迁徙",
+        "连通性",
+        "生态廊道",
+        "动物迁移",
+        "wildlife corridor",
+        "habitat connectivity"
+      ]
+    },
+    {
+      "id": "observation-bias",
+      "title": "观测偏差",
+      "domain": "ecology",
+      "kind": "problem",
+      "summary": "辨别地图上的空白究竟来自物种稀少，还是很少有人去观察。",
+      "question": "把观察时长和访查次数调成一致后，热门地点还会排在前面吗？",
+      "test": "将同季节的完整观测清单按时长分组，每个网格随机抽取相同份数，重复百次并记录热点排名变化。",
+      "tags": [
+        "公民科学",
+        "志愿者",
+        "采样偏差",
+        "鸟类调查",
+        "eBird",
+        "sampling bias",
+        "citizen science"
+      ]
+    },
+    {
+      "id": "pollinator-count",
+      "title": "传粉昆虫计数",
+      "domain": "ecology",
+      "kind": "method",
+      "summary": "用十分钟的定点记录，追踪街角花丛有哪些昆虫来访。",
+      "question": "同一片花丛，两名观察者记录的访花次数相差多少？",
+      "test": "两人同时独立观察同一花种的半米见方样地，记录天气、花数和各类访花次数，重复六轮并比较计数差。",
+      "tags": [
+        "蜜蜂",
+        "蝴蝶",
+        "授粉",
+        "传粉者",
+        "访花昆虫",
+        "pollinators",
+        "FIT Count"
+      ]
+    },
+    {
+      "id": "habitat-sandbox",
+      "title": "廊道模拟沙盘",
+      "domain": "ecology",
+      "kind": "method",
+      "summary": "在格网上模拟动物寻找食物的路径，测试新增绿地能否连接孤立的公园。",
+      "question": "相同预算下，修补一个断点和撒开布置小绿地，哪种更有用？",
+      "test": "生成两组面积相同的格网，用相同的三十组随机种子运行模型，比较抵达率、步数中位数和失败分布。",
+      "tags": [
+        "智能体",
+        "模拟实验",
+        "景观连通性",
+        "Mesa",
+        "agent-based model",
+        "Circuitscape"
+      ]
+    },
+    {
+      "id": "lights-out",
+      "title": "候鸟熄灯日历",
+      "domain": "ecology",
+      "kind": "method",
+      "summary": "把候鸟迁飞高峰标进日历，提醒楼宇减少不必要的夜间装饰照明。",
+      "question": "只在高峰夜提醒，能覆盖多少迁飞活动？",
+      "test": "用上一季分区预报生成提醒，再按当晚观测强度回放，与相同天数的固定日期方案比较覆盖率和漏报夜数。",
+      "tags": [
+        "候鸟",
+        "夜间灯光",
+        "光污染",
+        "迁飞",
+        "BirdCast",
+        "lights out",
+        "bird migration"
+      ]
+    },
+    {
+      "id": "wetland-water",
+      "title": "湿地水面日历",
+      "domain": "ecology",
+      "kind": "method",
+      "summary": "按月标记湿地里常年有水、季节积水和缺少观测的区域。",
+      "question": "多云月份的影像缺口会不会被误读为湿地干涸？",
+      "test": "选取有逐月记录的湖区，模拟遮挡部分影像，比较剔除缺测与将缺测算作干地时的水面占比误差。",
+      "tags": [
+        "湿地遥感",
+        "水体变化",
+        "季节性",
+        "水面",
+        "surface water",
+        "wetland monitoring"
+      ]
+    },
+    {
+      "id": "clean-energy",
+      "title": "清洁能源普及",
+      "domain": "energy",
+      "kind": "vision",
+      "summary": "让更多社区用得起清洁电力，在日落后和连续阴天也能稳定用电。",
+      "question": "同样的资金投向发电、储能或节能，哪种组合能让更多家庭受益？",
+      "test": "为三个用电结构不同的模拟社区设定相同预算，用一整年的逐时数据比较清洁电力占比、缺电时长和户均费用。",
+      "tags": [
+        "可再生能源",
+        "能源公平",
+        "能源转型",
+        "清洁电力",
+        "clean energy",
+        "renewable energy",
+        "SDG 7"
+      ]
+    },
+    {
+      "id": "silicon-pv",
+      "title": "硅太阳能电池",
+      "domain": "energy",
+      "kind": "milestone",
+      "summary": "贝尔实验室展示了能把阳光转化为电能的硅太阳能电池。",
+      "question": "电池效率相同时，屋顶朝向会让全年发电量相差多少？",
+      "test": "固定天气、面积、倾角和电池参数，只改变朝向，计算东、南、西、北四种朝向的逐月发电量。",
+      "tags": [
+        "光伏",
+        "半导体",
+        "贝尔实验室",
+        "silicon solar cell",
+        "photovoltaics",
+        "Bell Labs"
+      ],
+      "year": 1954
+    },
+    {
+      "id": "lithium-ion",
+      "title": "锂离子电池商用",
+      "domain": "energy",
+      "kind": "milestone",
+      "summary": "首批商用锂离子电池在日本上市，可充电电池由此多了一条技术路线。",
+      "question": "为便携设备设计的电池指标，哪些也适合衡量社区储能？",
+      "test": "用同一组公开规格，分别按单位重量储电量和估算寿命期可放电量排序，列出名次变化及缺少的参数。",
+      "tags": [
+        "锂电池",
+        "储能材料",
+        "可充电电池",
+        "lithium-ion battery",
+        "energy storage"
+      ],
+      "year": 1991
+    },
+    {
+      "id": "solar-mismatch",
+      "title": "光伏供需错配",
+      "domain": "energy",
+      "kind": "problem",
+      "summary": "中午的光伏电力可能用不完，傍晚用电上升时太阳已经落山。",
+      "question": "光伏装机量翻倍后，社区傍晚最陡的一小时供电缺口会怎样变化？",
+      "test": "将一天的逐时负荷减去三档光伏出力，计算午间剩余电量和傍晚净负荷最大每小时增幅。",
+      "tags": [
+        "鸭子曲线",
+        "电网",
+        "弃光",
+        "晚高峰",
+        "净负荷",
+        "duck curve",
+        "solar ramp"
+      ]
+    },
+    {
+      "id": "solar-land",
+      "title": "光伏用地冲突",
+      "domain": "energy",
+      "kind": "problem",
+      "summary": "寻找能发电又尽量少占用耕地、湿地和动物通道的场址。",
+      "question": "排除生态敏感地块后，要满足同一发电目标还剩多少空间？",
+      "test": "在匿名样区逐层排除水面、优质耕地和潜在廊道，记录每一步剩余面积与预估年发电量的变化。",
+      "tags": [
+        "土地利用",
+        "光伏选址",
+        "生境保护",
+        "solar siting",
+        "land use"
+      ]
+    },
+    {
+      "id": "rooftop-solar",
+      "title": "屋顶光伏地图",
+      "domain": "energy",
+      "kind": "method",
+      "summary": "为每片屋顶估算全年可发电量，同时标出数据不足和遮阴严重的区域。",
+      "question": "把树木和邻楼的阴影算进去，会改变优先勘察的屋顶名单吗？",
+      "test": "选十栋有授权模型的建筑，分别估算无遮挡和逐时遮阴下的发电量，检查前五名的重合率与现场抽查误差。",
+      "tags": [
+        "太阳能",
+        "分布式发电",
+        "屋顶",
+        "建筑阴影",
+        "pvlib",
+        "rooftop solar"
+      ]
+    },
+    {
+      "id": "community-battery",
+      "title": "社区共享储能",
+      "domain": "energy",
+      "kind": "method",
+      "summary": "在社区模拟电网里，把白天剩余的太阳能留到晚高峰使用。",
+      "question": "多加一小时储能容量，还能减少多少晚间购电？",
+      "test": "用相同负荷和光伏序列，固定功率、充放电效率和期末电量，比较零至四小时储能方案的购电峰值及能量损耗。",
+      "tags": [
+        "微电网",
+        "共享电池",
+        "电网调度",
+        "PyPSA",
+        "community battery",
+        "storage"
+      ]
+    },
+    {
+      "id": "demand-shift",
+      "title": "弹性用电排程",
+      "domain": "energy",
+      "kind": "method",
+      "summary": "把可推迟的用电任务排到日照充足的时段，让用户自行设置完成期限。",
+      "question": "如果只移动一小部分用电任务，能消化多少午间剩余电力？",
+      "test": "生成一百条带最早开始和最晚结束时间的任务，对比立即执行与按发电预报排程的自用率、延期率和新峰值。",
+      "tags": [
+        "削峰填谷",
+        "需求响应",
+        "负荷转移",
+        "智能用电",
+        "demand response",
+        "load shifting"
+      ]
+    },
+    {
+      "id": "pv-recovery",
+      "title": "光伏材料回收",
+      "domain": "energy",
+      "kind": "method",
+      "summary": "按安装年份追踪退役组件，估计各年能回收多少玻璃、铝和硅。",
+      "question": "组件多用五年，会把回收高峰推迟多久？",
+      "test": "输入相同的历年装机规模，调整寿命分布和回收率，分别记录退役峰值年份、回收质量与仍需补充的原料量。",
+      "tags": [
+        "循环经济",
+        "材料流",
+        "太阳能板",
+        "组件退役",
+        "PV ICE",
+        "recycling",
+        "circular economy"
+      ]
+    },
+    {
+      "id": "agrivoltaics",
+      "title": "农光共用",
+      "domain": "energy",
+      "kind": "method",
+      "summary": "在同一片土地上安排作物和光伏板，记录发电、收成与访花昆虫活动。",
+      "question": "板间距拉大后，新增作物收成与减少的发电量各是多少？",
+      "test": "选同一季节、同类作物的两种板间距和露天对照，按公顷报告产量、发电量、用水量和定时访花次数。",
+      "tags": [
+        "农光互补",
+        "农业",
+        "授粉",
+        "光伏板",
+        "农田",
+        "agrivoltaics",
+        "solar farming"
+      ]
+    },
+    {
+      "id": "earth-observation",
+      "title": "地球观测",
+      "domain": "space",
+      "kind": "vision",
+      "summary": "把不同年代的卫星影像和地面记录放到同一张地图上，让每处变化都有据可查。",
+      "question": "两支团队独立处理同一片区域，会圈出相同的变化范围吗？",
+      "test": "公开样区、影像编号和时间窗，请两组独立标记变化，比较重叠面积占并集的比例并复查分歧最大的地块。",
+      "tags": [
+        "对地观测",
+        "遥感",
+        "卫星影像",
+        "地理信息",
+        "earth observation",
+        "remote sensing",
+        "GIS"
+      ]
+    },
+    {
+      "id": "sputnik",
+      "title": "首颗人造卫星",
+      "domain": "space",
+      "kind": "milestone",
+      "summary": "苏联发射斯普特尼克一号，人类第一次把人造卫星送入地球轨道。",
+      "question": "卫星绕地球一周，地面同一地点也能再看到它吗？",
+      "test": "在简化地球模型上按约九十八分钟的周期绘制三圈地面轨迹，比较计入和忽略地球自转时相邻轨迹的经度差。",
+      "tags": [
+        "航天史",
+        "太空探索",
+        "人造地球卫星",
+        "斯普特尼克",
+        "Sputnik 1",
+        "satellite"
+      ],
+      "year": 1957
+    },
+    {
+      "id": "tiros",
+      "title": "气象卫星试验",
+      "domain": "space",
+      "kind": "milestone",
+      "summary": "美国发射 TIROS-1，通过在轨电视摄像机试验从太空观测云系。",
+      "question": "每天只拍一张云图，会漏掉多少短暂出现的云团？",
+      "test": "取一段逐小时云图，分别每三小时、六小时和一天抽帧，统计人工标记的短时云团有多少未被抽中。",
+      "tags": [
+        "天气预报",
+        "云图",
+        "气象卫星",
+        "TIROS-1",
+        "weather satellite"
+      ],
+      "year": 1960
+    },
+    {
+      "id": "landsat",
+      "title": "陆地卫星一号",
+      "domain": "space",
+      "kind": "milestone",
+      "summary": "后来改称 Landsat 1 的地球资源技术卫星升空，开始从轨道上系统观测陆地资源。",
+      "question": "河道边界在粗分辨率影像中会偏移多少？",
+      "test": "将一张有已知岸线的高清图降采样到三十米和六十米，按同一规则提取岸线，报告位置误差和消失的窄河段数量。",
+      "tags": [
+        "地球资源卫星",
+        "陆地卫星",
+        "多光谱",
+        "Landsat 1",
+        "ERTS-1",
+        "land cover"
+      ],
+      "year": 1972
+    },
+    {
+      "id": "openstreetmap",
+      "title": "开放街图",
+      "domain": "space",
+      "kind": "milestone",
+      "summary": "OpenStreetMap 项目在英国发起，志愿者可以共同绘制和修订地理要素。",
+      "question": "比卫星影像更新的道路，能否从地图编辑记录中找到来历？",
+      "test": "在选定街区抽查二十条道路，记录影像日期、地图编辑时间和标注来源，统计能追溯变化时间的条数。",
+      "tags": [
+        "开源地图",
+        "众包地图",
+        "协作制图",
+        "地理数据",
+        "OpenStreetMap",
+        "OSM",
+        "mapping"
+      ],
+      "year": 2004
+    },
+    {
+      "id": "cloud-gaps",
+      "title": "云层遮挡",
+      "domain": "space",
+      "kind": "problem",
+      "summary": "云和云影会盖住光学卫星看到的地面，连续阴雨时尤其难以定位变化日期。",
+      "question": "一年里哪些地方最久看不到清晰的地面？",
+      "test": "按影像质量标记剔除云和云影，逐格计算有效观测次数与最长缺测天数，抽查标错的雪地和亮屋顶。",
+      "tags": [
+        "云掩膜",
+        "光学遥感",
+        "缺失数据",
+        "cloud mask",
+        "cloud shadow",
+        "Landsat QA"
+      ]
+    },
+    {
+      "id": "sensor-drift",
+      "title": "跨卫星观测差异",
+      "domain": "space",
+      "kind": "problem",
+      "summary": "把仪器和拍摄条件造成的色差，从真正的地表变化中分离出来。",
+      "question": "在相近日期拍摄的同一块裸地上，各波段读数是否存在稳定偏差？",
+      "test": "筛选两颗卫星同期无云样本，按地表类型比较校正前后的反射率差值中位数，并留出独立地块复查。",
+      "tags": [
+        "传感器",
+        "辐射校正",
+        "反射率",
+        "跨传感器",
+        "sensor harmonization",
+        "reflectance"
+      ]
+    },
+    {
+      "id": "surface-mosaic",
+      "title": "多时相拼图",
+      "domain": "space",
+      "kind": "method",
+      "summary": "为每个位置选取清晰的卫星影像拼成底图，同时保留每个像素的拍摄日期。",
+      "question": "把选片窗口从七天扩到一个月，会换来多少覆盖，又损失多少时效？",
+      "test": "固定同一目标日期，用七天、十四天和三十天窗口各做一次拼图，比较有效覆盖率及像素日期偏差的中位数。",
+      "tags": [
+        "影像合成",
+        "多源遥感",
+        "拼接",
+        "时间序列",
+        "HLS",
+        "mosaic",
+        "Open Data Cube"
+      ]
+    },
+    {
+      "id": "radar-water",
+      "title": "雷达积水图",
+      "domain": "space",
+      "kind": "method",
+      "summary": "利用阴雨天也能获取的雷达影像，回看一次洪水前后新增的水面。",
+      "question": "城市建筑阴影和真实积水，哪些最容易被算法混淆？",
+      "test": "对一场历史洪水选取同轨道的前后影像，分别在城区和农田用同期独立记录核查，报告误报率与漏检率。",
+      "tags": [
+        "洪涝",
+        "水体提取",
+        "合成孔径雷达",
+        "哨兵一号",
+        "SAR",
+        "Sentinel-1",
+        "flood mapping"
+      ]
+    },
+    {
+      "id": "local-terrain",
+      "title": "社区地形图",
+      "domain": "space",
+      "kind": "method",
+      "summary": "从获准使用的多角度照片重建街区高程和建筑轮廓，补充平面地图缺少的高度信息。",
+      "question": "哪类屋顶和树冠最容易在重建中产生空洞？",
+      "test": "用同一组授权样片重建高程模型，按屋顶、树冠和开阔地分别计算空洞比例及独立检查点的高程误差。",
+      "tags": [
+        "三维地图",
+        "摄影测量",
+        "点云",
+        "数字高程模型",
+        "OpenDroneMap",
+        "ODM",
+        "photogrammetry",
+        "3D mapping"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "ramsar",
+      "to": "biodiversity",
+      "type": "related_to",
+      "reason": "湿地公约为水鸟和其他湿地物种提供了跨地域保护框架。"
+    },
+    {
+      "from": "cbd",
+      "to": "biodiversity",
+      "type": "related_to",
+      "reason": "公约将生物多样性保护确立为国际合作目标。"
+    },
+    {
+      "from": "urban-habitat",
+      "to": "biodiversity",
+      "type": "subgoal_of",
+      "reason": "城市绿地能为保护区之外的本地物种提供活动空间。"
+    },
+    {
+      "from": "migration-corridor",
+      "to": "biodiversity",
+      "type": "subgoal_of",
+      "reason": "迁徙物种需要在繁殖地、越冬地和停歇点之间往返。"
+    },
+    {
+      "from": "observation-bias",
+      "to": "biodiversity",
+      "type": "subgoal_of",
+      "reason": "识别采样空白有助于把调查资源投向长期被忽略的区域。"
+    },
+    {
+      "from": "pollinator-count",
+      "to": "urban-habitat",
+      "type": "subgoal_of",
+      "reason": "同一种花上的重复计数可以帮助比较不同街区的访花活动。"
+    },
+    {
+      "from": "pollinator-count",
+      "to": "observation-bias",
+      "type": "subgoal_of",
+      "reason": "固定样地和观察时长，再让两名观察者独立计数，可以估计观察者造成的偏差。"
+    },
+    {
+      "from": "habitat-sandbox",
+      "to": "urban-habitat",
+      "type": "subgoal_of",
+      "reason": "可在调整真实街区之前试算多种绿地布局。"
+    },
+    {
+      "from": "habitat-sandbox",
+      "to": "migration-corridor",
+      "type": "subgoal_of",
+      "reason": "改变模拟地形的通行代价，可检验备选通道对阻断的敏感性。"
+    },
+    {
+      "from": "lights-out",
+      "to": "migration-corridor",
+      "type": "subgoal_of",
+      "reason": "迁飞路径经过城市时，选择合适的熄灯日期有望减少光干扰。"
+    },
+    {
+      "from": "lights-out",
+      "to": "urban-habitat",
+      "type": "related_to",
+      "reason": "楼宇灯光是观测城市夜间栖息环境的一项可调因素。"
+    },
+    {
+      "from": "wetland-water",
+      "to": "ramsar",
+      "type": "related_to",
+      "reason": "水面日历能协助追踪列名湿地的季节性变化。"
+    },
+    {
+      "from": "wetland-water",
+      "to": "migration-corridor",
+      "type": "subgoal_of",
+      "reason": "迁徙水鸟抵达停歇地时，那里是否仍有水是一项可查的条件。"
+    },
+    {
+      "from": "wetland-water",
+      "to": "cloud-gaps",
+      "type": "related_to",
+      "reason": "缺少有效影像的月份需要在水面日历上单独标示。"
+    },
+    {
+      "from": "wetland-water",
+      "to": "earth-observation",
+      "type": "subgoal_of",
+      "reason": "湿地水面是可用多年遥感资料重复观察的地表变化。"
+    },
+    {
+      "from": "silicon-pv",
+      "to": "clean-energy",
+      "type": "related_to",
+      "reason": "硅电池是将日照转为可用电力的一条技术路线。"
+    },
+    {
+      "from": "lithium-ion",
+      "to": "clean-energy",
+      "type": "related_to",
+      "reason": "可充电电池可在发电和用电之间提供时间缓冲。"
+    },
+    {
+      "from": "solar-mismatch",
+      "to": "clean-energy",
+      "type": "subgoal_of",
+      "reason": "改善发用电时段的匹配，有助于在用电高峰继续使用清洁电力。"
+    },
+    {
+      "from": "solar-land",
+      "to": "clean-energy",
+      "type": "subgoal_of",
+      "reason": "找到合适的空间，是扩大太阳能部署时需要解决的一个问题。"
+    },
+    {
+      "from": "rooftop-solar",
+      "to": "solar-land",
+      "type": "subgoal_of",
+      "reason": "利用已有屋顶可以减少部分新增地面用地需求。"
+    },
+    {
+      "from": "rooftop-solar",
+      "to": "silicon-pv",
+      "type": "derived_from",
+      "reason": "把硅电池的发电特性与建筑朝向、日照数据结合，可以估算屋顶潜力。"
+    },
+    {
+      "from": "rooftop-solar",
+      "to": "local-terrain",
+      "type": "related_to",
+      "reason": "社区三维模型可以辅助估计邻楼遮阴和屋顶坡向。"
+    },
+    {
+      "from": "community-battery",
+      "to": "solar-mismatch",
+      "type": "subgoal_of",
+      "reason": "储存午间余电，供日落后使用。"
+    },
+    {
+      "from": "community-battery",
+      "to": "lithium-ion",
+      "type": "related_to",
+      "reason": "锂离子电池是可纳入社区储能模型的一种选择。"
+    },
+    {
+      "from": "demand-shift",
+      "to": "solar-mismatch",
+      "type": "subgoal_of",
+      "reason": "把灵活负荷移到中午，可以就地消纳一部分光伏电量。"
+    },
+    {
+      "from": "demand-shift",
+      "to": "community-battery",
+      "type": "alternative_to",
+      "reason": "一种调整用电时间，另一种调整供电时间，可对同一条负荷曲线分别试算。"
+    },
+    {
+      "from": "pv-recovery",
+      "to": "clean-energy",
+      "type": "subgoal_of",
+      "reason": "扩大光伏装机的同时，也需为未来的退役材料安排去处。"
+    },
+    {
+      "from": "pv-recovery",
+      "to": "silicon-pv",
+      "type": "related_to",
+      "reason": "硅组件的材料组成决定了回收模型需要核算的原料种类。"
+    },
+    {
+      "from": "agrivoltaics",
+      "to": "solar-land",
+      "type": "subgoal_of",
+      "reason": "农田共用方案可以试验同一块地能否兼顾生产和发电。"
+    },
+    {
+      "from": "agrivoltaics",
+      "to": "rooftop-solar",
+      "type": "alternative_to",
+      "reason": "两者分别利用农业用地和已有建筑，适合在同一发电目标下比较。"
+    },
+    {
+      "from": "agrivoltaics",
+      "to": "pollinator-count",
+      "type": "related_to",
+      "reason": "定时计数让用地比较多一项可重复的生态观测。"
+    },
+    {
+      "from": "solar-land",
+      "to": "migration-corridor",
+      "type": "related_to",
+      "reason": "选址时叠加迁徙路线，有助于及早识别潜在通行障碍。"
+    },
+    {
+      "from": "sputnik",
+      "to": "earth-observation",
+      "type": "related_to",
+      "reason": "人造卫星成功入轨是后来在轨观测地球的航天技术背景。"
+    },
+    {
+      "from": "tiros",
+      "to": "earth-observation",
+      "type": "related_to",
+      "reason": "气象卫星试验将云系作为在轨观测对象。"
+    },
+    {
+      "from": "tiros",
+      "to": "sputnik",
+      "type": "related_to",
+      "reason": "两次任务分别展示了卫星入轨和从轨道回传地球图像的能力。"
+    },
+    {
+      "from": "landsat",
+      "to": "earth-observation",
+      "type": "related_to",
+      "reason": "陆地卫星计划积累了可回看的地表影像。"
+    },
+    {
+      "from": "openstreetmap",
+      "to": "earth-observation",
+      "type": "related_to",
+      "reason": "地面制图记录可为解释遥感影像中的变化提供线索。"
+    },
+    {
+      "from": "cloud-gaps",
+      "to": "earth-observation",
+      "type": "subgoal_of",
+      "reason": "为判断地表何时变化，需先识别能看清地面的日期。"
+    },
+    {
+      "from": "sensor-drift",
+      "to": "earth-observation",
+      "type": "subgoal_of",
+      "reason": "跨越多代传感器做长期比较，需要识别仪器带来的差异。"
+    },
+    {
+      "from": "sensor-drift",
+      "to": "landsat",
+      "type": "related_to",
+      "reason": "回看跨代陆地卫星资料时，要区分成像条件和地表变化。"
+    },
+    {
+      "from": "surface-mosaic",
+      "to": "cloud-gaps",
+      "type": "subgoal_of",
+      "reason": "从多个日期选择无云像素，可以填补单次拍摄的部分缺口。"
+    },
+    {
+      "from": "surface-mosaic",
+      "to": "sensor-drift",
+      "type": "depends_on",
+      "reason": "联合多颗卫星拼图前，需要先评估不同传感器之间的偏差。"
+    },
+    {
+      "from": "radar-water",
+      "to": "cloud-gaps",
+      "type": "subgoal_of",
+      "reason": "在连续阴雨期，雷达可以补充光学影像缺失的地表信息。"
+    },
+    {
+      "from": "radar-water",
+      "to": "surface-mosaic",
+      "type": "alternative_to",
+      "reason": "追查一场短时积水时，可分别尝试同日雷达观测和多日光学拼图。"
+    },
+    {
+      "from": "radar-water",
+      "to": "wetland-water",
+      "type": "related_to",
+      "reason": "结合常年水面分布，有助于区分新淹区域与原有湖泊。"
+    },
+    {
+      "from": "local-terrain",
+      "to": "earth-observation",
+      "type": "subgoal_of",
+      "reason": "近地影像可补充卫星难以分辨的街区高差。"
+    },
+    {
+      "from": "local-terrain",
+      "to": "openstreetmap",
+      "type": "related_to",
+      "reason": "可在同一街区核对平面建筑轮廓与三维模型的覆盖范围。"
+    },
+    {
+      "from": "local-terrain",
+      "to": "urban-habitat",
+      "type": "related_to",
+      "reason": "局部地形有助于核查平面地图上看不见的高差和障碍。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ref-ramsar",
+      "targets": [
+        "ramsar",
+        "wetland-water"
+      ],
+      "title": "湿地公约秘书处 · 公约沿革",
+      "url": "https://www.ramsar.org/about-convention-wetlands",
+      "note": "可核对公约的通过地点、年份及宗旨。具体湿地的保护成效需要当地时间序列。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-cbd-history",
+      "targets": [
+        "cbd",
+        "biodiversity"
+      ],
+      "title": "生物多样性公约秘书处 · 历史",
+      "url": "https://www.cbd.int/history",
+      "note": "记录文本通过、开放签署和生效的不同时间，未评价各地履约进度。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-cbd-urban",
+      "targets": [
+        "urban-habitat",
+        "biodiversity"
+      ],
+      "title": "昆明－蒙特利尔全球生物多样性框架 · 目标 12",
+      "url": "https://www.cbd.int/gbf/targets/12",
+      "note": "城市绿色和蓝色空间的质量与连通性均列入目标。不同动物的活动距离需另行估计。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-cms-infrastructure",
+      "targets": [
+        "migration-corridor"
+      ],
+      "title": "迁徙物种公约 · 基础设施与迁徙",
+      "url": "https://www.cms.int/species/threats/infrastructure",
+      "note": "介绍基础设施阻隔迁徙的机制，具体通道的位置需要区域调查。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-ebird",
+      "targets": [
+        "observation-bias"
+      ],
+      "title": "eBird · 数据分析实践指南",
+      "url": "https://ebird.github.io/ebird-best-practices/",
+      "note": "提供观测清单处理和相遇率估计方法。未被观察到的物种仍可能存在。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-fit-count",
+      "targets": [
+        "pollinator-count"
+      ],
+      "title": "英国传粉者监测计划 · FIT Counts",
+      "url": "https://ukpoms.org.uk/fit-counts",
+      "note": "提供访花计数的时长、样方和记录办法。计数只能反映访花活动，授粉效果需另测。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-circuitscape",
+      "targets": [
+        "habitat-sandbox",
+        "migration-corridor"
+      ],
+      "title": "Circuitscape",
+      "url": "https://circuitscape.org/",
+      "note": "用电路模型分析多条潜在路径和瓶颈，推算的通道需用独立观测核查。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-mesa",
+      "targets": [
+        "habitat-sandbox"
+      ],
+      "title": "Mesa",
+      "url": "https://github.com/mesa/mesa",
+      "note": "提供智能体、空间和模拟运行工具。动物行为规则与参数要按研究对象另行设定。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-birdcast",
+      "targets": [
+        "lights-out"
+      ],
+      "title": "BirdCast · Turn Lights Out",
+      "url": "https://birdcast.org/lights-out/",
+      "note": "展示如何把迁飞预警转成熄灯提醒。跨地区使用需更换预报和观测资料。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-surface-water",
+      "targets": [
+        "wetland-water"
+      ],
+      "title": "欧盟联合研究中心 · 全球地表水浏览器",
+      "url": "https://global-surface-water.appspot.com/",
+      "note": "可查看地表水在不同时间的分布，仅凭水面范围无法判断水质和生境质量。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-sdg-seven",
+      "targets": [
+        "clean-energy"
+      ],
+      "title": "联合国可持续发展目标 7",
+      "url": "https://sdgs.un.org/goals/goal7",
+      "note": "可查能源可及性和可再生能源占比等指标，社区预算及负担能力仍需本地数据。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-silicon-history",
+      "targets": [
+        "silicon-pv"
+      ],
+      "title": "美国能源部 · 光伏电池与系统教学资料",
+      "url": "https://www.energy.gov/sites/default/files/2014/06/f16/solar_photovoltaiccells.pdf",
+      "note": "第 3 页介绍了硅电池的早期发展。历史器件性能只能作为技术背景。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-yoshino",
+      "targets": [
+        "lithium-ion"
+      ],
+      "title": "吉野彰 · 锂离子电池简史与未来",
+      "url": "https://www.nobelprize.org/uploads/2019/10/yoshino-lecture.pdf",
+      "note": "诺贝尔奖演讲记录了商用锂离子电池在日本上市的年份，具体储能项目还需独立的性能数据。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-duck-curve",
+      "targets": [
+        "solar-mismatch"
+      ],
+      "title": "美国能源部 · 光伏发电与鸭子曲线",
+      "url": "https://www.energy.gov/cmei/solar/articles/confronting-duck-curve-how-address-over-generation-solar-energy",
+      "note": "加州案例解释了午间余电和傍晚爬坡的成因。不同地区的峰值时段可能不同。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-agrivoltaics",
+      "targets": [
+        "solar-land",
+        "agrivoltaics"
+      ],
+      "title": "美国能源部 · 农业与太阳能共址研究",
+      "url": "https://www.energy.gov/cmei/systems/agrivoltaics-solar-and-agriculture-co-location",
+      "note": "列出作物生产、灌溉和传粉者生境等研究方向，效果随作物和气候而变。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-pvlib",
+      "targets": [
+        "rooftop-solar",
+        "silicon-pv"
+      ],
+      "title": "pvlib Python",
+      "url": "https://github.com/pvlib/pvlib-python",
+      "note": "可用于模拟光伏系统出力。屋顶几何、局部遮阴和历史天气需要另外提供。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-pypsa",
+      "targets": [
+        "community-battery",
+        "solar-mismatch"
+      ],
+      "title": "PyPSA",
+      "url": "https://github.com/PyPSA/PyPSA",
+      "note": "支持电力系统与储能建模。模拟结果取决于输入的负荷、成本与网络约束。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-iea-demand",
+      "targets": [
+        "demand-shift"
+      ],
+      "title": "国际能源署 · 需求响应术语",
+      "url": "https://www.iea.org/glossary",
+      "note": "给出负荷转移和削减的定义。用户愿意接受多长延迟，需要单独调查。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-pv-ice",
+      "targets": [
+        "pv-recovery"
+      ],
+      "title": "PV ICE",
+      "url": "https://github.com/NatLabRockies/PV_ICE",
+      "note": "可模拟光伏组件生命周期中的材料和能量流，实际回收率需用当地记录校准。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-odc",
+      "targets": [
+        "earth-observation",
+        "surface-mosaic"
+      ],
+      "title": "Open Data Cube",
+      "url": "https://github.com/opendatacube/datacube-core",
+      "note": "支持按空间和时间组织地球观测数据，判断哪些像素可以拼接仍需明确筛选规则。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-sputnik",
+      "targets": [
+        "sputnik"
+      ],
+      "title": "NASA · 太空时代的开端",
+      "url": "https://www.nasa.gov/history/dawn-of-the-space-age/",
+      "note": "记录首颗人造卫星的发射日期和约九十八分钟的轨道周期，精确轨迹还需轨道参数。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-tiros",
+      "targets": [
+        "tiros"
+      ],
+      "title": "NASA · TIROS 任务档案",
+      "url": "https://science.nasa.gov/mission/tiros/",
+      "note": "可核对各代试验卫星的发射日期和仪器配置。现代云图抽帧实验仅用于理解采样间隔。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-landsat",
+      "targets": [
+        "landsat",
+        "earth-observation"
+      ],
+      "title": "美国地质调查局 · Landsat 1",
+      "url": "https://www.usgs.gov/landsat-missions/landsat-1",
+      "note": "介绍早期任务、仪器和样图。岸线测量误差还取决于成像和处理条件。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-osm-history",
+      "targets": [
+        "openstreetmap"
+      ],
+      "title": "OpenStreetMap · 项目历史",
+      "url": "https://wiki.openstreetmap.org/wiki/History_of_OpenStreetMap",
+      "note": "记录发起时间和早期贡献方式，个别街道的准确性要回到当地资料核查。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-osm-rights",
+      "targets": [
+        "openstreetmap",
+        "local-terrain"
+      ],
+      "title": "OpenStreetMap · 数据来源与署名",
+      "url": "https://www.openstreetmap.org/copyright",
+      "note": "地图数据有独立的署名及许可要求。照片和三维资产的使用权还需逐项确认。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-landsat-qa",
+      "targets": [
+        "cloud-gaps",
+        "surface-mosaic"
+      ],
+      "title": "美国地质调查局 · Landsat 质量波段",
+      "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands",
+      "note": "可查各产品的云和云影标记。质量标记也会误判，仍需抽样查看影像。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-hls",
+      "targets": [
+        "sensor-drift",
+        "surface-mosaic"
+      ],
+      "title": "NASA · Harmonized Landsat and Sentinel-2",
+      "url": "https://hls.gsfc.nasa.gov/",
+      "note": "公开介绍两组卫星观测的协调处理，不能据此假定所有地物的读数完全一致。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-radar",
+      "targets": [
+        "radar-water",
+        "cloud-gaps"
+      ],
+      "title": "欧洲航天局 · Sentinel-1 雷达观测",
+      "url": "https://www.esa.int/media/sentinel-1-seeing-through-clouds",
+      "note": "介绍雷达在多云和夜间的观测能力。单个低回波区域仍需其他资料确认是否积水。",
+      "kind": "reference"
+    },
+    {
+      "id": "ref-odm",
+      "targets": [
+        "local-terrain"
+      ],
+      "title": "OpenDroneMap · ODM",
+      "url": "https://github.com/OpenDroneMap/ODM",
+      "note": "支持从影像生成地图、点云和高程模型，成果精度需要独立检查点检验。",
+      "kind": "implementation"
+    },
+    {
+      "id": "ref-cyclone-roanu",
+      "targets": [
+        "radar-water"
+      ],
+      "title": "欧洲航天局 · 罗阿努气旋灾后观测",
+      "url": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Sentinel-1_helping_Cyclone_Roanu_relief",
+      "note": "记录雷达影像用于洪水范围制图的一次实际案例。其他地区的误报率需要重新评估。",
+      "kind": "reference"
+    }
+  ]
+}

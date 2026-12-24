@@ -1,0 +1,292 @@
+.filters {
+  top: 96px;
+  max-height: calc(100% - 175px);
+  overflow: auto;
+  scrollbar-width: thin;
+  gap: 2px;
+}
+.filters button {
+  padding: 8px 10px;
+  min-height: 34px;
+  font-size: 13px;
+  gap: 8px;
+}
+.map-caption,
+.paging.ring {
+  position: absolute;
+  top: 87px;
+  right: var(--left);
+  color: #b9cbd7;
+  font-size: 12px;
+}
+.map-caption {
+  pointer-events: none;
+}
+.map .paging.ring button,
+.map .paging.ring select {
+  color: #e3edf3;
+  background: #142638;
+  border-color: #ffffff27;
+}
+.db-refine,
+.facets,
+.paging,
+.paging button,
+.query-chip,
+.jump button,
+.feeds button,
+.see-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.db-refine {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0;
+}
+.page.database .db-refine {
+  margin: 0;
+  padding: 0 clamp(14px, 3cqi, 32px) 16px;
+}
+.facets {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.facets button,
+.paging button,
+.paging select,
+.facets select,
+.paging span {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.paging select,
+.facets select,
+.paging button,
+.query-chip {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  min-height: 32px;
+  width: auto;
+  padding: 4px 8px;
+  color: #29485f;
+}
+.facets select {
+  max-width: min(100%, 195px);
+}
+.query-chip {
+  max-width: 210px;
+  overflow-wrap: anywhere;
+}
+.paging {
+  gap: 5px;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+.paging span {
+  margin-right: 6px;
+}
+.paging button:disabled {
+  opacity: 0.4;
+}
+.paging button:hover:not([disabled]),
+.facets button:hover {
+  background: #eaf1f6;
+}
+.paging.links,
+.library .paging {
+  margin: 14px 0;
+}
+.paging.ring span {
+  color: #b9cbd7;
+}
+.history-lines time {
+  width: 110px;
+  font-size: 15px;
+  flex: none;
+  overflow-wrap: anywhere;
+}
+.history-lines .result {
+  min-width: 0;
+}
+.result span,
+.jump button,
+.source-note p,
+.tags button,
+.ref,
+.detail h2,
+.link-card,
+.entry-description {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.tags button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.matches .see-all {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  font-size: 13px;
+  color: #1c577f;
+  padding: 12px 6px;
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+.result strong,
+.jump button {
+  line-height: 1.5;
+}
+.dossier > small {
+  color: var(--color);
+  font-weight: 600;
+}
+.entry-description {
+  margin-top: 9px;
+}
+.dossier .jump button {
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  width: 100%;
+  padding: 10px 1px;
+  justify-content: flex-start;
+}
+.jump button small {
+  font-size: 12px;
+  color: var(--muted);
+  flex: none;
+}
+.jump button svg {
+  margin-left: auto;
+  flex: none;
+}
+.jump button:hover {
+  color: var(--color);
+}
+.dossier .source-note {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+}
+.source-note p {
+  margin-bottom: 5px;
+}
+.feeds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px 24px;
+}
+.feeds section {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.feeds button {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 7px;
+  color: var(--accent);
+}
+.feeds p,
+.credit,
+.info .feeds p {
+  font-size: 12px;
+  margin: 6px 0;
+}
+.feeds a,
+.credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.credit {
+  margin: 18px 0 8px;
+}
+.library .tabs {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.db-types {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.db-types button {
+  flex-shrink: 0;
+}
+@media (max-width: 940px) {
+  .map-caption {
+    top: 88px;
+  }
+  .paging.ring {
+    top: 75px;
+  }
+}
+@media (max-width: 680px) {
+  .history-lines time {
+    width: 65px;
+    font-size: 13px;
+  }
+  .library .tabs {
+    gap: 9px;
+  }
+  .library .tabs button {
+    font-size: 13px;
+  }
+  .paging select,
+  .facets select,
+  .paging button {
+    padding: 4px 6px;
+  }
+  .paging {
+    gap: 4px;
+  }
+  .facets select {
+    max-width: 100%;
+  }
+  .map-caption {
+    font-size: 11px;
+  }
+  .dossier .inline {
+    flex-wrap: wrap;
+  }
+  .detail-tabs {
+    gap: 14px;
+  }
+  .detail-tabs button {
+    font-size: 13px;
+  }
+}
+@media (max-height: 730px) {
+  .filters {
+    gap: 0;
+    top: 85px;
+    max-height: calc(100% - 148px);
+  }
+  .filters button {
+    padding: 5px 9px;
+    min-height: 32px;
+  }
+}
+@media (max-width: 360px) {
+  .paging span {
+    font-size: 10px;
+    margin-right: 2px;
+  }
+  .paging {
+    gap: 2px;
+  }
+  .history-lines time {
+    width: 52px;
+    font-size: 12px;
+  }
+  .library .tabs button {
+    font-size: 12px;
+  }
+  .library .tabs {
+    gap: 6px;
+  }
+}

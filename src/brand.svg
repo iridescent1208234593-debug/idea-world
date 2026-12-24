@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<title>点子世界 · iridescently</title>
+
+<path d="M256 129V243Q256 293 212.7 318L113.972 375" stroke="#152938" stroke-width="84" fill="none" stroke-linejoin="round"/>
+<circle cx="256" cy="129" r="90" fill="#3367ff"/>
+<circle class="b" cx="113.9718" cy="375" r="90" fill="#ffb909"/>
+<circle class="c" cx="398.028" cy="375" r="90" fill="#06bb89"/>
+<circle class="d" cx="398.028" cy="211" r="54" fill="#ff4729"/>
+</svg>

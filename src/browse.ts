@@ -11,37 +11,13 @@ import {
 } from './corpus'
 import { esc, icon, options, external } from './ui'
 import { index } from './workspace'
+import { era, periods } from './epochs'
 import './browse.css'
 
 const sources: Record<string, string> = {
   '': '全部数据源',
   native: '点子世界原创',
   ...Object.fromEntries(Object.entries(providers).map(([key, v]) => [key, v[0]])),
-}
-const periods: Record<string, string> = {
-  '': '全部年代',
-  ancient: '公元前',
-  early: '1–1499 年',
-  modern: '1500–1799 年',
-  industrial: '1800–1899 年',
-  first: '1900–1949 年',
-  second: '1950–1999 年',
-  today: '2000 年至今',
-}
-function era(year: number) {
-  return year < 1
-    ? 'ancient'
-    : year < 1500
-      ? 'early'
-      : year < 1800
-        ? 'modern'
-        : year < 1900
-          ? 'industrial'
-          : year < 1950
-            ? 'first'
-            : year < 2000
-              ? 'second'
-              : 'today'
 }
 export const pageSize = 50
 export const ringSize = 22
@@ -60,7 +36,7 @@ export function storeBrowse(hash: URLSearchParams, page: string) {
   for (const [key, value] of Object.entries(browse)) {
     if (key === 'links' || key === 'ring') {
       if (value && hash.has('idea')) hash.set(key, String(value))
-    } else if (value && ['list', 'timeline', 'sources'].includes(page)) hash.set(key, String(value))
+    } else if (value && ['list', 'timeline', 'tree', 'sources'].includes(page)) hash.set(key, String(value))
   }
 }
 function accepts(r: Reference) {
@@ -81,12 +57,10 @@ export function dated(n: Idea) {
   const raw = refs.find(accepts)
   return { ...n, year: raw?.year }
 }
-export function historical(domain: Domain | null) {
+export function historical(domain: Domain | null, period = browse.era) {
   return scope(domain)
     .map(dated)
-    .filter(
-      (n) => n.kind === 'milestone' && n.year !== undefined && (!browse.era || era(n.year) === browse.era),
-    )
+    .filter((n) => n.kind === 'milestone' && n.year !== undefined && (!period || era(n.year) === period))
     .sort((a, b) => a.year! - b.year!)
 }
 export function chooseProvider(time = false) {
@@ -237,21 +211,19 @@ export function dossier(idea: Idea, refs: Reference[]) {
       )
     })
     .join('')
-  const related = index
-    .links(idea.id)
-    .map((e) => ({
-      id: e.from === idea.id ? e.to : e.from,
-      label:
-        e.type === 'depends_on'
+  const related = index.links(idea.id).map((e) => ({
+    id: e.from === idea.id ? e.to : e.from,
+    label:
+      e.type === 'depends_on'
+        ? e.from === idea.id
+          ? '前置'
+          : '后续'
+        : e.type === 'classified_as'
           ? e.from === idea.id
-            ? '前置'
-            : '后续'
-          : e.type === 'classified_as'
-            ? e.from === idea.id
-              ? '分类'
-              : '下属'
-            : '相关',
-    }))
+            ? '分类'
+            : '下属'
+          : '相关',
+  }))
   related.sort(
     (a, b) =>
       ['前置', '相关', '后续', '分类', '下属'].indexOf(a.label) -

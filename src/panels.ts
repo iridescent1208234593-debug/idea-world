@@ -71,7 +71,7 @@ function edgeText(edge: Edge, origin: string) {
   return edge.from === origin ? relations[edge.type] : reverse[edge.type]
 }
 
-export function detail(n: Idea, tab: string, page: string) {
+export function detail(n: Idea, tab: string, page: string, context = '') {
   const { color, label } = topic[n.domain],
     sources = index.sources(n.id).slice().reverse(),
     edges = index.links(n.id).slice().reverse()
@@ -89,7 +89,7 @@ export function detail(n: Idea, tab: string, page: string) {
     e.type === 'classified_as' ? (e.reason.startsWith('OpenAlex') ? 2 : 3) : e.type === 'depends_on' ? 1 : 0
   edges.sort((a, b) => priority(a) - priority(b))
   const refs = provenance.get(n.id)
-  const year = page === 'timeline' ? dated(n).year : n.year
+  const year = page === 'timeline' || page === 'tree' ? dated(n).year : n.year
   const tabs = {
     idea: refs ? '条目' : '构想',
     links: '关联 ' + edges.length,
@@ -148,7 +148,7 @@ export function detail(n: Idea, tab: string, page: string) {
     <div class="detail-tabs">${Object.entries(tabs)
       .map(([k, v]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${v}</button>`)
       .join('')}</div>
-    <div class="detail-body">${body}</div>
+    <div class="detail-body">${tab === 'idea' ? context : ''}${body}</div>
     <footer><button data-edit="fork" class="primary">${icon('GitFork')}分叉方案</button><button data-edit="evidence" class="ghost">${icon('FilePlus2')}补充证据</button></footer>
  </aside>`
 }

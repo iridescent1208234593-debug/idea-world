@@ -1,5 +1,17 @@
 import './style.css'
-import { browse, restoreBrowse, storeBrowse, feedNotes, paging, ringSize } from './browse'
+import {
+  browse,
+  restoreBrowse,
+  storeBrowse,
+  feedNotes,
+  paging,
+  ringSize,
+  dated,
+  eligible,
+  historical,
+  pageSize,
+} from './browse'
+import { era } from './epochs'
 import { primary } from './corpus'
 import { type Domain, domains, type Kind } from './model'
 import { topic, source, light } from './catalog'
@@ -8,6 +20,8 @@ import { index, records, loadProblem, commit, save, download, readFile, errorTex
 import { type Draft, type Change } from './contributions'
 import { bindPickers, editor, verbs, heading, toDraft, preview, domainLabels } from './editor'
 import { attachMap, resetCamera } from './map'
+import { worldTree } from './tree'
+import { attachTree } from './canopy'
 import { cover, question } from './home'
 import { database, sortBy } from './database'
 import { library, detail, timeline, contributions, changeTarget, row, routes } from './panels'
@@ -20,7 +34,7 @@ import thirdParty from '../THIRD-PARTY.txt?raw'
 const logo = 'data:image/svg+xml,' + encodeURIComponent(mark)
 
 document.querySelector<HTMLLinkElement>('#favicon')!.href = logo
-type Page = 'home' | 'sources' | 'map' | 'list' | 'timeline' | 'work'
+type Page = 'home' | 'sources' | 'map' | 'list' | 'timeline' | 'tree' | 'work'
 const app = document.querySelector<HTMLElement>('#app')!
 const modal = document.querySelector<HTMLDialogElement>('#modal')!
 let page: Page = 'home',
@@ -29,6 +43,8 @@ let page: Page = 'home',
   active = '',
   tab = 'idea'
 let map: ReturnType<typeof attachMap> | undefined
+let webRoute = false
+let from = ''
 let sourceFilter = 'implementation'
 let pending: Change[] | null = null
 
@@ -38,7 +54,7 @@ app.innerHTML = `
  <nav>
   <button data-page="map">点子图谱</button>
   <button data-page="list">点子库</button>
-  <button data-page="timeline">文明时间线</button>
+  <button data-page="tree">文明时间线</button>
   <button data-page="sources">项目与资料</button>
   <button data-page="work">我的贡献<span id="total"></span></button>
  </nav>
@@ -58,12 +74,19 @@ const picker = document.querySelector<HTMLInputElement>('#file')!
 
 function toolbar() {
   return `<div class="toolbar">
-  <div class="search">${icon('Search', 19)}<input id="search" aria-label="搜索图谱" placeholder="搜索点子、学科、发明或项目" autocomplete="off"><kbd>/</kbd>
+  <div class="search">${icon('Search', 19)}<input id="search" aria-label="搜索图谱" placeholder="${page === 'tree' || page === 'timeline' ? '搜索发明与学科' : '搜索点子、学科、发明或项目'}" autocomplete="off"><kbd>/</kbd>
     <div class="matches" hidden></div>
   </div>
   <div class="tools">
+   ${
+     page === 'timeline' || page === 'tree'
+       ? `<div class="tabs mode">
+     <button data-time-view="tree" aria-pressed="${page === 'tree'}" class="${page === 'tree' ? 'on' : ''}">${icon('GitBranch', 16)}世界树</button>
+     <button data-time-view="timeline" aria-pressed="${page === 'timeline'}" class="${page === 'timeline' ? 'on' : ''}">${icon('List', 16)}年表</button></div>`
+       : ''
+   }
    <button data-do="path" class="ghost path" aria-label="查找关联路径">${icon('Route', 18)}<span>找路径</span></button>
-   ${page !== 'map' ? '' : `<button class="ghost path" data-mode="list" aria-label="列表">${icon('List')}<span>列表</span></button>`}
+   ${page !== 'map' ? '' : `<button class="ghost path" data-mode="tree" aria-label="世界树">${icon('GitBranch')}<span>世界树</span></button><button class="ghost path" data-mode="list" aria-label="列表">${icon('List')}<span>列表</span></button>`}
   </div>
  </div>`
 }
@@ -81,6 +104,8 @@ function rememberView() {
   if (page !== 'home') state.set('view', page)
   if (active) state.set('idea', active)
   if (domain) state.set('domain', domain)
+  if (page === 'tree' && webRoute) state.set('trail', 'web')
+  if (page === 'tree' && active && from) state.set('from', from)
   if (tab !== 'idea' && active) state.set('tab', tab)
   if (kind && page === 'list') state.set('kind', kind)
   if (page === 'sources' && sourceFilter !== 'implementation') state.set('sources', sourceFilter)
@@ -94,7 +119,13 @@ function restore() {
   const id = primary(state.get('idea') || '')
   active = index.byId.has(id) ? id : ''
   const next = state.get('view') as Page
-  page = ['map', 'list', 'timeline', 'work', 'sources'].includes(next) ? next : active ? 'map' : 'home'
+  page = ['map', 'list', 'timeline', 'tree', 'work', 'sources'].includes(next)
+    ? next
+    : active
+      ? 'map'
+      : 'home'
+  webRoute = page === 'tree' && state.get('trail') === 'web'
+  from = state.get('from') || ''
   if (active && page === 'work') page = 'map'
   const group = state.get('domain') as Domain
   domain = domains.includes(group) ? group : null
@@ -109,19 +140,40 @@ function restore() {
   if (id && !active) toast('这台设备没有该点子的记录，可先导入对应的 JSON。')
 }
 window.onpopstate = restore
+// A visible dependency can lead outside the current ring, discipline, or source.
+// Keep every filter whose result still includes the destination.
+function reconcileTree() {
+  const n = index.byId.get(active)
+  if (!n) return
+  if (n.year === undefined) {
+    page = 'map'
+    domain = null
+    restoreBrowse()
+    return
+  }
+  if (domain !== n.domain) domain = null
+  if (browse.q && !index.find(browse.q).some((item) => item.id === active)) browse.q = ''
+  if (browse.group && !eligible(n)) browse.group = ''
+  if (!eligible(n) || dated(n).year === undefined) browse.feed = browse.group = ''
+  if (browse.era && era(dated(n).year!) !== browse.era) browse.era = ''
+}
 function render(track = true, top = false) {
+  if (page === 'tree') reconcileTree()
   if (track) rememberView()
   const prevFilters = view.querySelector('.filters')?.scrollTop ?? 0
   const oldList = view.querySelector('.page')?.scrollTop ?? 0
   const samePage = view.classList.contains(page)
   app.classList.toggle('landing', page === 'home')
+  app.classList.toggle('woodland', page === 'tree')
   app.querySelector('.brand span')!.textContent = page === 'home' ? 'iridescently' : '点子世界'
 
   map?.destroy()
   map = undefined
   document
     .querySelectorAll('nav button')
-    .forEach((b) => b.classList.toggle('active', b.getAttribute('data-page') === page))
+    .forEach((b) =>
+      b.classList.toggle('active', b.getAttribute('data-page') === (page === 'timeline' ? 'tree' : page)),
+    )
   document.querySelector('#total')!.textContent = records.length ? String(records.length) : ''
   if (page === 'home') {
     view.className = 'home'
@@ -140,22 +192,26 @@ function render(track = true, top = false) {
     <button aria-label="放大" data-do="in">${icon('Plus')}</button><i></i><button aria-label="居中" data-do="fit">${icon('Maximize')}</button></div>
     <div class="map-hint">${icon('MousePointer2', 14)}拖动旋转　·　按住 Shift 拖动平移　·　滚轮缩放</div>`
   view.className = page + (n ? ' has-detail' : '')
+  const tree = page === 'tree' ? worldTree(domain, active, webRoute, from) : null
   view.innerHTML = `<div class="workspace">
  ${
-   page === 'work'
-     ? contributions()
-     : toolbar() +
-       (page === 'map' && n ? '' : filters()) +
-       (page === 'map'
-         ? board
-         : page === 'timeline'
-           ? timeline(domain)
-           : page === 'sources'
-             ? library(domain, sourceFilter)
-             : database(domain, kind, active))
+   tree
+     ? toolbar() + tree.content
+     : page === 'work'
+       ? contributions()
+       : toolbar() +
+         (page === 'map' && n ? '' : filters()) +
+         (page === 'map'
+           ? board
+           : page === 'timeline'
+             ? timeline(domain)
+             : page === 'sources'
+               ? library(domain, sourceFilter)
+               : database(domain, kind, active))
  }
  <button class="about" data-do="about">${icon('CircleHelp', 16)} <span>关于点子世界</span></button>
- </div>${n ? detail(n, tab, page) : ''}`
+ </div>${n ? detail(n, tab, page, tree?.context) : ''}`
+  if (tree) map = attachTree(view, tree, openIdea)
   const side = view.querySelector<HTMLElement>('.filters')
   if (samePage && side) side.scrollTop = prevFilters
   const list = view.querySelector<HTMLElement>('.page')
@@ -214,10 +270,16 @@ function hideSearch() {
   const box = document.querySelector<HTMLElement>('.matches')
   if (box) box.hidden = true
 }
-function openIdea(id: string, nextTab = 'idea') {
+function openIdea(id: string, nextTab = 'idea', via = '') {
   if (!index.byId.has(id)) return
   modal.close()
   if (active !== id) browse.links = browse.ring = 0
+  from =
+    via ||
+    (page === 'tree' &&
+    index.links(active).some((e) => e.type === 'depends_on' && (e.from === id || e.to === id))
+      ? active
+      : '')
   active = id
   tab = nextTab
   if (page === 'work' || page === 'home') page = 'map'
@@ -230,6 +292,8 @@ function openIdea(id: string, nextTab = 'idea') {
 }
 function reset() {
   resetCamera()
+  webRoute = false
+  from = ''
   restoreBrowse()
   domain = null
   active = ''
@@ -374,6 +438,25 @@ document.addEventListener('click', (e) => {
       page = d.page as Page
       sourceFilter = 'implementation'
       reset()
+    } else if (d.timeView) {
+      if (page === d.timeView) return
+      page = d.timeView as Page
+      if (active && page === 'timeline') {
+        const i = historical(domain).findIndex((n) => n.id === active)
+        browse.p = Math.max(0, Math.floor(i / pageSize))
+      }
+      webRoute = false
+      render()
+    } else if (d.trail !== undefined) {
+      webRoute = d.trail === 'web'
+      active = ''
+      render()
+    } else if (d.era !== undefined) {
+      webRoute = false
+      browse.era = browse.era === d.era ? '' : d.era
+      browse.p = 0
+      active = ''
+      render()
     } else if (d.query || d.feed) {
       modal.close()
       restoreBrowse()
@@ -409,10 +492,14 @@ document.addEventListener('click', (e) => {
     } else if (d.mode) {
       restoreBrowse()
       page = d.mode as Page
-      active = ''
+      if (page !== 'tree' || index.byId.get(active)?.year === undefined) active = ''
+      webRoute = false
       render()
-    } else if (d.id) openIdea(d.id)
-    else if (d.domain !== undefined) {
+    } else if (d.id) {
+      if (page === 'tree' && b.closest('.matches')) webRoute = false
+      openIdea(d.id, 'idea', d.from)
+    } else if (d.domain !== undefined) {
+      webRoute = false
       domain = (d.domain as Domain) || null
       active = ''
       browse.p = 0
@@ -466,6 +553,7 @@ document.addEventListener('change', (e) => {
   const el = e.target as HTMLSelectElement
   if (el.dataset.browse) {
     const key = el.dataset.browse as 'feed' | 'group' | 'era' | 'links' | 'p' | 'ring'
+    if (key === 'era') webRoute = false
     if (key === 'links' || key === 'ring' || key === 'p') browse[key] = Number(el.value)
     else {
       browse[key] = el.value

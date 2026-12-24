@@ -51,4 +51,4 @@ export const references: Record<Evidence['kind'], string> = {
   failure: '失败记录',
 }
 export const repo = 'https://github.com/iridescent1208234593-debug/idea-world'
-export const source = import.meta.env?.VITE_SOURCE_URL || repo + '/tree/feat/idea-atlas'
+export const source = import.meta.env?.VITE_SOURCE_URL || repo + '/tree/feat/civilization-tree'

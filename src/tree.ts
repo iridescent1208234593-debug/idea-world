@@ -1,4 +1,4 @@
-import { browse, historical } from './browse'
+import { browse, historical, stageSelect } from './browse'
 import { topic } from './catalog'
 import { formatYear, providers } from './corpus'
 import { era, eraKeys, periods } from './epochs'
@@ -52,7 +52,7 @@ function selection(nodes: Idea[], byId: Map<string, Link[]>, domain: Domain | nu
     .sort((a, b) => a.year! - b.year!)
     .map((n) => step(n))
     .join('')}</div>
-  ${items.length ? `<button data-time-view="timeline" class="tree-list">查阅年表 · ${num(nodes.length)} ${icon('ArrowRight', 15)}</button>` : ''}`
+  ${items.length ? `<button data-time-view="timeline" class="tree-list">查阅年表 · ${num(nodes.length)} ${icon('ArrowRight', 15)}</button>` : '<button data-drill="progress" class="tree-list">查看未标年进展 ' + icon('ArrowRight', 15) + '</button>'}`
 }
 
 function connectionList(id: string, focus: Link[], related: Link[]) {
@@ -81,7 +81,7 @@ export function worldTree(domain: Domain | null, active: string, showWeb: boolea
   const selected = nodes.filter(
     (n) => (!domain || domain === n.domain) && (!browse.era || era(n.year!) === browse.era),
   )
-  const filtered = !!(domain || browse.era || browse.q || browse.feed)
+  const filtered = !!(domain || browse.era || browse.q || browse.feed || browse.stage)
   const trail = showWeb && !filtered && chain.length > 0
   const related = byId.get(active) ?? []
   const priorities = related.filter(
@@ -124,6 +124,7 @@ export function worldTree(domain: Domain | null, active: string, showWeb: boolea
           .join('')}
       </div>
       <select class="tree-period" data-browse="era" aria-label="年代">${options(periods, browse.era)}</select>
+      <div class="tree-progress">${stageSelect()}<button data-drill="progress">含未标年 ${icon('ArrowUpRight', 13)}</button></div>
     </section>
     <div class="tree-stage">
       <canvas tabindex="0" aria-label="文明世界树，七圈年代由内向外，方向键平移，加减键缩放。可切换年表逐条查阅。"></canvas>

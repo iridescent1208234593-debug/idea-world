@@ -1,34 +1,10 @@
-.woodland {
+.tree {
   --night: #071e23;
   --ivory: #fff4d7;
   --gold: #f3d393;
   --pale: #b1c8c6;
   --frost: #d4eee925;
   --song: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
-}
-.woodland header {
-  background: #092125;
-  color: var(--ivory);
-  border-color: var(--frost);
-}
-.woodland .brand path {
-  stroke: #fff4d7;
-}
-.woodland nav button,
-.woodland .source {
-  color: #c6d9d7;
-}
-.woodland nav button:is(.active, :hover),
-.woodland .source:hover {
-  color: var(--gold);
-}
-.woodland nav button.active:after {
-  background: var(--gold);
-}
-.woodland .header-actions .primary {
-  background: var(--ivory);
-  border-color: var(--ivory);
-  color: #16333a;
 }
 .tree .workspace {
   background: radial-gradient(ellipse at 50% 48%, #184041 0%, #0b2a2f 41%, var(--night) 79%);

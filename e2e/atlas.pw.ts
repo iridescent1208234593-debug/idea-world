@@ -60,6 +60,8 @@ test('离线成品能在断网时从首页打开实验、存证、刷新和检�
   await context.setOffline(true)
   await page.goto(pathToFileURL(file).href)
   await page.getByRole('button', { name: '关于', exact: true }).click()
+  await expect(page.getByText(/均允许依许可商用/)).toBeVisible()
+  await expect(page.getByText('代码许可 · AGPL-3.0-only', { exact: true })).toBeVisible()
   await page.getByText('iridescently 作品使用声明', { exact: true }).click()
   await expect(page.getByText(/未经权利人另行书面许可/)).toBeVisible()
   await page.keyboard.press('Escape')

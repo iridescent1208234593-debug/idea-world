@@ -1,0 +1,400 @@
+/* The masthead is shared by the landing page, the maps and the reading room. */
+:root {
+  --iw-forest: #0c251d;
+  --iw-cream: #fff4d7;
+  --iw-gold: #f1c66a;
+  --iw-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+}
+header {
+  height: 58px;
+}
+#app header {
+  background: var(--iw-forest);
+  color: var(--iw-cream);
+  border-color: #fff4d721;
+}
+#app .brand {
+  gap: 10px;
+  font: 600 20px/1 var(--iw-serif);
+  letter-spacing: 0.045em;
+}
+#app.landing .brand {
+  font:
+    italic 22px/1 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+#app .brand svg {
+  background: #fff;
+  border-radius: 8px;
+  padding: 3px;
+}
+header nav button {
+  white-space: nowrap;
+}
+#app nav button {
+  color: #e2e8d8;
+  font-family: var(--iw-serif);
+  font-weight: 600;
+}
+#app .source {
+  color: #cfddcf;
+}
+#app header :is(nav button.active, nav button:hover, .source:hover) {
+  color: var(--iw-gold);
+}
+#app nav button.active:after {
+  background: var(--iw-gold);
+}
+#total:not(:empty) {
+  color: var(--iw-cream);
+  background: #fff4d71f;
+}
+#app .header-actions .primary {
+  color: var(--iw-forest);
+  background: var(--iw-cream);
+  border: none;
+  border-radius: 5px;
+  min-height: 34px;
+}
+#app .header-actions .primary:hover {
+  background: var(--iw-gold);
+}
+header :focus-visible,
+.cover :focus-visible {
+  outline-color: var(--iw-gold);
+}
+header nav :focus-visible {
+  outline-offset: -2px;
+}
+@media (min-width: 851px) and (max-width: 1150px) {
+  nav {
+    margin-left: 2.4vw;
+    gap: 1.7vw;
+  }
+}
+@media (min-width: 681px) and (max-width: 940px) {
+  #app .brand {
+    font-size: 18px;
+    gap: 7px;
+  }
+}
+@media (min-width: 681px) and (max-width: 730px) {
+  header nav button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 680px) {
+  header {
+    height: 94px;
+    padding-inline: min(4vw, 20px);
+  }
+  #app .brand {
+    font-size: 19px;
+    gap: 8px;
+  }
+  nav {
+    gap: 0;
+    height: 42px;
+  }
+  header nav button {
+    font-size: clamp(11px, 3.23vw, 14px);
+  }
+}
+@media (max-width: 360px) {
+  header {
+    padding-inline: 8px;
+  }
+}
+
+/* The constellation and world tree share a horizon. */
+#view.map {
+  background: radial-gradient(ellipse at 57% 52%, #193f3e, #0a2a2e 54%, #071d21);
+}
+#view.map :is(.about, .map-hint, .filter-title, .filters button small) {
+  color: #b3c9c2;
+}
+#view.map .filters button {
+  color: #e0ebe3;
+}
+#view.map
+  :is(
+    .filters button.selected,
+    .filters button:hover,
+    .ghost.path:hover,
+    .back:hover,
+    .map-controls button:hover
+  ) {
+  background: #c4e9df19;
+  border-color: #d4eee925;
+  color: var(--iw-cream);
+}
+#view.map :is(.search, .ghost.path, .back, .map-controls, .paging.ring button, .paging.ring select),
+#view.map #mobile-filter {
+  background: #112f31;
+  border-color: #d4eee925;
+  color: #dfebe4;
+}
+#view.map :is(.search input, .map-controls button, .anchor.major span) {
+  color: var(--iw-cream);
+}
+#view.map .search input::placeholder {
+  color: #b3c9c2;
+}
+#view.map :is(.search:focus-within, .filters button.selected) {
+  border-color: #f1c66a80;
+}
+#view.map .anchor:is(:hover, :focus-visible) span {
+  color: var(--iw-cream);
+  background: var(--iw-forest);
+}
+#view.map .workspace :focus-visible {
+  outline-color: var(--iw-gold);
+}
+#view.map .about:hover {
+  color: var(--iw-gold);
+}
+
+/* Shared paper surfaces, also used for search and the detail drawer. */
+#view .matches {
+  padding-bottom: 0;
+  scroll-padding-bottom: 48px;
+  border-radius: 8px;
+}
+#view:is(.list, .timeline, .sources, .work),
+#view:is(.map, .progress, .tree) :is(.detail, .matches),
+dialog {
+  --bg: #f6f2e7;
+  --glass: #fffdf6;
+  --panel: #fffdf6;
+  --muted: #58695e;
+  --fg: #21362b;
+  --line: #344a3929;
+  --accent: #2b6250;
+  --hover: #eff2e8;
+  --selected: #dde9dd;
+  color: var(--fg);
+  background: var(--panel);
+  border-color: var(--line);
+
+  & :is(.page, .matches, .detail) {
+    color: var(--fg);
+    border-color: var(--line);
+    background: var(--panel);
+  }
+  & .page {
+    border-radius: 8px;
+  }
+  & :is(.ghost, .square, .tabs, .search, .query-chip, .paging button, .paging select, .facets select) {
+    color: var(--fg);
+    border-color: var(--line);
+    background: var(--panel);
+    border-radius: 5px;
+  }
+  & :is(.matches .see-all, .db-empty button) {
+    color: var(--accent);
+    background: var(--panel);
+  }
+  & :is(h1, h2) {
+    font-family: var(--iw-serif);
+    color: var(--fg);
+    letter-spacing: 0.045em;
+  }
+  & :is(.page, .result, .detail-body, .info, .fields, .route-list) p:where(:not(.progress-note *)) {
+    color: #415348;
+  }
+  & .primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    border-radius: 5px;
+  }
+  & .primary:hover {
+    background: var(--iw-forest);
+  }
+  &
+    :is(
+      .ghost,
+      .square,
+      .db-row,
+      .db-types button,
+      .result,
+      .link-card,
+      .change,
+      .tabs button,
+      .paging button,
+      .filters button
+    ):hover {
+    background: var(--hover);
+    color: var(--fg);
+  }
+  & :is(.tabs button.on, .db-types button[aria-pressed='true'], .filters button.selected, .heading small) {
+    background: var(--selected);
+    color: #214d3a;
+    border-color: #2b625028;
+  }
+  & :is(.tabs button.on, .db-types button[aria-pressed='true'], .filters button.selected) {
+    border-radius: 5px;
+    font-weight: 600;
+  }
+  & .tags button {
+    color: var(--accent);
+    background: var(--hover);
+  }
+  & .tags button:hover {
+    color: var(--fg);
+    background: var(--selected);
+  }
+  & .topline .inline {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  & .topline > span {
+    text-wrap: balance;
+    word-break: keep-all;
+  }
+  & :is(.topline, .detail-tabs .on, .detail h3 svg, .dossier > small, .jump button:hover) {
+    color: color-mix(in srgb, var(--color) 60%, var(--iw-forest));
+  }
+  & :focus-visible {
+    outline-color: var(--accent);
+  }
+}
+#view:is(.list, .timeline, .sources, .work) {
+  background: var(--bg);
+  & :is(.db-columns, kbd) {
+    color: var(--muted);
+    background: #f4f1e8;
+    border-color: var(--line);
+  }
+  & :is(.db-row, .filters button, .db-types button, .db-number) {
+    color: #415348;
+  }
+  & .db-row {
+    border-bottom-color: var(--line);
+  }
+  & :is(.db-idea strong, .search input, .db-columns button:hover, .db-columns button[aria-pressed='true']) {
+    color: var(--fg);
+  }
+  & :is(.db-columns button, .db-types button span, .search, .filter-title),
+  & .search input::placeholder {
+    color: var(--muted);
+  }
+  & #mobile-filter {
+    background: var(--panel);
+    border-color: var(--line);
+  }
+  & .db-row[aria-current='true'] {
+    background: var(--hover);
+    box-shadow: inset 3px 0 var(--accent);
+  }
+  & .search:focus-within {
+    border-color: var(--accent);
+  }
+  & :is(.facets select, #mobile-filter):has(option:checked:not([value=''])) {
+    color: #214d3a;
+    border-color: #2b62505e;
+    background: var(--selected);
+  }
+  & .filters button {
+    border-radius: 5px;
+  }
+  & .history-lines time {
+    color: #805a1a;
+    font-size: 14px;
+    text-wrap: balance;
+    width: 122px;
+  }
+}
+
+dialog {
+  border-radius: 9px;
+  box-shadow: 0 15px 70px #0c251d3d;
+}
+dialog::backdrop {
+  background: #0c251d80;
+}
+dialog :is(label, .pick-many summary) {
+  color: var(--fg);
+}
+dialog :is(input:not([type='checkbox'], [type='range']), textarea, select, .pick-many) {
+  color: var(--fg);
+  background: #fffefb;
+  border-color: #35523f52;
+  border-radius: 5px;
+}
+dialog :is(input, textarea, select):focus-visible {
+  outline-offset: 1px;
+}
+dialog :is(input, textarea)::placeholder {
+  color: var(--muted);
+}
+dialog .pick-list label:is(:hover, :focus-within) {
+  background: var(--hover);
+}
+dialog .pick-list label:has(:checked) {
+  color: var(--accent);
+  background: var(--selected);
+}
+dialog [role='alert'] {
+  color: #a32b29;
+}
+@media (max-width: 680px) {
+  dialog:has(#edit) {
+    scroll-padding-bottom: 64px;
+  }
+  .db-toolbar {
+    padding-block: 10px 6px;
+    gap: 6px;
+  }
+  .page.database .db-refine {
+    padding-bottom: 8px;
+    gap: 7px;
+  }
+  .page .facets {
+    width: 100%;
+    gap: 5px;
+  }
+  .page .facets select {
+    flex: 1 1 78px;
+    padding-inline: 3px;
+    text-overflow: ellipsis;
+  }
+  .page .facets select[data-browse='feed'] {
+    flex-basis: 90px;
+  }
+  .page
+    .facets
+    select:is([data-browse='feed'], [data-browse='era'], [data-browse='group']):has(
+      option:checked:not([value=''])
+    ) {
+    flex-basis: 114px;
+  }
+  .page .paging {
+    margin-inline-start: auto;
+  }
+  .chronicle .heading {
+    padding-block: 5px 8px;
+  }
+  .chronicle > p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .chronicle .history-lines {
+    padding-top: 0;
+  }
+  #view.timeline .history-lines time {
+    width: 68px;
+    font-size: 12px;
+  }
+  .library .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+  }
+  #edit footer {
+    background: var(--panel);
+    box-shadow: 0 -10px 15px var(--panel);
+  }
+}

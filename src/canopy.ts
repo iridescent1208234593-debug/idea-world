@@ -2,6 +2,7 @@ import { boughs, bearing, hues, treeRadius, type Leaf, type Twig } from './bough
 import { eraKeys, ringRadius } from './epochs'
 import { topic } from './catalog'
 import { formatYear } from './corpus'
+import { stages, progressOf } from './progress'
 import type { Link } from './lineage'
 import type { Domain } from './model'
 import type { Tree } from './tree'
@@ -291,7 +292,14 @@ export function attachTree(root: HTMLElement, tree: Tree, open: (id: string) => 
     if (hot) {
       const { x, y } = point(hot),
         n = hot.node
-      tip.textContent = formatYear(n.year!) + ' · ' + topic[n.domain].label + '　' + n.title
+      tip.textContent =
+        formatYear(n.year!) +
+        ' · ' +
+        topic[n.domain].label +
+        ' · ' +
+        stages[progressOf(n)].label +
+        '　' +
+        n.title
       tip.style.left = Math.max(2, Math.min(width - tip.offsetWidth - 2, ox + x + 12)) + 'px'
       tip.style.top = Math.max(2, Math.min(height - tip.offsetHeight - 2, oy + y - 42)) + 'px'
     }

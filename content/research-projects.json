@@ -1,0 +1,98 @@
+{
+  "ht-3d-printing-in-production": {
+    "team": "Prusa Research",
+    "project": "PrusaSlicer",
+    "url": "https://github.com/prusa3d/PrusaSlicer",
+    "note": "把三维模型切成薄层，生成打印机可执行的指令。批量生产时，零件的尺寸和强度仍需实测。"
+  },
+  "ht-ai-bioacoustic-monitoring": {
+    "team": "BirdNET 团队",
+    "project": "BirdNET-Analyzer",
+    "url": "https://github.com/birdnet-team/BirdNET-Analyzer",
+    "note": "从野外录音中识别鸟鸣，标出可能出现的物种和时间。多种叫声重叠时，需要回听原始片段。"
+  },
+  "ht-ai-weather-models": {
+    "team": "Google DeepMind 与 Google Research",
+    "project": "WeatherNext",
+    "url": "https://github.com/google-deepmind/weathernext",
+    "note": "提供 GraphCast、GenCast 等天气预报模型的代码。复现预报还需要匹配的模型参数和气象数据。"
+  },
+  "ht-desi-survey-is-dark-energy-changing": {
+    "team": "DESI 合作组",
+    "project": "desispec",
+    "url": "https://github.com/desihub/desispec",
+    "note": "处理 DESI 巡天采集的光谱。要判断暗能量是否随时间变化，还需从大量星系的空间分布检验宇宙学模型。"
+  },
+  "ht-enhanced-geothermal-systems-egs": {
+    "team": "美国落基山国家实验室",
+    "project": "GEOPHIRES-X",
+    "url": "https://github.com/NatLabRockies/GEOPHIRES-X",
+    "note": "模拟地热项目的供热量、发电量和成本。具体地点能持续产出多少热量，还要用地下储层的实测数据验证。"
+  },
+  "ht-formal-proofs-lean-rocq": {
+    "team": "Lean 开发团队",
+    "project": "Lean 4",
+    "url": "https://github.com/leanprover/lean4",
+    "note": "用形式语言写下命题和证明，由内核逐步核验。命题是否准确表达了原来的数学问题，仍需人来判断。"
+  },
+  "ht-gravitational-waves-detected": {
+    "team": "PyCBC 开发团队",
+    "project": "PyCBC",
+    "url": "https://github.com/gwastro/pycbc",
+    "note": "在 LIGO 和 Virgo 的观测数据中搜索引力波信号，估计波源参数。确认候选信号前还要排查仪器噪声。"
+  },
+  "ht-grid-scale-batteries": {
+    "team": "美国落基山国家实验室",
+    "project": "System Advisor Model",
+    "url": "https://github.com/NatLabRockies/SAM",
+    "note": "模拟电网侧电池在不同时段充放电的收益。电价变化和电池衰减都会影响项目的实际回报。"
+  },
+  "ht-james-webb-space-telescope": {
+    "team": "空间望远镜科学研究所",
+    "project": "JWST Calibration Pipeline",
+    "url": "https://github.com/spacetelescope/jwst",
+    "note": "校准韦布望远镜拍摄的图像和光谱。处理结果取决于仪器模式和对应的校准参考文件。"
+  },
+  "ht-cheap-green-hydrogen": {
+    "team": "美国落基山国家实验室",
+    "project": "H2Integrate",
+    "url": "https://github.com/NatLabRockies/H2Integrate",
+    "note": "把可再生能源发电、制氢和储能放在同一模型中估算成本。结果取决于当地的风光资源和设备价格。"
+  },
+  "ht-replication-crisis": {
+    "team": "JupyterHub 社区",
+    "project": "repo2docker",
+    "url": "https://github.com/jupyterhub/repo2docker",
+    "note": "根据代码仓库中的依赖说明重建研究软件环境。即使代码能重新运行，数据和研究结论仍需独立核查。"
+  },
+  "ht-seasonal-energy-storage": {
+    "team": "PyPSA 开发团队",
+    "project": "PyPSA",
+    "url": "https://github.com/PyPSA/PyPSA",
+    "note": "用长时间序列模拟电力供需，估算跨季节储能所需的容量。选取的气象年份和储能损耗会影响结果。"
+  },
+  "ht-stable-100-renewable-grid": {
+    "team": "CURENT 研究中心",
+    "project": "ANDES",
+    "url": "https://github.com/CURENT/andes",
+    "note": "模拟含风电和光伏的电网受到扰动后如何恢复。单个场景的稳定性结论只适用于设定的电网和运行条件。"
+  },
+  "ht-all-renewable-energy-supply": {
+    "team": "PyPSA meets Earth 团队",
+    "project": "PyPSA-Earth",
+    "url": "https://github.com/pypsa-meets-earth/pypsa-earth",
+    "note": "根据各地的资源和用能需求比较可再生能源建设方案。模型选出的线路和电站还需逐地核查建设条件。"
+  },
+  "ht-climate-neutral-construction": {
+    "team": "美国落基山国家实验室",
+    "project": "OpenStudio",
+    "url": "https://github.com/NatLabRockies/OpenStudio",
+    "note": "模拟整栋建筑使用期间的能耗。判断建筑全生命周期能否实现气候中和，还要计入建材生产和施工等环节的排放。"
+  },
+  "ht-sustainable-earth-orbit": {
+    "team": "麻省理工学院 ARCLab",
+    "project": "MOCAT-SSEM",
+    "url": "https://github.com/ARCLab-MIT/MOCAT-SSEM",
+    "note": "模拟近地轨道上卫星和碎片的数量如何随时间变化。模型统计各类物体的总量，无法追踪单块碎片的轨迹。"
+  }
+}

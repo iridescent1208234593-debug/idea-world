@@ -9,6 +9,7 @@ import {
   dated,
   eligible,
   historical,
+  inScope,
   pageSize,
 } from './browse'
 import { era } from './epochs'
@@ -24,6 +25,7 @@ import { worldTree } from './tree'
 import { attachTree } from './canopy'
 import { cover, question } from './home'
 import { database, sortBy } from './database'
+import { progressView, attachFlows } from './progress-view'
 import { library, detail, timeline, contributions, changeTarget, row, routes } from './panels'
 import { experiment } from './experiment'
 import mark from './brand.svg?raw'
@@ -31,10 +33,11 @@ import agpl from '../docs/licenses/AGPL-3.0-only.txt?raw'
 import reserved from '../LICENSE.md?raw'
 import techLicense from '../docs/licenses/TechTree-MIT.txt?raw'
 import thirdParty from '../THIRD-PARTY.txt?raw'
+import './spirit.css'
 const logo = 'data:image/svg+xml,' + encodeURIComponent(mark)
 
 document.querySelector<HTMLLinkElement>('#favicon')!.href = logo
-type Page = 'home' | 'sources' | 'map' | 'list' | 'timeline' | 'tree' | 'work'
+type Page = 'home' | 'sources' | 'map' | 'list' | 'timeline' | 'tree' | 'progress' | 'work'
 const app = document.querySelector<HTMLElement>('#app')!
 const modal = document.querySelector<HTMLDialogElement>('#modal')!
 let page: Page = 'home',
@@ -55,6 +58,7 @@ app.innerHTML = `
   <button data-page="map">点子图谱</button>
   <button data-page="list">点子库</button>
   <button data-page="tree">文明时间线</button>
+  <button data-page="progress">进展图谱</button>
   <button data-page="sources">项目与资料</button>
   <button data-page="work">我的贡献<span id="total"></span></button>
  </nav>
@@ -119,7 +123,7 @@ function restore() {
   const id = primary(state.get('idea') || '')
   active = index.byId.has(id) ? id : ''
   const next = state.get('view') as Page
-  page = ['map', 'list', 'timeline', 'tree', 'work', 'sources'].includes(next)
+  page = ['map', 'list', 'timeline', 'tree', 'progress', 'work', 'sources'].includes(next)
     ? next
     : active
       ? 'map'
@@ -129,6 +133,12 @@ function restore() {
   if (active && page === 'work') page = 'map'
   const group = state.get('domain') as Domain
   domain = domains.includes(group) ? group : null
+  if (page === 'progress') {
+    if (browse.stage === 'unknown' || browse.stage === 'known') browse.stage = ''
+    if (browse.axis === 'era') domain = null
+    else browse.era = ''
+    browse.q = browse.feed = browse.group = ''
+  } else if (page !== 'list' && browse.era === 'undated') browse.era = ''
   const type = state.get('kind') as Kind
   kind = ['method', 'problem', 'vision', 'milestone', 'topic'].includes(type) ? type : ''
   const category = state.get('sources') || ''
@@ -156,6 +166,7 @@ function reconcileTree() {
   if (browse.group && !eligible(n)) browse.group = ''
   if (!eligible(n) || dated(n).year === undefined) browse.feed = browse.group = ''
   if (browse.era && era(dated(n).year!) !== browse.era) browse.era = ''
+  if (!inScope(n, '')) browse.stage = ''
 }
 function render(track = true, top = false) {
   if (page === 'tree') reconcileTree()
@@ -164,7 +175,6 @@ function render(track = true, top = false) {
   const oldList = view.querySelector('.page')?.scrollTop ?? 0
   const samePage = view.classList.contains(page)
   app.classList.toggle('landing', page === 'home')
-  app.classList.toggle('woodland', page === 'tree')
   app.querySelector('.brand span')!.textContent = page === 'home' ? 'iridescently' : '点子世界'
 
   map?.destroy()
@@ -197,21 +207,24 @@ function render(track = true, top = false) {
  ${
    tree
      ? toolbar() + tree.content
-     : page === 'work'
-       ? contributions()
-       : toolbar() +
-         (page === 'map' && n ? '' : filters()) +
-         (page === 'map'
-           ? board
-           : page === 'timeline'
-             ? timeline(domain)
-             : page === 'sources'
-               ? library(domain, sourceFilter)
-               : database(domain, kind, active))
+     : page === 'progress'
+       ? toolbar() + progressView(domain, active)
+       : page === 'work'
+         ? contributions()
+         : toolbar() +
+           (page === 'map' && n ? '' : filters()) +
+           (page === 'map'
+             ? board
+             : page === 'timeline'
+               ? timeline(domain)
+               : page === 'sources'
+                 ? library(domain, sourceFilter)
+                 : database(domain, kind, active))
  }
  <button class="about" data-do="about">${icon('CircleHelp', 16)} <span>关于点子世界</span></button>
  </div>${n ? detail(n, tab, page, tree?.context) : ''}`
   if (tree) map = attachTree(view, tree, openIdea)
+  if (page === 'progress') attachFlows(view, selectFlow)
   const side = view.querySelector<HTMLElement>('.filters')
   if (samePage && side) side.scrollTop = prevFilters
   const list = view.querySelector<HTMLElement>('.page')
@@ -314,10 +327,10 @@ function about() {
  <p>当前有 ${index.data.nodes.length} 个点子、${index.data.edges.length} 条关系和 ${index.data.evidence.length} 项来源及证据。每种颜色代表一个领域。点的大小反映关联数量，选中点子可以查看具体关系与依据。</p>
  <p>个人操作保存在这台设备的浏览器中。导出 JSON 可离线交换记录。GitHub 提案需由你手动确认。</p>
  <button class="lab" data-do="lab">${icon('SlidersHorizontal')} 试一试光伏移峰实验 ${icon('ArrowUpRight')}</button>
- <p>© 2026 佳霖 · iridescently 和贡献者。未经另行书面许可，不得利用佳霖有权独立许可的原创内容直接或间接获利。既有授权、第三方许可及其他贡献者的权利不受影响。</p>
+ <p>© 2026 佳霖 · iridescently 和贡献者。原创代码按 AGPL-3.0-only 开源，原创图谱文字按 ${external('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')} 开放，均允许依许可商用。品牌和个人标识另行保留，第三方资料遵循各自许可。</p>
  ${external(source, '查看对应源代码 ' + icon('ArrowUpRight'), 'ghost')}
  <details><summary>开放数据与署名</summary>${feedNotes()}</details>
- <details><summary>历史版本许可 · AGPL-3.0-only</summary><pre>${esc(agpl)}</pre></details>
+ <details><summary>代码许可 · AGPL-3.0-only</summary><pre>${esc(agpl)}</pre></details>
  <details><summary>iridescently 作品使用声明</summary><pre>${esc(reserved)}</pre></details>
  <details><summary>TechTree · MIT</summary><pre>${esc(techLicense)}</pre></details>
  <details><summary>第三方开源许可</summary><pre>${esc(thirdParty)}</pre></details></div>`,
@@ -427,6 +440,13 @@ function run(action: string) {
   }
 }
 
+function selectFlow(row: string, stage: string) {
+  if (browse.axis === 'era') browse.era = row
+  else domain = (row as Domain) || null
+  browse.stage = stage
+  active = ''
+  render()
+}
 document.addEventListener('click', (e) => {
   const target = e.target as HTMLElement
   if (!target.closest('.search')) hideSearch()
@@ -438,6 +458,35 @@ document.addEventListener('click', (e) => {
       page = d.page as Page
       sourceFilter = 'implementation'
       reset()
+    } else if (d.drill) {
+      const stage = browse.stage
+      if (d.drill === 'progress') {
+        restoreBrowse()
+        page = 'progress'
+        if (stage !== 'known' && stage !== 'unknown') browse.stage = stage
+      } else {
+        page = 'list'
+        browse.stage = d.drill === 'unknown' ? 'unknown' : stage || 'known'
+        browse.axis = ''
+      }
+      kind = ''
+      active = ''
+      webRoute = false
+      render(true, true)
+    } else if (d.axis !== undefined) {
+      if (browse.axis !== d.axis) {
+        browse.axis = d.axis
+        browse.era = ''
+        domain = null
+        active = ''
+        render()
+      }
+    } else if (d.stage || d.row || d.clear === 'flow') {
+      const row = browse.axis === 'era' ? browse.era : domain || ''
+      selectFlow(
+        d.clear ? '' : d.row === undefined ? row : row === d.row ? '' : d.row,
+        d.clear ? '' : d.stage === undefined ? browse.stage : d.stage === browse.stage ? '' : d.stage,
+      )
     } else if (d.timeView) {
       if (page === d.timeView) return
       page = d.timeView as Page
@@ -552,8 +601,8 @@ document.addEventListener('click', (e) => {
 document.addEventListener('change', (e) => {
   const el = e.target as HTMLSelectElement
   if (el.dataset.browse) {
-    const key = el.dataset.browse as 'feed' | 'group' | 'era' | 'links' | 'p' | 'ring'
-    if (key === 'era') webRoute = false
+    const key = el.dataset.browse as 'feed' | 'group' | 'era' | 'stage' | 'links' | 'p' | 'ring'
+    if (key === 'era' || key === 'stage') webRoute = false
     if (key === 'links' || key === 'ring' || key === 'p') browse[key] = Number(el.value)
     else {
       browse[key] = el.value

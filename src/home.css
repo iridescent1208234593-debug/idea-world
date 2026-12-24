@@ -1,60 +1,24 @@
-#app.landing {
-  --serif: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
-  background: #c7d8e4 url('./art/lake.png') 71% 50% / cover no-repeat;
-  color: #162e40;
+.landing main {
+  background: #14363a url('./art/lake.png') 71% 50% / cover no-repeat;
+  color: var(--iw-cream);
   isolation: isolate;
-  position: relative;
 }
-.landing:before {
+.landing main:before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #0c253c8a, transparent 21%);
+  background:
+    linear-gradient(0deg, #071e21ed, transparent 24%),
+    linear-gradient(95deg, #071f1bf5, #0c2826db 22%, #123030a6 36%, transparent 57%);
   z-index: -1;
-}
-.landing header,
-.landing main {
-  background: transparent;
-  border: 0;
-}
-.landing header {
-  height: 84px;
-  padding: 0 4.2%;
-}
-.landing header nav button,
-.landing .source {
-  color: #243b4b;
-}
-.landing header nav button:hover,
-.landing .source:hover {
-  color: #0c1720;
-  text-decoration: underline;
-  text-underline-offset: 8px;
-}
-.landing .brand {
-  gap: 11px;
-}
-.landing .brand span {
-  font:
-    italic 22px/1 Georgia,
-    serif;
-  letter-spacing: -0.7px;
-}
-.landing .header-actions .primary {
-  border-color: #344f6340;
-  background: rgba(242, 250, 255, 0.16);
-  color: #1e3545;
-}
-.landing .header-actions .primary:hover {
-  background: rgba(255, 255, 255, 0.4);
 }
 .landing #view {
   position: static;
 }
 .intro {
   position: absolute;
-  left: 10%;
-  top: 41%;
+  left: 8%;
+  top: 43%;
   transform: translateY(-50%);
   letter-spacing: 0.05em;
   animation: reveal 0.8s ease both;
@@ -73,7 +37,7 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  color: #31516a;
+  color: var(--iw-gold);
 }
 .overline:before {
   content: '';
@@ -82,48 +46,46 @@
 }
 .intro h1 {
   margin: 23px 0 16px -0.055em;
-  font-family: var(--serif);
-  font-size: clamp(54px, 5.1vw, 106px);
+  font-family: var(--iw-serif);
+  font-size: clamp(48px, 5.8vw, 106px);
   line-height: 1.23;
-  letter-spacing: 0.17em;
-  font-weight: 400;
-  color: #122f45;
+  letter-spacing: 0.12em;
+  font-weight: 600;
 }
 .intro p {
-  font: 400 clamp(15px, 1.16vw, 21px)/1.9 var(--serif);
-  color: #234259;
-  letter-spacing: 0.13em;
+  font: 400 clamp(15px, 1.25vw, 21px)/1.9 var(--iw-serif);
+  color: #ecedde;
+  letter-spacing: 0.1em;
 }
 .doors {
-  margin-top: clamp(28px, 5.2vh, 68px);
+  margin-top: clamp(25px, 4.6vh, 56px);
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 14px;
 }
 .doors button {
   font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  gap: 13px;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  gap: 10px;
   height: 44px;
+  padding: 0 20px;
+  border-radius: 5px;
 }
 .doors button:first-child {
-  padding: 0 23px;
-  background: #18384f;
-  color: #fff;
-  border-radius: 5px;
-  box-shadow: 0 6px 23px #29445a15;
+  background: var(--iw-cream);
+  color: var(--iw-forest);
 }
 .doors button:first-child:hover {
-  background: #102e43;
+  background: var(--iw-gold);
 }
 .doors button:last-child {
-  color: #19384e;
-  gap: 9px;
+  border: 1px solid #fff4d77d;
+  background: #102a2833;
 }
 .doors button:last-child:hover {
-  text-decoration: underline;
-  text-underline-offset: 6px;
+  border-color: var(--iw-cream);
+  background: #102a2866;
 }
 .doors svg {
   transition: translate 0.22s;
@@ -160,6 +122,7 @@
 }
 .prompt-index,
 .prompt-index span {
+  color: var(--iw-gold);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -190,7 +153,7 @@
 }
 .question small {
   font-size: 12px;
-  color: #f0f5f8;
+  color: #e1e9dd;
 }
 .question span,
 .question small {
@@ -203,8 +166,8 @@
   margin-left: 6px;
 }
 @media (max-aspect-ratio: 1.42) and (min-aspect-ratio: 1.05) {
-  #app.landing {
-    background-position: 76% center;
+  .landing main {
+    background-position: 62% center;
   }
   .intro {
     left: 6%;
@@ -214,9 +177,14 @@
   }
 }
 @media (max-aspect-ratio: 1.05) {
-  #app.landing {
+  .landing main {
     background-image: url('./art/lake-portrait.png');
     background-position: center 66%;
+  }
+  .landing main:before {
+    background:
+      linear-gradient(0deg, #071e21f7, #071e21ab 11%, transparent 23%),
+      linear-gradient(#0c251dfc, #11322fe0 24%, #103232b5 35%, transparent var(--sky-end, 55%));
   }
   .intro {
     left: 0;
@@ -242,7 +210,7 @@
     font-size: 15px;
   }
   .doors {
-    gap: 22px;
+    gap: 12px;
     margin-top: 24px;
   }
   .suggestion {
@@ -255,13 +223,14 @@
     display: none;
   }
 }
+@media (max-width: 850px) {
+  .doors button {
+    font-size: 13px;
+    height: 39px;
+    padding-inline: 13px;
+  }
+}
 @media (max-width: 680px) {
-  .landing header {
-    height: 98px;
-  }
-  .landing .brand span {
-    font-size: 20px;
-  }
   .intro {
     top: 23%;
   }
@@ -287,16 +256,6 @@
   .prompt-index i {
     width: 16px;
   }
-  .doors button {
-    font-size: 13px;
-    height: 39px;
-  }
-}
-@media (max-aspect-ratio: 1.05) and (min-aspect-ratio: 0.65) {
-  #app.landing {
-    background-size: cover;
-    background-position: 50% 63%;
-  }
 }
 @media (max-height: 670px) {
   .intro h1 {
@@ -304,9 +263,6 @@
   }
   .doors {
     margin-top: 17px;
-  }
-  .landing header {
-    height: 84px;
   }
   .intro {
     top: 35%;
@@ -340,8 +296,26 @@
   .overline {
     display: none;
   }
-  .landing header {
-    height: 56px;
+}
+@media (max-aspect-ratio: 1.05) and (min-aspect-ratio: 0.65) {
+  .landing main {
+    --sky-end: 45%;
+    background-position: center 71%;
+  }
+  .intro {
+    top: 20%;
+  }
+  .intro h1 {
+    font-size: clamp(31px, 6.8vh, 69px);
+    margin-block: 1.65vh;
+  }
+  .doors {
+    margin-top: 2.3vh;
+  }
+}
+@media (max-aspect-ratio: 1.05) and (max-height: 610px) {
+  .suggestion .question small {
+    display: none;
   }
 }
 @media (max-width: 680px) {
@@ -350,6 +324,21 @@
   }
   .question span {
     letter-spacing: -0.015em;
+  }
+}
+@media (max-width: 620px) and (orientation: landscape) {
+  .intro {
+    left: 5%;
+  }
+  .doors button {
+    padding-inline: 9px;
+  }
+  .suggestion {
+    max-width: 89%;
+    gap: 12px;
+  }
+  .cover-notes {
+    display: none;
   }
 }
 .brand svg {
@@ -387,16 +376,6 @@
   }
 }
 @media (max-width: 360px) {
-  .landing .brand span {
-    font-size: 17px;
-  }
-  .landing header {
-    padding-top: 9px;
-    height: 88px;
-  }
-  .landing .brand {
-    gap: 5px;
-  }
   .landing .header-actions {
     gap: 12px;
   }

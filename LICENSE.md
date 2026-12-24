@@ -1,25 +1,26 @@
-# iridescently 作品使用声明
+# 点子世界 · iridescently 作品使用声明
 
-**未经权利人另行书面许可，不得利用受本声明约束的作品直接或间接获利。** 免费提供、改名、修改、翻译、移植或与其他产品捆绑，均不免除这一限制。
+© 2026 佳霖（iridescently）及各贡献者。各自保有对其贡献的权利。
 
-本声明仅适用于 iridescently 在本项目中有权独立决定许可条件的原创部分，包括代码、文档、游戏设计的具体表达、图像、模型、音视频和个人标识。著作权及其他权利由各自权利人保留。
+## 开源代码和开放内容
 
-## 禁止的商业利用
+**原创代码和原创文字均允许按相应许可商用。**
 
-- 出售、出租、收费下载、付费代搭建、代部署或作为收费委托的交付内容。
-- 通过广告、内购、订阅、会员、抽成、付费服务器或其他服务变现。
-- 用于带货、商业推广、赞助内容、营利性直播、视频分成、打赏获利、付费课程或商业产品。未实际盈利也不构成许可。
+- 原创程序、测试和构建工具按 [GNU Affero General Public License 第 3 版](LICENSE)（`AGPL-3.0-only`）开源，不提供担保。修改程序并通过网络与用户交互时，须按第 13 条向所有此类用户显著提供免费获取该版本对应源码的途径。
+- 原创图谱文字与项目原创文档按 [Creative Commons 署名 4.0 国际](https://creativecommons.org/licenses/by/4.0/)（`CC BY 4.0`）提供。分享时请保留适当署名、来源及许可链接，标明改动。此前按此许可发布的首页插画 `src/art/lake.png` 和 `src/art/lake-portrait.png` 继续适用原许可。
 
-## 权利边界
+## 另行保留的素材与品牌
 
-- 本声明不额外授予复制、改编、训练、发布、转授权或再分发权。非商业使用也须遵守适用的具体许可。正常访问、个人游玩和观看按作品已有的使用条件进行。
-- 不授予独立提取、替换或复用佳霖图形、iridescently 标识和声音标识的权利。不得冒充官方或暗示获得了合作、背书或授权。
-- 第三方、上游开源项目、原作及共创者的权利和许可独立保留。已依法取得的既有授权、依法无需许可的使用及平台条款明确允许的行为不受本声明影响。不得将第三方素材或他人贡献视为 iridescently 可以代为授权的内容。
+佳霖个人图形、Logo、iridescently 名称及声音标识等品牌权利由各自权利人保留。既有的随项目原样展示署名许可继续有效。派生版本可使用自己的名称和图标。不得冒充官方或暗示获得背书。
+
+仅对 iridescently 有权独立许可且未另行授权的新增插画、模型、音视频和品牌素材，沿用原作品使用声明。未经权利人另行书面许可，不得利用这些保留素材直接或间接获利，包括销售、收费服务、广告、赞助、打赏和商业推广。免费提供、改名、修改、翻译、移植或捆绑不免除这一限制。本声明不另行授予对保留素材的复制、改编或再分发权。
+
+上述保留条款不对开源代码、开放内容或第三方材料增加限制。第三方代码、数据、摘录和其他素材遵循各自许可。既有授权、法定例外及平台条款明确允许的行为不受影响。详见[授权范围与署名说明](docs/licensing.md)和[第三方声明](THIRD-PARTY.txt)。
 
 ---
 
-## No commercial use of original iridescently material
+## Idea World licensing summary
 
-No direct or indirect commercial exploitation of original material controlled by iridescently is permitted without separate written permission from the rights holder. This includes sales, paid hosting or services, ads, subscriptions, in-app purchases, commercial promotion, sponsorships, monetized videos or streams, revenue sharing and tips. Offering a copy for free, modifying it or failing to earn a profit does not waive this restriction.
+Original software, tests and build tools are licensed under [AGPL-3.0-only](LICENSE). Original atlas text and documentation are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as are the two previously licensed lake illustrations identified above. Both licenses permit commercial use subject to their terms.
 
-This notice grants no additional reuse, distribution, sublicensing or branding rights. Specific permissions, prior lawful grants, statutory exceptions, platform rights and third-party licenses remain unaffected. It does not restrict upstream software or independent contributors' rights. All other rights are reserved by their respective holders.
+Branding rights are reserved. New illustrations, models, audiovisual works and brand assets controlled by iridescently without a separate license remain reserved. Direct or indirect commercial use of those reserved assets requires separate written permission. These reservations add no restrictions to the software, openly licensed content or third-party materials. Prior grants, statutory exceptions, platform rights and third-party licenses remain unaffected.

@@ -11,6 +11,8 @@ import {
 } from './corpus'
 import { esc, icon, options, external } from './ui'
 import { index } from './workspace'
+import { era, periods } from './epochs'
+import { progressOf, stages } from './progress'
 import './browse.css'
 
 const sources: Record<string, string> = {
@@ -18,49 +20,29 @@ const sources: Record<string, string> = {
   native: '点子世界原创',
   ...Object.fromEntries(Object.entries(providers).map(([key, v]) => [key, v[0]])),
 }
-const periods: Record<string, string> = {
-  '': '全部年代',
-  ancient: '公元前',
-  early: '1–1499 年',
-  modern: '1500–1799 年',
-  industrial: '1800–1899 年',
-  first: '1900–1949 年',
-  second: '1950–1999 年',
-  today: '2000 年至今',
-}
-function era(year: number) {
-  return year < 1
-    ? 'ancient'
-    : year < 1500
-      ? 'early'
-      : year < 1800
-        ? 'modern'
-        : year < 1900
-          ? 'industrial'
-          : year < 1950
-            ? 'first'
-            : year < 2000
-              ? 'second'
-              : 'today'
-}
 export const pageSize = 50
 export const ringSize = 22
-export const browse = { feed: '', group: '', era: '', q: '', p: 0, links: 0, ring: 0 }
+export const browse = { feed: '', group: '', era: '', stage: '', axis: '', q: '', p: 0, links: 0, ring: 0 }
+export const allPeriods = { ...periods, undated: '未标年' }
 export function restoreBrowse(hash = new URLSearchParams()) {
-  for (const key of ['feed', 'group', 'era', 'q'] as const) browse[key] = (hash.get(key) || '').slice(0, 180)
+  for (const key of ['feed', 'group', 'era', 'stage', 'axis', 'q'] as const)
+    browse[key] = (hash.get(key) || '').slice(0, 180)
   for (const key of ['p', 'links', 'ring'] as const) {
     const value = Number(hash.get(key))
     browse[key] = Number.isSafeInteger(value) && value > 0 && value < 1e5 ? value : 0
   }
   if (!Object.hasOwn(sources, browse.feed)) browse.feed = ''
-  if (!Object.hasOwn(periods, browse.era)) browse.era = ''
+  if (!Object.hasOwn(allPeriods, browse.era)) browse.era = ''
+  if (browse.stage !== 'known' && !Object.hasOwn(stages, browse.stage)) browse.stage = ''
+  if (browse.axis !== 'era') browse.axis = ''
   if (!browse.feed) browse.group = ''
 }
 export function storeBrowse(hash: URLSearchParams, page: string) {
   for (const [key, value] of Object.entries(browse)) {
     if (key === 'links' || key === 'ring') {
       if (value && hash.has('idea')) hash.set(key, String(value))
-    } else if (value && ['list', 'timeline', 'sources'].includes(page)) hash.set(key, String(value))
+    } else if (value && ['list', 'timeline', 'tree', 'progress', 'sources'].includes(page))
+      hash.set(key, String(value))
   }
 }
 function accepts(r: Reference) {
@@ -81,12 +63,26 @@ export function dated(n: Idea) {
   const raw = refs.find(accepts)
   return { ...n, year: raw?.year }
 }
-export function historical(domain: Domain | null) {
+export function inScope(n: Idea, period = browse.era) {
+  const original = index.byId.get(n.id) ?? n
+  const match =
+    browse.stage === 'known'
+      ? progressOf(original) !== 'unknown'
+      : !browse.stage || progressOf(original) === browse.stage
+  return match && (!period || (n.year === undefined ? 'undated' : era(n.year)) === period)
+}
+export function stageSelect() {
+  const labels = Object.fromEntries(Object.entries(stages).map(([k, v]) => [k, v.label]))
+  return (
+    '<select aria-label="攻克状态" data-browse="stage">' +
+    options({ '': '全部进展', known: '已标注进展', ...labels }, browse.stage) +
+    '</select>'
+  )
+}
+export function historical(domain: Domain | null, period = browse.era) {
   return scope(domain)
     .map(dated)
-    .filter(
-      (n) => n.kind === 'milestone' && n.year !== undefined && (!browse.era || era(n.year) === browse.era),
-    )
+    .filter((n) => n.kind === 'milestone' && n.year !== undefined && inScope(n, period))
     .sort((a, b) => a.year! - b.year!)
 }
 export function chooseProvider(time = false) {
@@ -108,9 +104,10 @@ export function chooseProvider(time = false) {
       ) +
       '</select>'
     : ''
-  const year = time
-    ? '<select aria-label="年代" data-browse="era">' + options(periods, browse.era) + '</select>'
-    : ''
+  const year =
+    '<select aria-label="年代" data-browse="era">' +
+    options(time ? periods : allPeriods, browse.era) +
+    '</select>'
   const query = browse.q
     ? '<button class="query-chip" data-clear="q" aria-label="清除检索">' +
       esc(browse.q) +
@@ -118,8 +115,10 @@ export function chooseProvider(time = false) {
       '</button>'
     : ''
   const reset =
-    browse.era || browse.group || browse.feed || browse.q ? '<button data-clear="all">清除筛选</button>' : ''
-  return '<div class="facets">' + feed + groups + year + query + reset + '</div>'
+    browse.era || browse.stage || browse.group || browse.feed || browse.q
+      ? '<button data-clear="all">清除筛选</button>'
+      : ''
+  return '<div class="facets">' + feed + groups + year + stageSelect() + query + reset + '</div>'
 }
 export function paging(size: number, key: 'p' | 'links' | 'ring' = 'p', limit = pageSize) {
   if (size <= limit) return ''
@@ -237,21 +236,19 @@ export function dossier(idea: Idea, refs: Reference[]) {
       )
     })
     .join('')
-  const related = index
-    .links(idea.id)
-    .map((e) => ({
-      id: e.from === idea.id ? e.to : e.from,
-      label:
-        e.type === 'depends_on'
+  const related = index.links(idea.id).map((e) => ({
+    id: e.from === idea.id ? e.to : e.from,
+    label:
+      e.type === 'depends_on'
+        ? e.from === idea.id
+          ? '前置'
+          : '后续'
+        : e.type === 'classified_as'
           ? e.from === idea.id
-            ? '前置'
-            : '后续'
-          : e.type === 'classified_as'
-            ? e.from === idea.id
-              ? '分类'
-              : '下属'
-            : '相关',
-    }))
+            ? '分类'
+            : '下属'
+          : '相关',
+  }))
   related.sort(
     (a, b) =>
       ['前置', '相关', '后续', '分类', '下属'].indexOf(a.label) -

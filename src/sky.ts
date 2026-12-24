@@ -13,24 +13,59 @@ export interface Anchor extends Vec {
 }
 const tau = Math.PI * 2
 const centres: Record<Domain, Vec> = {
-  energy: { x: -0.63, y: -0.43, z: 0.08 },
-  ecology: { x: 0.27, y: -0.55, z: -0.35 },
-  society: { x: 0.79, y: -0.04, z: 0.06 },
-  learning: { x: 0.5, y: 0.53, z: 0.35 },
-  space: { x: -0.68, y: 0.4, z: 0.02 },
-  knowledge: { x: -0.06, y: 0.03, z: 0.02 },
+  energy: { x: -0.68, y: -0.52, z: 0.06 },
+  ecology: { x: 0.14, y: -0.66, z: -0.3 },
+  computing: { x: 0.73, y: -0.49, z: 0.08 },
+  physics: { x: -0.26, y: -0.35, z: 0.08 },
+  life: { x: 0.37, y: -0.2, z: 0.19 },
+  society: { x: 0.81, y: 0.12, z: 0.02 },
+  knowledge: { x: -0.08, y: 0.02, z: 0.08 },
+  math: { x: -0.82, y: 0.07, z: -0.19 },
+  engineering: { x: -0.39, y: 0.27, z: 0.24 },
+  learning: { x: 0.49, y: 0.51, z: 0.14 },
+  space: { x: -0.68, y: 0.59, z: -0.2 },
+  arts: { x: 0.02, y: 0.64, z: -0.02 },
 }
-export function layout(atlas: Atlas, domain: Domain | null, active: string) {
-  const degree = new Map<string, number>()
-  const neighbours = new Set<string>()
+// Global view is a directory. Domain views rank landmarks and branches;
+// focused views keep the node and one page of its immediate neighbours.
+export function layout(atlas: Atlas, domain: Domain | null, active: string, offset = 0) {
+  const degree = new Map<string, number>(),
+    neighbours = new Set<string>()
   for (const edge of atlas.edges) {
     if (edge.from === active) neighbours.add(edge.to)
     if (edge.to === active) neighbours.add(edge.from)
     for (const id of [edge.from, edge.to]) degree.set(id, (degree.get(id) || 0) + 1)
   }
-  const nodes = atlas.nodes.filter((n) =>
-    active ? n.id === active || neighbours.has(n.id) : !domain || domain === n.domain,
-  )
+  const clusters = new Map<Domain, Idea[]>()
+  const nodes: Idea[] = []
+  const roots = new Set(Object.values(topic).map((t) => t.root))
+  if (active) {
+    const window = new Set([...neighbours].slice(offset, offset + 22))
+    nodes.push(...atlas.nodes.filter((n) => n.id === active || window.has(n.id)))
+  } else {
+    for (const n of atlas.nodes) {
+      if (domain && domain !== n.domain) continue
+      if (!clusters.has(n.domain)) clusters.set(n.domain, [])
+      clusters.get(n.domain)!.push(n)
+    }
+    for (const group of clusters.values()) {
+      const score = (n: Idea) =>
+        roots.has(n.id)
+          ? 1e6
+          : n.id.startsWith('local-')
+            ? 9e5
+            : n.id.startsWith('oa-field-')
+              ? 8e5
+              : n.id.startsWith('oa-')
+                ? 0
+                : n.id.startsWith('ht-') && n.kind === 'problem'
+                  ? 180
+                  : n.id.match(/^(pt|ht|wd|np|ke|tt)-/)
+                    ? degree.get(n.id) || 0
+                    : 350
+      nodes.push(...group.sort((a, b) => score(b) - score(a)).slice(0, domain ? 23 : 7))
+    }
+  }
   const grouped = new Map<Domain, Idea[]>()
   for (const n of nodes) {
     if (!grouped.has(n.domain)) grouped.set(n.domain, [])
@@ -44,17 +79,23 @@ export function layout(atlas: Atlas, domain: Domain | null, active: string) {
     const c = focused ? { x: 0, y: 0, z: 0 } : centres[n.domain]
     const group = focused ? ring : grouped.get(n.domain)!.filter((v) => v.id !== topic[n.domain].root)
     const i = group.indexOf(n)
-    const angle = group.length > 0 ? ((i + 0.16) * tau) / Math.min(group.length, 12) + c.x : 0
+    const angle =
+      focused && group.length > 12
+        ? (((i % 11) + 0.47 * Math.floor(i / 11)) * tau) / 11
+        : group.length > 0
+          ? ((i + 0.16) * tau) / Math.min(group.length, 12) + c.x
+          : 0
     const radius = root
       ? 0
-      : (focused ? 0.78 : 0.225) * (1 + 0.18 * Math.sin(i * 13.2) + Math.max(0, Math.floor(i / 12)) * 0.52)
+      : (focused ? (group.length > 12 ? (i < 11 ? 0.49 : 0.87) : 0.75) : 0.165) *
+        (1 + 0.08 * Math.sin(i * 13.2))
     result.set(n.id, {
       n,
       root,
       links: degree.get(n.id) || 0,
       x: c.x + Math.cos(angle) * radius,
       y: c.y + Math.sin(angle) * radius * 0.86,
-      z: c.z + Math.sin(angle * 2 + 1) * radius * 0.44,
+      z: c.z + Math.sin(angle * 2 + 1) * radius * 0.24,
     })
   }
   return result
@@ -73,7 +114,7 @@ export function projector(
     cosY = Math.cos(yaw),
     sp = Math.sin(pitch),
     cosP = Math.cos(pitch)
-  const az = w < h * 0.87 ? 0.78 : 1
+  const az = w < h * 0.87 ? 0.95 : 1
   return (v: Vec) => {
     const x = v.x * cosY - v.z * sy,
       z = v.z * cosY + v.x * sy
@@ -94,7 +135,8 @@ export function trails(atlas: Atlas, points: Map<string, Anchor>) {
   let state = 7909
   const random = () => (state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 4294967296
   const normal = () => random() + random() + random() - 1.5
-  return atlas.edges.flatMap((e) => {
+  const visible = atlas.edges.filter((e) => points.has(e.from) && points.has(e.to))
+  return visible.flatMap((e) => {
     const a = points.get(e.from),
       b = points.get(e.to)
     if (!a || !b) return []
@@ -109,7 +151,7 @@ export function trails(atlas: Atlas, points: Map<string, Anchor>) {
       }
     }
     const trace = Array.from({ length: 21 }, (_, i) => point(i / 20))
-    const dust = Array.from({ length: Math.min(380, Math.ceil(26000 / atlas.edges.length)) }, () => {
+    const dust = Array.from({ length: Math.min(380, Math.ceil(21000 / visible.length)) }, () => {
       const t = random(),
         v = point(t),
         s = (0.02 + 0.14 * random() ** 3) * (0.25 + Math.sin(t * Math.PI))

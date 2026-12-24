@@ -10,6 +10,14 @@
 | [个人图形标识](../src/brand.svg)、名称及品牌 | 权利由原权利人保留。不得擅自提取、替换或复用，不得冒充原作者或暗示获得背书。 |
 | 本机贡献及外部证据 | 署名、许可、真实性由提交者说明，导出文件或加入链接不代表自动加入共享内容许可。 |
 
+## 开放数据
+
+[文明与科研进步图谱的来源清单](civilization-atlas.md)列明使用范围、署名、原始版本和处理过程。第三方数据按原有授权使用，项目的作品声明不为这些数据增加限制。分享数据或离线版时请保留所需署名与许可。点子世界为浏览所作的译名、分组、日期排序和跨库匹配可能与上游不同，引用时请核对原始记录。
+
+- [Polytech Tree](sources/polytech.md) 的结构化字段、[Human Tech Tree](sources/human.md) 的主节点及 [Inventions Map](sources/inventions.md) 的编选按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。相关改编索引保留署名与同一许可。
+- [TechTree 数据集](sources/techtree.md)提供方为 TechTree contributors，随应用附带[完整 MIT 许可](licenses/TechTree-MIT.txt)。
+- [OpenAlex](sources/openalex.md)、[Knowledge Ecosystems](sources/knowledge.md) 和 [Wikidata 结构数据](sources/inventions.md)适用 [CC0](https://creativecommons.org/publicdomain/zero/1.0/)。[历届授奖记录](sources/awards.md)按来源归档的 CC0 和 API 条款处理。
+
 ## 既有授权
 
 此前按 [AGPL-3.0-only](licenses/AGPL-3.0-only.txt) 提供的代码以及按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode) 提供的图谱文字、文档和图像，已取得的许可继续按各自条款执行。历史许可范围可查阅[当时的授权说明](https://github.com/iridescent1208234593-debug/idea-world/blob/f4f1b911d02d8ab5ea4fcf0694e366b6459d4ef6/docs/licensing.md)。这些许可不自动延伸到后续新增的原创内容。其他贡献者和第三方保留对各自作品的权利。

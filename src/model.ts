@@ -1,7 +1,21 @@
-export const domains = ['ecology', 'energy', 'space', 'society', 'knowledge', 'learning'] as const
+export const domains = [
+  'ecology',
+  'energy',
+  'space',
+  'society',
+  'knowledge',
+  'learning',
+  'math',
+  'physics',
+  'life',
+  'computing',
+  'engineering',
+  'arts',
+] as const
 export type Domain = (typeof domains)[number]
-export type Kind = 'vision' | 'problem' | 'method' | 'milestone'
-export type Relation = 'subgoal_of' | 'depends_on' | 'derived_from' | 'alternative_to' | 'related_to'
+export type Kind = 'vision' | 'problem' | 'method' | 'milestone' | 'topic'
+export type Relation =
+  'subgoal_of' | 'depends_on' | 'derived_from' | 'alternative_to' | 'related_to' | 'classified_as'
 export interface Idea {
   id: string
   title: string

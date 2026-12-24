@@ -2,6 +2,8 @@ import { type Change, type Draft, issueBody, issueUrl } from './contributions'
 import type { Atlas, Idea, Domain, Kind, Relation, Evidence } from './model'
 import { topic, kinds, references, relations } from './catalog'
 import { esc, icon, options, external } from './ui'
+import { multiPicker, nodePicker } from './picker'
+export { bindPickers, nodePicker } from './picker'
 
 export const verbs = {
   create: '新建点子',
@@ -21,38 +23,14 @@ function input(label: string, name: string, value = '', placeholder = '', limit 
 function area(label: string, name: string, value = '', placeholder = '') {
   return `<label>${label}<textarea required name="${name}" maxlength="1200" rows="2" placeholder="${esc(placeholder)}">${esc(value)}</textarea></label>`
 }
-export function nodeOptions(atlas: Atlas, id?: string, except?: string) {
-  return atlas.nodes
-    .filter((n) => n.id !== except)
-    .map(
-      (n) =>
-        `<option value="${n.id}" ${id === n.id ? 'selected' : ''}>${topic[n.domain].label} · ${esc(n.title)}</option>`,
-    )
-    .join('')
-}
-
-export function editor(action: Draft['action'], atlas: Atlas, current?: Idea, domain?: Domain) {
+export function editor(action: Draft['action'], _atlas: Atlas, current?: Idea, domain?: Domain) {
   const id = current?.id,
     revise = action === 'revise' ? current : undefined
-  const group =
-    action === 'evidence' || action === 'fork'
-      ? `
-   <details class="picker" open>
-     <summary>${action === 'fork' ? '从哪些点子分叉' : '证据关联哪些点子'} <small>可多选</small></summary>
-     <div>${atlas.nodes
-       .slice()
-       .sort((a, b) => Number(b.id === id) - Number(a.id === id))
-       .map(
-         (n) =>
-           `<label><input type="checkbox" name="targets" value="${n.id}" ${n.id === id ? 'checked' : ''}><span>${esc(n.title)}</span><small>${topic[n.domain].label}</small></label>`,
-       )
-       .join('')}</div>
-   </details>`
-      : ''
+  const group = action === 'evidence' || action === 'fork' ? multiPicker(action, id) : ''
   let fields = ''
   if (action === 'link') {
-    fields = `<div class="pair"><label>「${esc(current?.title)}」与其他点子的关系<select name="type">${options(relations, 'related_to')}</select></label>
-   <label>目标点子<select name="to">${nodeOptions(atlas, undefined, id)}</select></label></div>
+    fields = `<div class="pair pick-relation"><label>「${esc(current?.title)}」与其他点子的关系<select name="type">${options(Object.fromEntries(Object.entries(relations).filter(([k]) => k !== 'classified_as')), 'related_to')}</select></label>
+   ${nodePicker('to', '', id)}</div>
    ${area('关联理由', 'reason', '', '说明方向、共同条件或可替代的部分')}`
   } else if (action === 'evidence') {
     fields = `${input('资料或实验名称', 'title', '', '记录正向结果，也欢迎反例和失败')}
@@ -63,7 +41,7 @@ export function editor(action: Draft['action'], atlas: Atlas, current?: Idea, do
   } else {
     fields = `${input('点子名称', 'title', revise?.title, '用一句短标题说清想法')}
      <div class="pair"><label>领域<select name="domain">${options(domainLabels, current?.domain || domain || 'knowledge')}</select></label>
-     <label>类型<select name="kind" id="idea-kind">${options(kinds, revise?.kind || 'method')}</select></label></div>
+     <label>类型<select name="kind" id="idea-kind">${options(Object.fromEntries(Object.entries(kinds).filter(([k]) => k !== 'topic')), revise?.kind || 'method')}</select></label></div>
      <label id="year-row" ${revise?.kind === 'milestone' ? '' : 'hidden'}>年份<input type="number" step="1" name="year" min="-4600000000" max="9999" value="${revise?.year ?? ''}" ${revise?.kind === 'milestone' ? 'required' : ''}></label>
      ${area('构想', 'summary', revise?.summary, action === 'fork' ? '你想换一种什么做法？' : '想改变什么，谁会受益？')}
      ${area('待验证问题', 'question', revise?.question ?? current?.question, '还有哪个关键条件不确定？')}

@@ -1,7 +1,9 @@
+import { dated, chooseProvider, historical, paging, pageOf, feedNotes, dossier } from './browse'
+import { provenance, formatYear, sourceCounts } from './corpus'
 import { kinds, topic, relations, references } from './catalog'
 import { esc, icon, external } from './ui'
 import type { Idea, Domain, Edge } from './model'
-import { nodeOptions, verbs, heading } from './editor'
+import { nodePicker, verbs, heading } from './editor'
 import { type Change } from './contributions'
 import { index, records, loadProblem } from './workspace'
 
@@ -43,16 +45,19 @@ export function row(n: Idea, full = false) {
   const { color, label } = topic[n.domain]
   return `<button class="result" data-id="${n.id}" style="--color:${color}">
  <i class="dot"></i><span><strong>${esc(n.title)}</strong>
- ${full ? `<p>${esc(n.summary)}</p>` : ''}</span>
+ ${full ? `<p>${esc(n.summary.split('\n')[0])}</p>` : ''}</span>
  <small>${label} · ${kinds[n.kind]}</small>${icon('ChevronRight', 16)}</button>`
 }
 export function timeline(filter: Domain | null) {
-  const nodes = index.data.nodes
-    .filter((n) => n.kind === 'milestone' && (!filter || filter === n.domain))
-    .sort((a, b) => a.year! - b.year!)
-  return `<article class="page"><div class="heading"><h1>文明时间线 <small>${nodes.length}</small></h1></div>
- <p>沿着已记录的里程碑，找到今天还在探索的问题。</p>
- <div class="timeline">${nodes.map((n) => `<div><time>${n.year! < 0 ? '公元前' + Math.abs(n.year!) : n.year}</time>${row(n, true)}</div>`).join('') || '<p>本领域暂无里程碑。</p>'}</div></article>`
+  const nodes = historical(filter)
+  return `<article class="page chronicle"><div class="heading"><h1>文明时间线 <small>${nodes.length}</small></h1></div>
+   <p>按来源标注的年份排序。史前年代含估值，奖项按授奖年排列。</p>
+   <div class="db-refine">${chooseProvider(true)}${paging(nodes.length)}</div>
+   <div class="history-lines">${
+     pageOf(nodes)
+       .map((n) => `<div><time>${formatYear(n.year!)}</time>${row(n, true)}</div>`)
+       .join('') || '<p>本次筛选下暂无带年份的条目。</p>'
+   }</div></article>`
 }
 const reverse = {
   subgoal_of: '子目标',
@@ -60,6 +65,7 @@ const reverse = {
   derived_from: '衍生方案',
   alternative_to: '替代方案',
   related_to: '相关',
+  classified_as: '下属条目',
 }
 function edgeText(edge: Edge, origin: string) {
   return edge.from === origin ? relations[edge.type] : reverse[edge.type]
@@ -78,8 +84,14 @@ export function detail(n: Idea, tab: string, page: string) {
         (c.action === 'link' && c.edge.to === n.id),
     )
     .reverse()
+  // Keep user links and research connections above the broad browsing categories.
+  const priority = (e: Edge) =>
+    e.type === 'classified_as' ? (e.reason.startsWith('OpenAlex') ? 2 : 3) : e.type === 'depends_on' ? 1 : 0
+  edges.sort((a, b) => priority(a) - priority(b))
+  const refs = provenance.get(n.id)
+  const year = page === 'timeline' ? dated(n).year : n.year
   const tabs = {
-    idea: '构想',
+    idea: refs ? '条目' : '构想',
     links: '关联 ' + edges.length,
     evidence: '证据 ' + sources.length,
     log: '记录 ' + history.length,
@@ -87,7 +99,9 @@ export function detail(n: Idea, tab: string, page: string) {
   const lab = ['solar-mismatch', 'demand-shift', 'community-battery', 'clean-energy'].includes(n.id)
   let body = ''
   if (tab === 'idea') {
-    body = `<p>${esc(n.summary)}</p>
+    body = refs
+      ? dossier(n, refs)
+      : `<p>${esc(n.summary)}</p>
    <section class="prompt"><h3>${icon('CircleHelp')}待验证问题</h3><p>${esc(n.question)}</p></section>
    <section><h3>${icon('Focus')}最小验证步骤</h3><p>${esc(n.test)}</p></section>
    ${lab ? `<button data-do="lab" class="lab">${icon('SlidersHorizontal')} 试一试光伏移峰实验 ${icon('ArrowUpRight')}</button>` : ''}
@@ -96,7 +110,8 @@ export function detail(n: Idea, tab: string, page: string) {
   } else if (tab === 'links') {
     body =
       `<button class="ghost" data-edit="link">${icon('Link2')}关联点子</button>` +
-      edges
+      paging(edges.length, 'links') +
+      pageOf(edges, 'links')
         .map((e) => {
           const other = index.byId.get(e.from === n.id ? e.to : e.from)!
           return `<button class="link-card" data-id="${other.id}"><small style="color:${topic[other.domain].color}">${edgeText(e, n.id)} · ${topic[other.domain].label}</small><strong>${esc(other.title)} ${icon('ArrowRight', 15)}</strong><p>${esc(e.reason)}</p></button>`
@@ -120,10 +135,14 @@ export function detail(n: Idea, tab: string, page: string) {
   } else {
     body =
       history.map(historyRow).join('') +
-      (/^local-[a-f0-9]{32}$/.test(n.id) ? '' : '<p class="hint">初始图谱 · atlas-0.2</p>')
+      (/^local-[a-f0-9]{32}$/.test(n.id)
+        ? ''
+        : refs
+          ? '<p class="hint">开放数据 · open-2026-12</p>'
+          : '<p class="hint">初始图谱 · atlas-0.2</p>')
   }
   return `<aside class="detail" style="--color:${color}" aria-label="点子详情">
-    <div class="topline"><span><i class="dot"></i>${label}　/　${kinds[n.kind]}${n.year !== undefined ? ' · ' + n.year : ''}</span>
+    <div class="topline"><span><i class="dot"></i>${label}　/　${kinds[n.kind]}${year !== undefined ? ' · ' + formatYear(year) : ''}</span>
     <div class="inline">${page !== 'map' ? '<button class="square" data-do="locate" title="在图谱定位" aria-label="在图谱定位">' + icon('Orbit') + '</button>' : ''}<button class="square" data-do="share" aria-label="复制点子链接或查看 ID">${icon('Link2')}</button><button class="square" data-do="close" aria-label="关闭详情">${icon('X', 20)}</button></div></div>
     <h2>${esc(n.title)}</h2>
     <div class="detail-tabs">${Object.entries(tabs)
@@ -135,7 +154,7 @@ export function detail(n: Idea, tab: string, page: string) {
 }
 export function routes(start: string, end: string) {
   const path = index.path(start, end)
-  return `${heading('查找关联路径')}<div class="pair route-select"><label>起点<select id="start">${nodeOptions(index.data, start)}</select></label><label>终点<select id="end">${nodeOptions(index.data, end)}</select></label></div>
+  return `${heading('查找关联路径')}<div class="pair route-select">${nodePicker('start', start)}${nodePicker('end', end)}</div>
  <p class="hint">沿已有关系双向查找最短路径。${path.length ? '途经 ' + (path.length - 1) + ' 条关系，不表示因果。' : '暂时没有相连的路径。'}</p>
  <div class="route-list">${path
    .map((n, i) => {
@@ -156,23 +175,25 @@ export function library(filter: Domain | null, category: string) {
   const items = sources.filter((e) =>
     category === 'other' ? e.kind !== 'implementation' && e.kind !== 'reference' : e.kind === category,
   )
-  const tabs = { implementation: '项目与实现', reference: '参考资料', other: '实验与证据' }
-  return `<article class="page library"><div class="heading"><h1>项目与资料 <small>${items.length}</small></h1>
+  const tabs = { implementation: '项目与实现', reference: '参考资料', other: '实验与证据', feeds: '开放数据' }
+  return `<article class="page library"><div class="heading"><h1>项目与资料 <small>${category === 'feeds' ? sourceCounts.size : items.length}</small></h1>
  <div class="tabs">${Object.entries(tabs)
    .map(([k, v]) => `<button data-source-kind="${k}" class="${k === category ? 'on' : ''}">${v}</button>`)
    .join('')}</div></div>
- <p>从已有工作出发，点击点子查看验证方法。外部项目按各自许可使用。</p>
+ ${category === 'feeds' ? feedNotes() : '<p>点击相关条目进入详情。外部项目与资料按各自许可使用。</p>' + paging(items.length)}
  ${
-   items
-     .map(
-       (
-         e,
-       ) => `<section class="ref"><small>${esc(new URL(e.url).hostname)} · ${esc(e.license || '仅引用，许可待核对')}</small>
+   category === 'feeds'
+     ? ''
+     : pageOf(items)
+         .map(
+           (
+             e,
+           ) => `<section class="ref"><small>${esc(new URL(e.url).hostname)} · ${esc(e.license || '仅引用，许可待核对')}</small>
  ${external(e.url, esc(e.title) + ' ' + icon('ArrowUpRight', 16))}
  <p>${esc(e.note)}</p>
  <div class="tags">${e.targets.map((id) => `<button data-id="${id}">${icon('Orbit', 14)} ${esc(index.byId.get(id)?.title)}</button>`).join('')}</div>
  </section>`,
-     )
-     .join('') || '<div class="empty">本分类还没有记录。可以从清洁能源普及进入光伏实验。</div>'
+         )
+         .join('') || '<div class="empty">本分类还没有记录。可以从清洁能源普及进入光伏实验。</div>'
  }</article>`
 }

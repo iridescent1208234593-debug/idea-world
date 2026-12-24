@@ -535,23 +535,23 @@ kbd {
 .matches .result:last-child {
   border: 0;
 }
-.timeline {
+.history-lines {
   padding-top: 14px;
 }
-.timeline > div {
+.history-lines > div {
   display: flex;
   align-items: center;
 }
-.timeline time {
+.history-lines time {
   width: 88px;
   color: var(--accent);
   font-size: 18px;
   font-variant-numeric: tabular-nums;
 }
-.timeline .result {
+.history-lines .result {
   position: relative;
 }
-.timeline .result:before {
+.history-lines .result:before {
   content: '';
   position: absolute;
   left: 13px;
@@ -1096,15 +1096,15 @@ dialog footer {
     max-width: 80px;
     font-size: 11px;
   }
-  .timeline time {
+  .history-lines time {
     flex-shrink: 0;
     width: 46px;
     font-size: 14px;
   }
-  .timeline .result:before {
+  .history-lines .result:before {
     left: 9px;
   }
-  .timeline p,
+  .history-lines p,
   .result p {
     font-size: 12px;
   }

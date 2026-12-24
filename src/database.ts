@@ -1,4 +1,5 @@
 import './database.css'
+import { chooseProvider, pageOf, paging, scope as selectScope, browse } from './browse'
 import { kinds, topic } from './catalog'
 import { domains, type Domain, type Idea, type Kind } from './model'
 import { esc, icon } from './ui'
@@ -14,6 +15,7 @@ const columns = {
 type Column = keyof typeof columns
 type Entry = { idea: Idea; links: number; evidence: number }
 const symbols = {
+  topic: 'BookOpen',
   vision: 'Globe',
   problem: 'CircleHelp',
   method: 'SlidersHorizontal',
@@ -73,7 +75,7 @@ function item({ idea: n, links, evidence }: Entry, selected: string, boundary: b
 
 export function database(filter: Domain | null, kind: Kind | '', selected: string): string {
   const { nodes, edges, evidence } = index.data
-  const scope = nodes.filter((n) => !filter || n.domain === filter)
+  const scope = selectScope(filter)
   const entries = new Map<string, Entry>()
   for (const idea of scope) {
     if (!kind || kind === idea.kind) entries.set(idea.id, { idea, links: 0, evidence: 0 })
@@ -93,20 +95,23 @@ export function database(filter: Domain | null, kind: Kind | '', selected: strin
     }
   }
 
-  const rows = [...entries.values()].sort((a, b) => (descending ? compare(b, a) : compare(a, b)))
+  const rows = [...entries.values()]
+  if (!browse.q || column !== 'domain') rows.sort((a, b) => (descending ? compare(b, a) : compare(a, b)))
   const tabs = Object.entries({ '': '全部', ...kinds }).map(([key, label]) => {
     const count = key ? scope.filter((n) => n.kind === key).length : scope.length
     return `<button data-kind="${key}" aria-pressed="${key === kind}">${label}<span>${count}</span></button>`
   })
-  const body = rows.map((entry, i) =>
-    item(entry, selected, column === 'domain' && i > 0 && entry.idea.domain !== rows[i - 1].idea.domain),
+  const shown = pageOf(rows)
+  const body = shown.map((entry, i) =>
+    item(entry, selected, column === 'domain' && i > 0 && entry.idea.domain !== shown[i - 1].idea.domain),
   )
 
   return `<article class="page database" aria-label="点子库">
     <div class="db-toolbar">
-      <h1>点子库<small>${rows.length}${filter || kind ? ' / ' + nodes.length : ''}</small></h1>
+      <h1>点子库<small>${rows.length}${rows.length !== nodes.length ? ' / ' + nodes.length : ''}</small></h1>
       <div class="db-types" role="group" aria-label="按类型筛选">${tabs.join('')}</div>
     </div>
+    <div class="db-refine">${chooseProvider()}${paging(rows.length)}</div>
     <div class="db-columns" role="group" aria-label="排列顺序">
       ${Object.entries(columns).map(columnButton).join('')}
     </div>

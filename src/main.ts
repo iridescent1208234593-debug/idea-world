@@ -1,10 +1,12 @@
 import './style.css'
+import { browse, restoreBrowse, storeBrowse, feedNotes, paging, ringSize } from './browse'
+import { primary } from './corpus'
 import { type Domain, domains, type Kind } from './model'
 import { topic, source, light } from './catalog'
 import { esc, icon, external, toast, options } from './ui'
 import { index, records, loadProblem, commit, save, download, readFile, errorText } from './workspace'
 import { type Draft, type Change } from './contributions'
-import { editor, verbs, heading, toDraft, preview, domainLabels } from './editor'
+import { bindPickers, editor, verbs, heading, toDraft, preview, domainLabels } from './editor'
 import { attachMap, resetCamera } from './map'
 import { cover, question } from './home'
 import { database, sortBy } from './database'
@@ -13,6 +15,7 @@ import { experiment } from './experiment'
 import mark from './brand.svg?raw'
 import agpl from '../docs/licenses/AGPL-3.0-only.txt?raw'
 import reserved from '../LICENSE.md?raw'
+import techLicense from '../docs/licenses/TechTree-MIT.txt?raw'
 import thirdParty from '../THIRD-PARTY.txt?raw'
 const logo = 'data:image/svg+xml,' + encodeURIComponent(mark)
 
@@ -55,7 +58,7 @@ const picker = document.querySelector<HTMLInputElement>('#file')!
 
 function toolbar() {
   return `<div class="toolbar">
-  <div class="search">${icon('Search', 19)}<input id="search" aria-label="搜索图谱" placeholder="搜索点子、问题或开源项目" autocomplete="off"><kbd>/</kbd>
+  <div class="search">${icon('Search', 19)}<input id="search" aria-label="搜索图谱" placeholder="搜索点子、学科、发明或项目" autocomplete="off"><kbd>/</kbd>
     <div class="matches" hidden></div>
   </div>
   <div class="tools">
@@ -81,12 +84,14 @@ function rememberView() {
   if (tab !== 'idea' && active) state.set('tab', tab)
   if (kind && page === 'list') state.set('kind', kind)
   if (page === 'sources' && sourceFilter !== 'implementation') state.set('sources', sourceFilter)
+  storeBrowse(state, page)
   const hash = state.size ? '#' + state.toString() : ''
   if (location.hash !== hash) history.pushState(null, '', location.href.split('#')[0] + hash)
 }
 function restore() {
   const state = new URLSearchParams(location.hash.slice(1))
-  const id = state.get('idea') || ''
+  restoreBrowse(state)
+  const id = primary(state.get('idea') || '')
   active = index.byId.has(id) ? id : ''
   const next = state.get('view') as Page
   page = ['map', 'list', 'timeline', 'work', 'sources'].includes(next) ? next : active ? 'map' : 'home'
@@ -94,9 +99,9 @@ function restore() {
   const group = state.get('domain') as Domain
   domain = domains.includes(group) ? group : null
   const type = state.get('kind') as Kind
-  kind = ['method', 'problem', 'vision', 'milestone'].includes(type) ? type : ''
+  kind = ['method', 'problem', 'vision', 'milestone', 'topic'].includes(type) ? type : ''
   const category = state.get('sources') || ''
-  sourceFilter = ['reference', 'other'].includes(category) ? category : 'implementation'
+  sourceFilter = ['reference', 'other', 'feeds'].includes(category) ? category : 'implementation'
   const pane = state.get('tab') || ''
   tab = ['links', 'evidence', 'log'].includes(pane) ? pane : 'idea'
   modal.close()
@@ -104,8 +109,9 @@ function restore() {
   if (id && !active) toast('这台设备没有该点子的记录，可先导入对应的 JSON。')
 }
 window.onpopstate = restore
-function render(track = true) {
+function render(track = true, top = false) {
   if (track) rememberView()
+  const prevFilters = view.querySelector('.filters')?.scrollTop ?? 0
   const oldList = view.querySelector('.page')?.scrollTop ?? 0
   const samePage = view.classList.contains(page)
   app.classList.toggle('landing', page === 'home')
@@ -124,8 +130,11 @@ function render(track = true) {
   }
   const n = index.byId.get(active)
   const effective = page === 'map' && n ? null : domain
+  const neighbours =
+    n && page === 'map' ? new Set(index.links(n.id).map((e) => (e.to === n.id ? e.from : e.to))).size : 0
   const board = `<div class="map" tabindex="0" aria-label="三维点子关系图，方向键旋转，按住 Shift 拖动平移"><canvas></canvas><div class="plane"></div></div>
     ${n ? `<button class="back ghost" data-do="reset">${icon('ArrowLeft')}完整图谱</button>` : ''}
+    ${neighbours ? paging(neighbours, 'ring', ringSize) : '<div class="map-caption">' + (domain ? '领域选读' : '学科总览') + ' · ' + index.data.nodes.filter((v) => !domain || v.domain === domain).length + ' 条记录</div>'}
     <div class="map-controls"><button aria-label="缩小" data-do="out">${icon('Minus')}</button>
     <button id="percent" data-do="fit" aria-label="重置缩放">100%</button>
     <button aria-label="放大" data-do="in">${icon('Plus')}</button><i></i><button aria-label="居中" data-do="fit">${icon('Maximize')}</button></div>
@@ -147,12 +156,20 @@ function render(track = true) {
  }
  <button class="about" data-do="about">${icon('CircleHelp', 16)} <span>关于点子世界</span></button>
  </div>${n ? detail(n, tab, page) : ''}`
+  const side = view.querySelector<HTMLElement>('.filters')
+  if (samePage && side) side.scrollTop = prevFilters
   const list = view.querySelector<HTMLElement>('.page')
-  if (list && samePage) list.scrollTop = oldList
+  if (list && samePage && !top) list.scrollTop = oldList
   if (list && active)
     list.querySelector<HTMLElement>('[data-id="' + active + '"]')?.scrollIntoView({ block: 'nearest' })
   if (page === 'map')
-    map = attachMap(view.querySelector<HTMLElement>('.workspace .map')!, index.data, effective, active)
+    map = attachMap(
+      view.querySelector<HTMLElement>('.workspace .map')!,
+      index.data,
+      effective,
+      active,
+      Math.min(browse.ring, Math.max(0, Math.ceil(neighbours / ringSize) - 1)) * ringSize,
+    )
   const input = document.querySelector<HTMLInputElement>('#search')
   if (input) {
     input.oninput = input.onfocus = () => showResults(input.value)
@@ -177,7 +194,19 @@ function showResults(value: string) {
       )
   box.innerHTML =
     `<small>${value.trim() ? found.length + ' 个相关点子' : '推荐探索'}</small>` +
-    found.map((n) => row(n)).join('') +
+    found
+      .slice(0, 60)
+      .map((n) => row(n))
+      .join('') +
+    (value.trim() && found.length
+      ? '<button class="see-all" data-query="' +
+        esc(value.trim()) +
+        '">在点子库浏览全部 ' +
+        found.length +
+        ' 条结果 ' +
+        icon('ArrowRight', 15) +
+        '</button>'
+      : '') +
     (found.length ? '' : '<p>没有匹配项。试试其他关键词，或新建点子。</p>')
   box.scrollTop = 0
 }
@@ -188,6 +217,7 @@ function hideSearch() {
 function openIdea(id: string, nextTab = 'idea') {
   if (!index.byId.has(id)) return
   modal.close()
+  if (active !== id) browse.links = browse.ring = 0
   active = id
   tab = nextTab
   if (page === 'work' || page === 'home') page = 'map'
@@ -200,6 +230,7 @@ function openIdea(id: string, nextTab = 'idea') {
 }
 function reset() {
   resetCamera()
+  restoreBrowse()
   domain = null
   active = ''
   kind = ''
@@ -207,6 +238,7 @@ function reset() {
 }
 function dialog(content: string) {
   modal.innerHTML = content
+  bindPickers(modal)
   if (!modal.open) modal.showModal()
   modal.scrollTop = 0
 }
@@ -220,8 +252,10 @@ function about() {
  <button class="lab" data-do="lab">${icon('SlidersHorizontal')} 试一试光伏移峰实验 ${icon('ArrowUpRight')}</button>
  <p>© 2026 佳霖 · iridescently 和贡献者。未经另行书面许可，不得利用佳霖有权独立许可的原创内容直接或间接获利。既有授权、第三方许可及其他贡献者的权利不受影响。</p>
  ${external(source, '查看对应源代码 ' + icon('ArrowUpRight'), 'ghost')}
+ <details><summary>开放数据与署名</summary>${feedNotes()}</details>
  <details><summary>历史版本许可 · AGPL-3.0-only</summary><pre>${esc(agpl)}</pre></details>
  <details><summary>iridescently 作品使用声明</summary><pre>${esc(reserved)}</pre></details>
+ <details><summary>TechTree · MIT</summary><pre>${esc(techLicense)}</pre></details>
  <details><summary>第三方开源许可</summary><pre>${esc(thirdParty)}</pre></details></div>`,
   )
 }
@@ -340,12 +374,40 @@ document.addEventListener('click', (e) => {
       page = d.page as Page
       sourceFilter = 'implementation'
       reset()
+    } else if (d.query || d.feed) {
+      modal.close()
+      restoreBrowse()
+      page = 'list'
+      domain = null
+      kind = ''
+      active = ''
+      browse.q = d.query || ''
+      browse.feed = d.feed || ''
+      render(true, true)
+    } else if (d.clear) {
+      if (d.clear === 'q') {
+        browse.q = ''
+        browse.p = 0
+      } else {
+        restoreBrowse()
+        kind = ''
+        domain = null
+      }
+      active = ''
+      render(true, true)
+    } else if (d.turn) {
+      const key = d.turn as 'p' | 'links' | 'ring'
+      browse[key] += Number(d.delta)
+      if (key === 'p') active = ''
+      render(true, key === 'p')
     } else if (d.step) {
       document.querySelector('.suggestion')!.innerHTML = question(Number(d.step))
     } else if (d.sort) {
       sortBy(d.sort)
-      render()
+      browse.p = 0
+      render(true, true)
     } else if (d.mode) {
+      restoreBrowse()
       page = d.mode as Page
       active = ''
       render()
@@ -353,13 +415,18 @@ document.addEventListener('click', (e) => {
     else if (d.domain !== undefined) {
       domain = (d.domain as Domain) || null
       active = ''
-      render()
+      browse.p = 0
+      render(true, true)
     } else if (d.kind !== undefined) {
       kind = d.kind as Kind
-      render()
+      active = ''
+      browse.p = 0
+      render(true, true)
     } else if (d.sourceKind !== undefined) {
       sourceFilter = d.sourceKind
-      render()
+      browse.p = 0
+      active = ''
+      render(true, true)
     } else if (d.tab) {
       tab = d.tab
       render()
@@ -397,10 +464,23 @@ document.addEventListener('click', (e) => {
 
 document.addEventListener('change', (e) => {
   const el = e.target as HTMLSelectElement
+  if (el.dataset.browse) {
+    const key = el.dataset.browse as 'feed' | 'group' | 'era' | 'links' | 'p' | 'ring'
+    if (key === 'links' || key === 'ring' || key === 'p') browse[key] = Number(el.value)
+    else {
+      browse[key] = el.value
+      if (key === 'feed') browse.group = ''
+      browse.p = 0
+    }
+    if (key !== 'links' && key !== 'ring') active = ''
+    render(true, key !== 'links' && key !== 'ring')
+    return
+  }
   if (el.id === 'mobile-filter') {
     domain = (el.value as Domain) || null
     active = ''
-    render()
+    browse.p = 0
+    render(true, true)
   }
   if (el.id === 'idea-kind') {
     const year = modal.querySelector<HTMLInputElement>('[name="year"]')!

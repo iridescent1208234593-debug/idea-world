@@ -8,11 +8,11 @@ const camera = { yaw: 0, pitch: 0, zoom: 1, cx: 0, cy: 0 }
 export function resetCamera() {
   Object.assign(camera, { yaw: 0, pitch: 0, zoom: 1, cx: 0, cy: 0 })
 }
-export function attachMap(host: HTMLElement, atlas: Atlas, focus: Domain | null, active: string) {
+export function attachMap(host: HTMLElement, atlas: Atlas, focus: Domain | null, active: string, offset = 0) {
   const plane = host.querySelector<HTMLElement>('.plane')!
   const canvas = host.querySelector('canvas')!,
     ctx = canvas.getContext('2d')!
-  const points = layout(atlas, focus, active),
+  const points = layout(atlas, focus, active, offset),
     edges = trails(atlas, points)
   const view = active || focus ? { yaw: 0, pitch: 0, zoom: 1, cx: 0, cy: 0 } : camera
   const buttons = Array.from(points.values())
@@ -79,7 +79,7 @@ export function attachMap(host: HTMLElement, atlas: Atlas, focus: Domain | null,
     for (const { button, p } of buttons) {
       const { x, y, depth } = project(p)
       const color = light[p.n.domain]
-      const r = (p.root ? 7 : 2.7 + Math.min(p.links, 8) * 0.43) * (1 + depth * 0.2)
+      const r = (p.root ? 7 : 2.4 + Math.min(Math.sqrt(p.links), 5) * 0.48) * (1 + depth * 0.2)
       const dim = !!hot && p.n.id !== hot && !neighbours.has(p.n.id)
       ctx.globalAlpha = dim ? 0.08 : p.root ? 0.64 : 0.32
       const halo = ctx.createRadialGradient(x, y, 0, x, y, r * 8)
@@ -102,8 +102,7 @@ export function attachMap(host: HTMLElement, atlas: Atlas, focus: Domain | null,
         occupied.every(([a, b, hw]) => Math.abs(row - b) > 25 || Math.abs(x - a) > half + hw)
       const up = p.n.id !== hot && (!free(below) || below > h) && free(above)
       const named =
-        hot === p.n.id ||
-        ((up || free(below)) && (p.root || !!focus || !!active || p.links >= 4 || view.zoom > 1.3))
+        hot === p.n.id || ((up || free(below)) && (p.root || !!focus || !!active || view.zoom > 1.23))
       button.classList.toggle('above', up)
       if (named) occupied.push([x, up ? above : below, half])
       button.classList.toggle('named', named)

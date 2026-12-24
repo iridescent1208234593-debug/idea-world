@@ -1,15 +1,16 @@
 import cytoscape from 'cytoscape'
 import MiniSearch from 'minisearch'
-import type { Atlas, Idea } from './model'
+import { imported, primary, provenance } from './corpus'
+import type { Atlas, Idea, Edge, Evidence } from './model'
 import { topic, kinds } from './catalog'
 import earth from '../content/earth.json'
 import society from '../content/society.json'
 import bridges from '../content/bridges.json'
 
 export const seed: Atlas = {
-  nodes: [...earth.nodes, ...society.nodes] as Atlas['nodes'],
-  edges: [...earth.edges, ...society.edges, ...bridges] as Atlas['edges'],
-  evidence: [...earth.evidence, ...society.evidence] as Atlas['evidence'],
+  nodes: [...earth.nodes, ...society.nodes, ...imported.nodes] as Atlas['nodes'],
+  edges: [...earth.edges, ...society.edges, ...bridges, ...imported.edges] as Atlas['edges'],
+  evidence: [...earth.evidence, ...society.evidence, ...imported.evidence] as Atlas['evidence'],
 }
 
 const normalize = (s: string) => s.normalize('NFKC').toLowerCase().trim()
@@ -24,34 +25,42 @@ function tokens(input: string) {
 
 export class Index {
   private search = new MiniSearch({ fields: ['title', 'tags', 'body', 'sources'], tokenize: tokens })
-  private graph: cytoscape.Core
+  private graph?: cytoscape.Core
+  private adjacent = new Map<string, Edge[]>()
+  private refs = new Map<string, Evidence[]>()
+  private texts: { idea: Idea; title: string; aliases: string; body: string }[] = []
   byId = new Map<string, Idea>()
   constructor(public data: Atlas) {
-    this.graph = cytoscape({
-      headless: true,
-      elements: [
-        ...data.nodes.map((n) => ({ data: { id: n.id } })),
-        ...data.edges.map((e, i) => ({ data: { id: 'edge:' + i, source: e.from, target: e.to } })),
-      ],
-    })
     for (const n of data.nodes) {
       this.byId.set(n.id, n)
-      this.search.add({
-        id: n.id,
-        title: n.title,
-        tags: n.tags.join(' '),
-        sources: this.sources(n.id)
-          .map((s) => s.title + ' ' + s.url)
-          .join(' '),
-        body: [n.summary, n.question, n.test, topic[n.domain].label, kinds[n.kind], n.year].join(' '),
+      this.adjacent.set(n.id, [])
+      this.refs.set(n.id, [])
+    }
+    for (const e of data.edges) {
+      this.adjacent.get(e.from)!.push(e)
+      this.adjacent.get(e.to)!.push(e)
+    }
+    for (const e of data.evidence) for (const id of e.targets) this.refs.get(id)!.push(e)
+    for (const n of data.nodes) {
+      const sources = this.sources(n.id)
+        .map((e) => e.title + ' ' + e.url)
+        .join(' ')
+      const body = [n.summary, n.question, n.test, topic[n.domain].label, kinds[n.kind], n.year].join(' ')
+      if (!provenance.has(n.id))
+        this.search.add({ id: n.id, title: n.title, tags: n.tags.join(' '), sources, body })
+      this.texts.push({
+        idea: n,
+        title: normalize(n.title),
+        aliases: '|' + normalize(n.tags.join('|')) + '|',
+        body: normalize(body + ' ' + sources),
       })
     }
   }
   sources(id: string) {
-    return this.data.evidence.filter((e) => e.targets.includes(id))
+    return this.refs.get(primary(id)) ?? []
   }
   links(id: string) {
-    return this.data.edges.filter((e) => e.from === id || e.to === id)
+    return this.adjacent.get(primary(id)) ?? []
   }
   find(input: string) {
     const q = normalize(input)
@@ -60,30 +69,50 @@ export class Index {
       this.search
         .search(q, {
           boost: { title: 7, tags: 4, sources: 3 },
-          prefix: (term) => term.length >= 3,
-          fuzzy: (term) => (term.length >= 6 ? 0.18 : false),
+          prefix: (t) => t.length >= 3,
+          fuzzy: (t) => (t.length >= 6 ? 0.18 : false),
         })
         .map((x) => [String(x.id), x.score]),
     )
-    return this.data.nodes
-      .map((n) => {
-        const title = normalize(n.title)
-        const exact =
-          title === q || n.id === q
+    const id = primary(q),
+      exactTag = '|' + q + '|'
+    const terms = q.split(/\s+/).filter(Boolean).slice(0, 8)
+    const hits: { idea: Idea; score: number }[] = []
+    for (const { idea, title, aliases, body } of this.texts) {
+      const exact =
+        idea.id === id
+          ? 20000
+          : title === q
             ? 10000
-            : title.includes(q)
-              ? 500
-              : n.tags.some((t) => normalize(t) === q)
-                ? 400
-                : 0
-        return { n, score: exact + (scores.get(n.id) ?? 0) }
-      })
-      .filter((row) => row.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .map((row) => row.n)
+            : aliases.includes(exactTag)
+              ? 900
+              : title.includes(q)
+                ? 600
+                : aliases.includes(q)
+                  ? 300
+                  : body.includes(q)
+                    ? 20
+                    : terms.length > 1 &&
+                        terms.every((t) => title.includes(t) || aliases.includes(t) || body.includes(t))
+                      ? 10
+                      : 0
+      const score = exact + (scores.get(idea.id) ?? 0)
+      if (score > 0) hits.push({ idea, score })
+    }
+    return hits.sort((a, b) => b.score - a.score).map((h) => h.idea)
   }
   path(a: string, b: string) {
+    a = primary(a)
+    b = primary(b)
     if (!this.byId.has(a) || !this.byId.has(b)) return []
+    this.graph ??= cytoscape({
+      headless: true,
+      styleEnabled: false,
+      elements: [
+        ...this.data.nodes.map((n) => ({ data: { id: n.id } })),
+        ...this.data.edges.map((e, i) => ({ data: { id: 'edge:' + i, source: e.from, target: e.to } })),
+      ],
+    })
     const route = this.graph
       .elements()
       .aStar({ root: this.graph.getElementById(a), goal: this.graph.getElementById(b), directed: false })
@@ -91,6 +120,6 @@ export class Index {
     return route.path.nodes().map((n) => this.byId.get(n.id())!)
   }
   destroy() {
-    this.graph.destroy()
+    this.graph?.destroy()
   }
 }

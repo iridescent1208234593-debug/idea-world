@@ -14,6 +14,8 @@ export type Draft = { author: string } & (
 export type Change = Draft & { id: string; createdAt: string; revisions: string[] }
 
 const seed = 'atlas-0.2'
+const collection = 'open-2026-12'
+const original = (id: string) => (/^(pt|ht|oa|ke|np|wd|tt)-/.test(id) ? collection : seed)
 const maxBytes = 4 * 1024 * 1024
 const maxChanges = 1000
 const format = 'idea-world/history@1'
@@ -74,7 +76,7 @@ const metadata = {
   id: changeId,
   author: text(80, 0),
   createdAt: z.iso.datetime(),
-  revisions: bounded(z.union([z.literal(seed), changeId]), 12),
+  revisions: bounded(z.union([z.literal(seed), z.literal(collection), changeId]), 12),
 }
 const change = z.discriminatedUnion('action', [
   z.strictObject({ ...metadata, action: z.literal('create'), idea, parents: bounded(id, 0) }),
@@ -155,7 +157,7 @@ function replay(base: Atlas, history: Change[]) {
   const edges = [...base.edges]
   const evidence = [...base.evidence]
   const used = new Set([...nodes.keys(), ...evidence.map((e) => e.id)])
-  const heads = new Map<string, string>(base.nodes.map((n) => [n.id, seed]))
+  const heads = new Map<string, string>(base.nodes.map((n) => [n.id, original(n.id)]))
   const owners = new Map<string, string>()
 
   for (const c of history) {
@@ -167,7 +169,11 @@ function replay(base: Atlas, history: Change[]) {
     refs.forEach((ref, i) => {
       const revision = c.revisions[i]
       if (!nodes.has(ref)) throw new Error('找不到关联节点，请检查来源和导入顺序')
-      if (revision === seed ? owners.has(ref) : owners.get(revision) !== ref)
+      if (
+        revision === seed || revision === collection
+          ? owners.has(ref) || revision !== original(ref)
+          : owners.get(revision) !== ref
+      )
         throw new Error('找不到该节点对应的来源版本')
     })
 
@@ -176,6 +182,8 @@ function replay(base: Atlas, history: Change[]) {
       case 'fork':
       case 'revise': {
         const node = c.action === 'revise' ? c.target : c.id
+        if (c.action === 'revise' && original(node) === collection)
+          throw new Error('请从开放资料分叉，保留原始记录')
         if (c.action === 'revise' && heads.get(node) !== c.revisions[0])
           throw new Error('修订发生冲突，请保留两份记录并将其中一个方案改为分叉')
         nodes.set(node, { ...c.idea, id: node })

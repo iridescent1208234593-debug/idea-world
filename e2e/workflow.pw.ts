@@ -141,7 +141,9 @@ test.describe('窄屏触控', () => {
   test('从时间线筛选里程碑并进入分叉编辑器', async ({ page }) => {
     await page.getByRole('button', { name: '文明时间线' }).tap()
     await page.getByRole('combobox', { name: '领域' }).selectOption('knowledge')
-    await expect(page.getByText('1989', { exact: true })).toBeVisible()
+    await page.getByLabel('数据来源').selectOption('native')
+    await page.getByLabel('年代', { exact: true }).selectOption('second')
+    await expect(page.getByText('1989年', { exact: true })).toBeVisible()
     await page.getByRole('button', { name: /万维网提案/ }).tap()
     await detail(page).getByRole('button', { name: '分叉方案' }).tap()
     const modal = page.getByRole('dialog')

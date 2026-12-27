@@ -1,0 +1,895 @@
+[
+  {
+    "id": "db-pds",
+    "domain": "space",
+    "title": "NASA PDS 行星探测档案",
+    "en": "Planetary Data System",
+    "by": "NASA Planetary Data System",
+    "url": "https://pds.nasa.gov/",
+    "citation": "https://pds.nasa.gov/datastandards/citing/",
+    "license": "可免费获取公开档案，按数据集 DOI 引用并核对产品权利说明。",
+    "tags": [
+      "火星",
+      "月球",
+      "行星地质",
+      "轨道探测"
+    ],
+    "summary": "按任务和仪器追溯行星探测数据。影像、测高和光谱各有采样范围，缺少覆盖的地方容易被误判。",
+    "question": "火星候选区域的坡度与含水矿物线索，有多少地方同时具备观测？",
+    "test": "选两处同等面积的火星区域，把测高和光谱产品统一到较粗的格网。标出两者都有有效观测的面积，单独报告无数据区。",
+    "links": [
+      {
+        "id": "ht-permanent-mars-base",
+        "reason": "用已有观测检查候选区域的资料缺口，矿物信号仍不能说明水源可供利用。"
+      },
+      {
+        "id": "ht-humans-on-mars",
+        "reason": "按任务和观测时间查看对火星地表的认识如何更新。"
+      },
+      {
+        "id": "ht-permanent-moon-base",
+        "reason": "换到月球轨道探测任务，可对照候选区域的地形覆盖。"
+      }
+    ]
+  },
+  {
+    "id": "db-exoplanets",
+    "domain": "space",
+    "title": "NASA 系外行星档案",
+    "en": "NASA Exoplanet Archive",
+    "by": "NASA Exoplanet Science Institute · Caltech/IPAC",
+    "url": "https://exoplanetarchive.ipac.caltech.edu/",
+    "citation": "https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html",
+    "license": "按档案要求致谢。引用具体观测时须核对原论文、数据集及其许可。",
+    "tags": [
+      "系外行星",
+      "凌星",
+      "天文观测"
+    ],
+    "summary": "按发现方法、周期和行星半径检索已确认的系外行星，参数可追溯到观测文献。",
+    "question": "在半径相近的行星里，周期较长的目标是否更少有精确的半径估计？",
+    "test": "在已确认行星表中每颗只取一套默认参数，按公转周期分组。比较半径相对误差和缺失比例，再检查发现方法带来的样本偏差。",
+    "links": [
+      {
+        "id": "ht-james-webb-space-telescope",
+        "reason": "从目标清单回到已有测量，判断哪些参数值得后续观测。"
+      },
+      {
+        "id": "ht-proof-of-life-beyond-earth",
+        "reason": "行星和恒星参数可用于筛选观测目标，单靠这些参数无法判定是否存在生命。"
+      }
+    ]
+  },
+  {
+    "id": "db-gwosc",
+    "domain": "physics",
+    "title": "GWOSC 引力波开放数据中心",
+    "en": "Gravitational Wave Open Science Center",
+    "by": "GWOSC · LIGO、Virgo 与 KAGRA 合作组",
+    "url": "https://gwosc.org/",
+    "citation": "https://gwosc.org/acknowledgement/",
+    "license": "数据按 CC BY 4.0 发布，引用时遵循中心致谢指南。",
+    "tags": [
+      "引力波",
+      "黑洞",
+      "观测轮次",
+      "应变"
+    ],
+    "summary": "可从并合事件目录查找探测器应变序列、观测时段、质量标记和参数估计。",
+    "question": "不同观测轮次中，质量较小的双星并合事件占比变化有多大？",
+    "test": "在同一版事件目录中固定事件筛选条件，按轮次统计质量区间和估计误差。同步列出探测器有效观测时长，标注灵敏度变化。",
+    "links": [
+      {
+        "id": "ht-gravitational-waves-detected",
+        "reason": "首次探测之后，可继续核对并合样本的选择效应。"
+      },
+      {
+        "id": "pt-ligo-gravitational-waves",
+        "reason": "在事件记录和原始探测结果之间核对日期和探测器组合。"
+      }
+    ]
+  },
+  {
+    "id": "db-cern",
+    "domain": "physics",
+    "title": "CERN 粒子物理开放数据",
+    "en": "CERN Open Data Portal",
+    "by": "CERN 与参与实验合作组",
+    "url": "https://opendata.cern.ch/",
+    "citation": "https://opendata.cern.ch/docs/terms-of-use",
+    "license": "门户元数据与数据集为 CC0。软件、文档等另查各条目条款。",
+    "tags": [
+      "粒子物理",
+      "开放科学",
+      "对撞机",
+      "复现"
+    ],
+    "summary": "实验数据和示例分析按记录发布，保留数据版本、数字标识符和相应的软件环境说明。",
+    "question": "同一教学样本中，筛选阈值变化会让双粒子质量分布的峰位移动多少？",
+    "test": "从带示例程序的双缪子公开样本开始，先按原说明复现直方图。只改变一个筛选阈值，记录入选事件数、分箱设置和峰位差异。",
+    "links": [
+      {
+        "id": "ht-verified-science",
+        "reason": "公开样本适合核查结果对分析选择的敏感度。"
+      },
+      {
+        "id": "reproduction",
+        "reason": "记录数据 DOI、运行环境和选取规则，可重新检查一次分析。"
+      }
+    ]
+  },
+  {
+    "id": "db-nomad",
+    "domain": "engineering",
+    "title": "NOMAD 材料研究档案",
+    "en": "NOMAD Central Platform",
+    "by": "NOMAD Laboratory",
+    "url": "https://nomad-lab.eu/prod/v1/gui/search/entries",
+    "citation": "https://about.nomad-lab.eu/faqs.html",
+    "license": "中央平台的公开数据可免登录检索，复用时逐条核对许可和作者署名。自建实例适用各自规则。",
+    "tags": [
+      "电子结构",
+      "晶体",
+      "材料计算"
+    ],
+    "summary": "收录带有计算方法和结构信息的材料研究记录。相同化学式可能对应不同晶型与计算条件。",
+    "question": "一种材料的带隙估计，到底有多少差异来自计算方法？",
+    "test": "先固定化学组成和晶体结构，查找两种计算方法下都有结果的记录。统一单位和结构匹配容差，报告每一对估计的差异。",
+    "links": [
+      {
+        "id": "ht-ai-discovers-new-materials",
+        "reason": "按材料结构划分样本，便于识别文件名不同的重复记录。"
+      },
+      {
+        "id": "ht-targeted-materials-prediction",
+        "reason": "同一结构的多套结果有助于估计训练目标本身的变化范围。"
+      },
+      {
+        "id": "ht-materials-made-to-order",
+        "reason": "可先检查候选性质在什么计算条件下成立。"
+      }
+    ]
+  },
+  {
+    "id": "db-era5",
+    "domain": "space",
+    "title": "ERA5 逐小时气候再分析",
+    "en": "ERA5 hourly data on single levels",
+    "by": "Copernicus Climate Change Service · ECMWF",
+    "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview",
+    "citation": "https://doi.org/10.24381/cds.adbb2d47",
+    "license": "本产品标明 CC BY。下载按 CDS 流程办理，使用时注明产品、版本和改动。",
+    "tags": [
+      "气象预报",
+      "再分析",
+      "气温",
+      "风速"
+    ],
+    "summary": "气象模型与多种观测共同估计出的逐时格网。它提供了连续的比较基准，结果仍受模型和输入资料影响。",
+    "question": "人工智能天气模型在不同季节的次日气温误差是否一样大？",
+    "test": "留出训练结束之后的一整年，匹配起报时刻、预报时长和格网。分季节比较模型与沿用前一天气温两种方法的平均绝对误差，再用独立站点复核。",
+    "links": [
+      {
+        "id": "ht-ai-weather-models",
+        "reason": "在同一时段和同一格网上比较预报结果。"
+      },
+      {
+        "id": "ht-seasonal-energy-storage",
+        "reason": "长时间风速和辐射序列可用于筛选发电偏低的候选季节。"
+      }
+    ]
+  },
+  {
+    "id": "db-ghcnd",
+    "domain": "space",
+    "title": "NOAA GHCNd 地面站逐日观测",
+    "en": "Global Historical Climatology Network Daily",
+    "by": "NOAA National Centers for Environmental Information",
+    "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+    "citation": "https://www.ncei.noaa.gov/pub/data/cdo/documentation/GHCND_documentation.pdf",
+    "license": "可查阅逐日资料。部分供数方限制商业转发，复用前按要素、国家和来源标记核对。",
+    "tags": [
+      "气象站",
+      "降水",
+      "极端温度",
+      "质量控制"
+    ],
+    "summary": "按站点查看逐日最高气温、最低气温、降水和质控标记。不同台站的观测日界与缺测时段可能不同。",
+    "question": "连续高温天数的变化会不会来自少数台站的缺测？",
+    "test": "固定一组观测完整的台站和当地日界，计算每年连续高温的最长时段。改变完整率门槛重算，把缺测和低温分开。",
+    "links": [
+      {
+        "id": "ht-ai-weather-models",
+        "reason": "按同一日界聚合预报，可用实测日极值交叉检查。"
+      },
+      {
+        "id": "sensor-drift",
+        "reason": "邻站对照可筛选异常跳变，判断原因还需要站史。"
+      }
+    ]
+  },
+  {
+    "id": "db-ibtracs",
+    "domain": "space",
+    "title": "IBTrACS 全球热带气旋路径",
+    "en": "International Best Track Archive for Climate Stewardship",
+    "by": "NOAA National Centers for Environmental Information",
+    "url": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+    "citation": "https://doi.org/10.25921/82ty-9e16",
+    "license": "按 NOAA 要求引用数据版本、子集和论文。各机构贡献字段的使用条件须分别核对。",
+    "tags": [
+      "热带气旋",
+      "台风",
+      "路径误差"
+    ],
+    "summary": "同一场风暴可查到不同气象机构给出的事后路径，适合比较观测口径差异。",
+    "question": "换一套参考路径，对台风预报误差的评价会变多少？",
+    "test": "取同一海域、两个机构都有记录的风暴与时次，将同一批 24 小时预报分别对照两套中心位置。比较球面距离误差和排名变化。",
+    "links": [
+      {
+        "id": "ht-ai-weather-models",
+        "reason": "用事后路径评估位置预报，同时保留参考路径自身的差异。"
+      },
+      {
+        "id": "earth-observation",
+        "reason": "风暴轨迹给出追查同期卫星影像的地点和时间。"
+      }
+    ]
+  },
+  {
+    "id": "db-usgs-earthquakes",
+    "domain": "engineering",
+    "title": "USGS 全球地震目录",
+    "en": "USGS Earthquake Catalog",
+    "by": "USGS Earthquake Hazards Program",
+    "url": "https://earthquake.usgs.gov/earthquakes/search/",
+    "citation": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "license": "USGS 自制数据在美国属公有领域，使用时标注来源。合作台网资料另查。",
+    "tags": [
+      "地震",
+      "震级",
+      "观测网络"
+    ],
+    "summary": "按时间、空间范围、震级和深度检索事件。台网升级会影响可检出的小震数量。",
+    "question": "某地区目录中的地震变多了，调高震级门槛后还成立吗？",
+    "test": "固定区域和等长时段，分别在几个震级门槛上计数，核对震级类型和台网覆盖。将事后修订的目录与实时告警记录分开。",
+    "links": [
+      {
+        "id": "ht-earthquake-prediction",
+        "reason": "历史目录可检验样本选取偏差，无法单独证明预测有效。"
+      },
+      {
+        "id": "ht-earthquake-warnings-in-advance",
+        "reason": "评估预警还需要独立的告警发布时间和当地震动到达时间。"
+      }
+    ]
+  },
+  {
+    "id": "db-landsat",
+    "domain": "space",
+    "title": "USGS Landsat Collection 2 陆地影像",
+    "en": "Landsat Collection 2",
+    "by": "U.S. Geological Survey",
+    "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2",
+    "citation": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "license": "USGS 自制数据在美国属公有领域，标注任务和产品版本。其他提供方资料另查。",
+    "tags": [
+      "地表反射率",
+      "遥感",
+      "云掩膜",
+      "湿地"
+    ],
+    "summary": "同一片地表可按日期查找多代卫星的影像。二级产品提供地表反射率和质量标记，适合长期对照。",
+    "question": "湖岸线看起来在后退，有多少变化来自云影和季节差异？",
+    "test": "选同一月份的多期二级产品，剔除云和云影后，在共同有效的像元上比较水面面积。改变水体判别阈值，列出结果范围。",
+    "links": [
+      {
+        "id": "landsat",
+        "reason": "从卫星任务史进入可重做的多年地表对比。"
+      },
+      {
+        "id": "cloud-gaps",
+        "reason": "质量标记可以量化每次观测留下的空白。"
+      },
+      {
+        "id": "wetland-water",
+        "reason": "同季水面变化可与湿地地面记录交叉核查。"
+      }
+    ]
+  },
+  {
+    "id": "db-usgs-minerals",
+    "domain": "engineering",
+    "title": "USGS 2025 矿产品统计摘要",
+    "en": "Mineral Commodity Summaries 2025",
+    "by": "U.S. Geological Survey",
+    "url": "https://www.usgs.gov/publications/mineral-commodity-summaries-2025",
+    "citation": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "license": "USGS 自制数据在美国属公有领域，注明年份并保留表注。第三方资料另查。",
+    "tags": [
+      "关键矿物",
+      "矿产",
+      "电池",
+      "供应链"
+    ],
+    "summary": "分矿种列出产量、储量与统计口径。固定年版便于查回计算时采用的数字和修订记录。",
+    "question": "锂和镍的开采分别集中在哪些地区？按储量排序时结论是否相同？",
+    "test": "同一矿种内分别计算主要生产国占全球产量和储量的比例，标注估算值和未披露项。核对金属量与矿石量，避免把储量当成年供应量。",
+    "links": [
+      {
+        "id": "ht-critical-minerals-and-rare-earths",
+        "reason": "比较不同原料的地域集中度。"
+      },
+      {
+        "id": "ht-grid-scale-batteries",
+        "reason": "不同电池路线依赖的原料可以分开核查。"
+      }
+    ]
+  },
+  {
+    "id": "db-sentinel",
+    "domain": "space",
+    "title": "Copernicus Sentinel 地球观测数据空间",
+    "en": "Copernicus Data Space Ecosystem",
+    "by": "European Union · Copernicus",
+    "url": "https://dataspace.copernicus.eu/",
+    "citation": "https://dataspace.copernicus.eu/terms-and-conditions",
+    "license": "Sentinel 数据按专门法律声明开放，须标注来源和改动。其他产品、网站素材和账户服务各有条款。",
+    "tags": [
+      "合成孔径雷达",
+      "光学遥感",
+      "洪水"
+    ],
+    "summary": "可按范围和日期查找雷达与光学影像。同一流域里，雷达有机会补上阴雨天缺少的地表观测。",
+    "question": "连续阴雨期间，雷达能补上多少次光学影像遗漏的洪水观测？",
+    "test": "按流域和日期配对 Sentinel-1 和 Sentinel-2。统计多云期间有雷达覆盖的天数，再用晴天重叠区域和地面记录检查积水误判。",
+    "links": [
+      {
+        "id": "radar-water",
+        "reason": "可检查雷达水体判断在城镇与植被区的差异。"
+      },
+      {
+        "id": "cloud-gaps",
+        "reason": "光学缺测和雷达过境可直接按时间配对。"
+      }
+    ]
+  },
+  {
+    "id": "db-gebco",
+    "domain": "ecology",
+    "title": "GEBCO 全球海底地形格网",
+    "en": "General Bathymetric Chart of the Oceans",
+    "by": "GEBCO · IHO 与 IOC-UNESCO",
+    "url": "https://www.gebco.net/data-products/gridded-bathymetry-data",
+    "citation": "https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use",
+    "license": "GEBCO 格网属公有领域，引用时注明版次。底层测量资料另查，本产品不可用于航行。",
+    "tags": [
+      "水深",
+      "海洋",
+      "地形",
+      "插值"
+    ],
+    "summary": "格网给出海底起伏，配套的来源类型格网可帮助区分直接测量与插值估计。",
+    "question": "两片浅海的面积差异有多大程度依赖插值？",
+    "test": "固定格网版次、海域和水深区间，按像元实际面积求和。把来源类型分组，分别报告测量覆盖和估计区域所占比例。",
+    "links": [
+      {
+        "id": "local-terrain",
+        "reason": "地形模型的分辨率和来源类型决定了适合比较的尺度。"
+      },
+      {
+        "id": "ht-coral-reef-tipping-point",
+        "reason": "可提供浅海地形背景，判断珊瑚状态还需生态观测。"
+      }
+    ]
+  },
+  {
+    "id": "db-gbif",
+    "domain": "ecology",
+    "title": "GBIF 物种出现记录",
+    "en": "Global Biodiversity Information Facility",
+    "by": "GBIF 与数据发布机构",
+    "url": "https://www.gbif.org/occurrence/search",
+    "citation": "https://www.gbif.org/terms",
+    "license": "逐数据集核对 CC0、CC BY 或 CC BY-NC，引用下载 DOI。图片和其他媒体单独核权。",
+    "tags": [
+      "物种分布",
+      "传粉者",
+      "观测偏差"
+    ],
+    "summary": "不同机构发布的标本和野外观测可按地点、年份与记录类型筛选，适合检查调查覆盖。",
+    "question": "城市公园的传粉者记录变多了，是调查次数增加还是观察范围扩大？",
+    "test": "选定同一地区和季节，剔除重复与位置不确定的记录。按网格比较调查日期数和物种数，再只比较两年都有调查的格子。",
+    "links": [
+      {
+        "id": "observation-bias",
+        "reason": "记录数量受调查强度影响，适合对照覆盖差异。"
+      },
+      {
+        "id": "pollinator-count",
+        "reason": "可先找出历史调查薄弱的时段和区域。"
+      }
+    ]
+  },
+  {
+    "id": "db-opsd",
+    "domain": "energy",
+    "title": "OPSD 欧洲电力逐时序列",
+    "en": "Open Power System Data · Time series",
+    "by": "Open Power System Data",
+    "url": "https://data.open-power-system-data.org/time_series/",
+    "citation": "https://open-power-system-data.org/legal/",
+    "license": "按数据包、字段和原供数机构核对许可，引用所选版本。平台整理工作未统一上游授权。",
+    "tags": [
+      "电网",
+      "风电",
+      "光伏",
+      "负荷",
+      "跨季节储能"
+    ],
+    "summary": "按小时对齐多个欧洲地区的负荷、风电和光伏出力。可从年发电量一路查到连续缺电的具体时段。",
+    "question": "即使风光年发电量等于年用电量，冬季还需要从夏季转移多少电？",
+    "test": "取同一地区完整一年，按比例缩放风光出力使年总量与负荷相等。逐时累加发电减负荷，比较累计曲线的峰谷差和跨月变化。注明忽略损耗、输电与功率上限。",
+    "links": [
+      {
+        "id": "ht-seasonal-energy-storage",
+        "reason": "跨月累计缺口给出理想条件下的储能规模参考。"
+      },
+      {
+        "id": "ht-stable-100-renewable-grid",
+        "reason": "逐时缺口可定位待分析的低出力时段，频率稳定性还需更细的记录。"
+      },
+      {
+        "id": "ht-all-renewable-energy-supply",
+        "reason": "先检查电力环节，再分别讨论交通和供暖用能。"
+      }
+    ]
+  },
+  {
+    "id": "db-ember",
+    "domain": "energy",
+    "title": "Ember 全球年度电力数据",
+    "en": "Yearly Electricity Data",
+    "by": "Ember",
+    "url": "https://ember-energy.org/data/yearly-electricity-data/",
+    "citation": "https://ember-energy.org/data/",
+    "license": "Ember 发布的数据按 CC BY 4.0 使用，注明数据集与版本。另有标注的来源按原条款。",
+    "tags": [
+      "电力转型",
+      "可再生能源",
+      "发电结构",
+      "用电需求"
+    ],
+    "summary": "用同一口径对照不同经济体的年度发电结构和用电需求，可把发电量增长与占比变化分开。",
+    "question": "哪些地区的可再生电力新增量连续三年超过用电需求的增量？",
+    "test": "对齐年度和单位，逐年比较可再生发电增量与需求增量，单列需求收缩的年份。核对净进口和化石发电变化，保留缺失值。",
+    "links": [
+      {
+        "id": "ht-all-renewable-energy-supply",
+        "reason": "年度电力结构可检查转型进度，全社会能源还包括非电力消费。"
+      },
+      {
+        "id": "clean-energy",
+        "reason": "可同时查看低碳发电增长与需求增长。"
+      },
+      {
+        "id": "ht-seasonal-energy-storage",
+        "reason": "年度数据能筛选候选地区，跨季缺口仍要查逐时序列。"
+      }
+    ]
+  },
+  {
+    "id": "db-eia",
+    "domain": "energy",
+    "title": "美国 EIA 开放能源数据",
+    "en": "EIA Open Data",
+    "by": "U.S. Energy Information Administration",
+    "url": "https://www.eia.gov/opendata/",
+    "citation": "https://www.eia.gov/about/copyrights_reuse.php",
+    "license": "EIA 自制资料在美国属公有领域，标明来源和日期。第三方资料另计，API 按服务要求注册。",
+    "tags": [
+      "电力负荷",
+      "能源统计",
+      "需求预测"
+    ],
+    "summary": "电网运行数据包含按平衡区统计的需求与预测值，可以沿时间追查预测偏差集中的时段。",
+    "question": "在高峰负荷的几个小时里，用电预测更容易偏高还是偏低？",
+    "test": "选一个平衡区，按统一时区对齐实际需求与预测。按当年负荷分位分组，比较有符号误差和绝对误差，另报缺失时次。",
+    "links": [
+      {
+        "id": "demand-shift",
+        "reason": "从预报偏差大的时段筛选调节需求的候选时窗。"
+      },
+      {
+        "id": "ht-stable-100-renewable-grid",
+        "reason": "需求误差是评估电网平衡需要考虑的一个因素。"
+      }
+    ]
+  },
+  {
+    "id": "db-uci-power",
+    "domain": "energy",
+    "title": "UCI 家庭逐分钟用电数据",
+    "en": "Individual Household Electric Power Consumption",
+    "by": "UCI Machine Learning Repository · G. Hébrail 与 A. Bérard",
+    "url": "https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption",
+    "citation": "https://doi.org/10.24432/C58K54",
+    "license": "本数据集按 CC BY 4.0 发布，须署名并说明改动。",
+    "tags": [
+      "家庭负荷",
+      "峰谷",
+      "分项计量"
+    ],
+    "summary": "法国一户家庭近四年的逐分钟记录，包含总功率和部分分项电量。样本仅代表这一户。",
+    "question": "只看每日用电总量，会漏掉哪些持续很短的用电高峰？",
+    "test": "将有效分钟功率换算成电量，按日匹配总量相近的日期，比较最大 15 分钟平均功率和出现时段。标明缺测，避免用零填补空缺。",
+    "links": [
+      {
+        "id": "solar-mismatch",
+        "reason": "可对照家庭负荷与假定的日照时窗，日照出力另取数据。"
+      },
+      {
+        "id": "demand-shift",
+        "reason": "按分项用电检查短时峰值出现的位置。"
+      }
+    ]
+  },
+  {
+    "id": "db-uci-bike",
+    "domain": "computing",
+    "title": "UCI 共享单车逐时记录",
+    "en": "Bike Sharing Dataset",
+    "by": "UCI Machine Learning Repository · H. Fanaee-T",
+    "url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "citation": "https://doi.org/10.24432/C5W894",
+    "license": "本数据集按 CC BY 4.0 发布，须署名并说明改动。",
+    "tags": [
+      "出行",
+      "需求预测",
+      "时间序列",
+      "数据泄漏"
+    ],
+    "summary": "华盛顿特区的共享单车租用记录按小时和日期汇总，另有天气、节假日与用户类别信息。",
+    "question": "用随机抽样报告的租车预测精度，能否在接下来一个月保持？",
+    "test": "固定模型，分别随机划分和按时间留出完整月份。排除相加就等于总量的两类用户计数，只用预测时已知的信息，比较工作日与周末误差。",
+    "links": [
+      {
+        "id": "ht-verified-science",
+        "reason": "同一数据的两种划分可揭示评测结果对取样方式的依赖。"
+      },
+      {
+        "id": "reproduction",
+        "reason": "记录日期边界和可用字段，方便重算预测误差。"
+      }
+    ]
+  },
+  {
+    "id": "db-osm",
+    "domain": "society",
+    "title": "OpenStreetMap 街道与设施数据",
+    "en": "OpenStreetMap",
+    "by": "OpenStreetMap 贡献者",
+    "url": "https://www.openstreetmap.org/",
+    "citation": "https://www.openstreetmap.org/copyright",
+    "license": "数据库按 ODbL 1.0 开放，要求署名，公开使用衍生数据库需遵循相应共享条款。地图瓦片另有规则。",
+    "tags": [
+      "开放地图",
+      "步行",
+      "无障碍",
+      "公共设施"
+    ],
+    "summary": "从道路、入口和通行限制查找社区设施。地图标注常有遗漏，实地情况要另行确认。",
+    "question": "附近的公共设施里，哪些直线距离很近，步行却需要绕远？",
+    "test": "固定起点、设施入口和地图日期，对比直线距离与允许步行的路网距离。把无通路和缺少入口标记分开，选取样点实地复核。",
+    "links": [
+      {
+        "id": "route-access",
+        "reason": "从入口和路段标记查找影响领取物资的绕路点。"
+      },
+      {
+        "id": "openstreetmap",
+        "reason": "可沿地图项目的历史节点进入具体地理要素。"
+      },
+      {
+        "id": "missing-voices",
+        "reason": "标出地图空白区，为社区补充信息提供线索。"
+      }
+    ]
+  },
+  {
+    "id": "db-uis",
+    "domain": "learning",
+    "title": "UNESCO UIS 教育统计浏览器",
+    "en": "UIS Data Browser",
+    "by": "UNESCO Institute for Statistics",
+    "url": "https://databrowser.uis.unesco.org/",
+    "citation": "https://databrowser.uis.unesco.org/terms-and-conditions",
+    "license": "UIS 自有内容按 CC BY-SA 4.0 使用。第三方资料和例外项目依原标注。",
+    "tags": [
+      "教育公平",
+      "失学率",
+      "入学机会",
+      "可持续发展"
+    ],
+    "summary": "可查询不同国家、学段和群体的教育指标，附有定义和数据来源，便于核对不同年份使用的口径。",
+    "question": "小学阶段的失学率降低后，初中阶段的群体差距也同步缩小了吗？",
+    "test": "选择两个学段均有数据的地区和共同年份，按性别计算失学率相差的百分点。分开标注估计值、缺失和定义变化，不假定两组数据来自同一届学生。",
+    "links": [
+      {
+        "id": "ht-quality-education-for-all",
+        "reason": "失学率描述入学机会，学习质量需要另查学习成果。"
+      },
+      {
+        "id": "learning-access",
+        "reason": "分组对照有助于查找平均数掩盖的差距。"
+      }
+    ]
+  },
+  {
+    "id": "db-mit-ocw",
+    "domain": "learning",
+    "title": "MIT OpenCourseWare 开放课程库",
+    "en": "MIT OpenCourseWare",
+    "by": "Massachusetts Institute of Technology",
+    "url": "https://ocw.mit.edu/search/",
+    "citation": "https://ocw.mit.edu/pages/privacy-and-terms-of-use/",
+    "license": "一般适用 CC BY-NC-SA 4.0，限非商业使用并要求署名和相同方式共享。第三方及例外材料逐件核对。",
+    "tags": [
+      "开放教育",
+      "离线学习",
+      "课程",
+      "教材"
+    ],
+    "summary": "按学科检索课程大纲、讲义、作业和音视频。每门课提供的材料不同，教学设计和授权也需分开看。",
+    "question": "没有持续网络连接，学习者可以独立完成一门课的哪些环节？",
+    "test": "选两门相近的入门课，逐周列出必读、练习和反馈。核对可下载材料、外链依赖和替代说明，断网试做一次练习并归纳缺口。",
+    "links": [
+      {
+        "id": "offline-classroom",
+        "reason": "可根据课程结构逐项检查断网后的学习路径。"
+      },
+      {
+        "id": "course-update",
+        "reason": "按两版课程的材料清单核对哪些练习依赖失效链接。"
+      },
+      {
+        "id": "local-course",
+        "reason": "本地化前先确认各项材料的改编和分享范围。"
+      }
+    ]
+  },
+  {
+    "id": "db-glottolog",
+    "domain": "knowledge",
+    "title": "Glottolog 语言与文献目录",
+    "en": "Glottolog",
+    "by": "Glottolog · Max Planck Institute for Evolutionary Anthropology",
+    "url": "https://glottolog.org/",
+    "citation": "https://glottolog.org/glottolog",
+    "license": "目录按 CC BY 4.0 使用，注明版本。书目所指向的论文、书籍和语料另行核权。",
+    "tags": [
+      "语言多样性",
+      "语言学",
+      "书目",
+      "低资源语言"
+    ],
+    "summary": "稳定的语言标识把不同名称、分类与文献记录联系起来，能减少按名称检索带来的遗漏。",
+    "question": "同一种语言使用不同拼写，按名称检索会漏掉多少已有记录？",
+    "test": "选定一个语区，分别以常用名称和对应的 Glottocode 汇总文献，按条目去重。抽查新增匹配，区分书目记载与实际可用的语料。",
+    "links": [
+      {
+        "id": "ht-every-language-documented",
+        "reason": "从文献类型和覆盖范围检查记录空白。"
+      },
+      {
+        "id": "ht-saving-endangered-languages",
+        "reason": "可先找到已有记录，再向相关社群核实语言使用现状。"
+      },
+      {
+        "id": "ht-ai-for-low-resource-languages",
+        "reason": "标识符能帮助对齐语言名称，语料许可和社群同意还须另查。"
+      }
+    ]
+  },
+  {
+    "id": "db-met",
+    "domain": "arts",
+    "title": "The Met 大都会艺术博物馆开放馆藏",
+    "en": "The Met Open Access",
+    "by": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/hubs/open-access",
+    "citation": "https://metmuseum.github.io/",
+    "license": "开放馆藏的基础数据及明确开放的公版作品图像为 CC0。使用图像前核对作品页和开放标记。",
+    "tags": [
+      "艺术史",
+      "工艺",
+      "玻璃",
+      "博物馆"
+    ],
+    "summary": "可以从年代、材质、工艺和馆藏号追溯实物。馆藏时间分布也受征集偏好与编目习惯影响。",
+    "question": "馆藏里标明吹制工艺的玻璃器，器形和年代怎样分布？",
+    "test": "检索玻璃器并抽查工艺字段，区分明确记载与仅有材质的作品。按年代区间统计器形，对年代跨段和缺失的样本单列，不据此断定工艺起源。",
+    "links": [
+      {
+        "id": "pt-glassblowing",
+        "reason": "从工艺节点找到有馆藏编号的历史实物。"
+      },
+      {
+        "id": "pt-glassmaking",
+        "reason": "把玻璃材料和具体成形方法分开查证。"
+      }
+    ]
+  },
+  {
+    "id": "db-smithsonian",
+    "domain": "arts",
+    "title": "Smithsonian 开放馆藏",
+    "en": "Smithsonian Open Access",
+    "by": "Smithsonian Institution",
+    "url": "https://www.si.edu/openaccess",
+    "citation": "https://www.si.edu/openaccess/faq",
+    "license": "仅对明确标记 CC0 的记录或数字资产适用，另查隐私、商标和第三方权利。",
+    "tags": [
+      "三维藏品",
+      "博物馆",
+      "科学仪器",
+      "教学"
+    ],
+    "summary": "可从藏品记录查找图像、三维模型和文字说明，比较同一件器物在不同展示方式下保留的信息。",
+    "question": "一件科学仪器换成三维展示后，哪些结构仍需要文字说明？",
+    "test": "选择同时有照片和三维模型的开放藏品，列出接口、活动部件与刻度。分别用两种展示方式定位，记录不可见、不可辨和缺少尺寸说明的部分。",
+    "links": [
+      {
+        "id": "diagram-text",
+        "reason": "据可见细节撰写无障碍描述，另标推测的用途。"
+      },
+      {
+        "id": "local-course",
+        "reason": "从许可明确的藏品设计一节观察课。"
+      }
+    ]
+  },
+  {
+    "id": "db-crossref",
+    "domain": "knowledge",
+    "title": "Crossref 学术文献元数据",
+    "en": "Crossref Metadata Search",
+    "by": "Crossref 与登记成员",
+    "url": "https://search.crossref.org/",
+    "citation": "https://www.crossref.org/documentation/retrieve-metadata/",
+    "license": "可复用公开书目事实，Crossref 自制元数据按 CC0 开放。摘要和全文须核对原权利。",
+    "tags": [
+      "DOI",
+      "勘误",
+      "论文",
+      "元数据"
+    ],
+    "summary": "可按题名或 DOI 查找登记信息。部分出版机构还登记了更正、撤回或其他版本之间的关系。",
+    "question": "证据里引用的一篇论文，在发表之后是否有更正？",
+    "test": "核对题名、DOI 和发表日期，检查关联更新记录，再到出版方页面确认更正涉及哪些结论。未找到更新时注明检索日期和范围。",
+    "links": [
+      {
+        "id": "claim-context",
+        "reason": "核对支撑论点的具体文献和所用版本。"
+      },
+      {
+        "id": "ht-vetting-the-ai-paper-flood",
+        "reason": "检查来源和更新记录可辅助初筛，仍需阅读研究方法。"
+      }
+    ]
+  },
+  {
+    "id": "db-datacite",
+    "domain": "knowledge",
+    "title": "DataCite Commons 研究成果索引",
+    "en": "DataCite Commons",
+    "by": "DataCite",
+    "url": "https://commons.datacite.org/",
+    "citation": "https://support.datacite.org/docs/datacite-public-data-file",
+    "license": "DataCite 公共数据文件内的元数据为 CC0。外部索引、论文和数据文件另有条件。",
+    "tags": [
+      "数据引用",
+      "DOI",
+      "成果关联",
+      "研究数据"
+    ],
+    "summary": "可以沿持久标识符查找数据、论文和其他成果之间登记的联系。关联是否齐全取决于提交者和登记平台。",
+    "question": "一组论文里，有多少能沿着明确登记的关系找到数据集？",
+    "test": "固定一批论文 DOI，记录关联数据的 DOI、版本和关系类型，抽查能否到达下载页。把找不到关联、受限访问和链接失效分别计数。",
+    "links": [
+      {
+        "id": "ht-open-access-and-open-science",
+        "reason": "比较公开登记和实际取得数据之间的差距。"
+      },
+      {
+        "id": "evidence-pack",
+        "reason": "可将原文与支撑数据的标识符成对保留。"
+      }
+    ]
+  },
+  {
+    "id": "db-zenodo",
+    "domain": "knowledge",
+    "title": "Zenodo 开放研究成果仓储",
+    "en": "Zenodo",
+    "by": "CERN · OpenAIRE",
+    "url": "https://zenodo.org/",
+    "citation": "https://about.zenodo.org/policies/",
+    "license": "公开元数据按 CC0 提供，电子邮件地址除外。逐条查看附件许可、禁运或访问限制。",
+    "tags": [
+      "版本",
+      "论文附件",
+      "开放科学",
+      "软件存档"
+    ],
+    "summary": "研究者可以在这里保存数据和软件版本。同一个项目的总标识和某一次发布的版本标识用途不同。",
+    "question": "论文引用的文件，今天还能定位到当时使用的版本吗？",
+    "test": "沿引用进入记录，核对发布日期、具体版本 DOI、文件清单和校验值。分开记录只指向最新版、缺失附件和可重取原版三种情况。",
+    "links": [
+      {
+        "id": "reproduction",
+        "reason": "锁定版本可减少日后重复实验时的数据差异。"
+      },
+      {
+        "id": "ht-open-access-and-open-science",
+        "reason": "查看公开元数据之后，还能检查读者实际能否取得文件。"
+      }
+    ]
+  },
+  {
+    "id": "db-ror",
+    "domain": "knowledge",
+    "title": "ROR 研究机构标识库",
+    "en": "Research Organization Registry",
+    "by": "Research Organization Registry",
+    "url": "https://doi.org/10.5281/zenodo.6347574",
+    "citation": "https://ror.readme.io/docs/data-dump",
+    "license": "ROR 注册表数据按 CC0 发布。外链机构网站和其他来源的研究成果另查。",
+    "tags": [
+      "机构消歧",
+      "研究资助",
+      "科研协作"
+    ],
+    "summary": "机构标识把多语名称、缩写与上下级关系联系起来，便于检查合作统计里的重名和更名。",
+    "question": "同一批研究项目里，只按机构名称计数，会多算多少合作单位？",
+    "test": "固定注册表版本，分别按原始名称和核实后的 ROR 标识计数。人工检查同名机构、下属单位、合并和更名，保留未确认的匹配。",
+    "links": [
+      {
+        "id": "ht-faster-better-research-funding",
+        "reason": "统计资助覆盖时先校正机构重复计数。"
+      },
+      {
+        "id": "search",
+        "reason": "用多种机构名检查检索漏掉了哪些记录。"
+      }
+    ]
+  },
+  {
+    "id": "db-oeis",
+    "domain": "math",
+    "title": "OEIS 整数数列百科",
+    "en": "The On-Line Encyclopedia of Integer Sequences",
+    "by": "The OEIS Foundation",
+    "url": "https://oeis.org/",
+    "citation": "https://oeis.org/OEISTermsOfUse.pdf",
+    "license": "可在线检索，引用请标明条目编号。批量获取、复制和再发布须查阅 OEIS 使用条款与最终用户协议。",
+    "tags": [
+      "数列",
+      "组合数学",
+      "数学教育"
+    ],
+    "summary": "按若干整数或关键词查找数列的定义和参考文献。有限项相同的两条数列可以有完全不同的规则。",
+    "question": "只看三角形点阵的前几项，能唯一确定下一项吗？",
+    "test": "先按逐行增加一个点的规则画出小点阵，再检索数值前缀。核对各条目的起始下标和定义，用留出的几项排除不符候选，最后说明原规则如何推出通项。",
+    "links": [
+      {
+        "id": "ht-ai-research-mathematician",
+        "reason": "把猜出规律和给出证明分成两项评价。"
+      },
+      {
+        "id": "ht-all-mathematics-machine-checked",
+        "reason": "清晰的定义和下标范围是检验命题的起点。"
+      }
+    ]
+  }
+]

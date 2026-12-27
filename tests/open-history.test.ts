@@ -17,6 +17,12 @@ describe('原始点子与资料来源的版本', () => {
       tags: [],
     },
   }
+  it('科研工具、指标和仓储与其他开放资料使用一致的来源版本', () => {
+    const parents = ['sw-atlite', 'wb-eg-elc-rnew-zs', 'rd-100000001', 'db-opsd']
+    const history = append(seed, [], { ...fork, parents })
+    expect(history[0].revisions).toEqual(parents.map(() => 'open-2026-12'))
+    expect(importHistory(seed, [], exportHistory(history))).toEqual(history)
+  })
   it('同一方案可以从旧点子和新资料同时分叉，历史可移交', () => {
     const history = append(seed, [], fork)
     expect(history[0].revisions).toEqual(['atlas-0.2', 'open-2026-12'])

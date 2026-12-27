@@ -1,3 +1,4 @@
+import { resources } from './resources'
 import type { Atlas, Domain, Idea } from './model'
 import { topic, light } from './catalog'
 
@@ -44,7 +45,7 @@ export function layout(atlas: Atlas, domain: Domain | null, active: string, offs
     nodes.push(...atlas.nodes.filter((n) => n.id === active || window.has(n.id)))
   } else {
     for (const n of atlas.nodes) {
-      if (domain && domain !== n.domain) continue
+      if (resources.has(n.id) || (domain && domain !== n.domain)) continue
       if (!clusters.has(n.domain)) clusters.set(n.domain, [])
       clusters.get(n.domain)!.push(n)
     }

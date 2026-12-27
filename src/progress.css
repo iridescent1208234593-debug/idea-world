@@ -1,0 +1,497 @@
+/* Progress map and findings */
+
+.progress .workspace {
+  --paper: var(--iw-cream);
+  --sage: #aec7bc;
+  --edge: #d6f5e228;
+  color: var(--paper);
+  background: radial-gradient(ellipse at 31% 51%, #153e34 0, #0d2a24 45%, #092119 88%);
+  container: progress / size;
+}
+.progress .workspace :focus-visible {
+  outline: 2px solid var(--iw-gold);
+}
+.progress .toolbar {
+  top: 18px;
+}
+.progress .toolbar :is(.search, .ghost, kbd) {
+  border-color: var(--edge);
+  background: #ffffff05;
+  color: var(--sage);
+}
+.progress .toolbar input {
+  color: var(--paper);
+}
+.progress .toolbar input::placeholder,
+.progress .about {
+  color: var(--sage);
+}
+.progress .about {
+  bottom: 16px;
+}
+.progress .toolbar .ghost:hover,
+.progress .about:hover {
+  color: var(--paper);
+}
+.progress .flow-page {
+  inset: 75px 0 44px;
+  padding: 0 var(--left);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #94ac9f88 transparent;
+  display: flex;
+}
+.flow-body {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) clamp(245px, 24cqw, 400px);
+  margin: auto;
+  max-width: 1720px;
+  gap: clamp(28px, 4.3cqw, 95px);
+  padding: 10px 1.9cqw;
+  align-items: stretch;
+}
+.flow-main,
+.flow-side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.flow-heading,
+.flow-caption,
+.flow-selection,
+.flow-visit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.flow-heading h1 {
+  font: 500 clamp(28px, 2.7cqw, 50px)/1.3 var(--iw-serif);
+  letter-spacing: 0.14em;
+}
+.flow-heading p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--sage);
+}
+.flow-tabs {
+  display: flex;
+  gap: 20px;
+  align-self: flex-end;
+}
+.flow-tabs button {
+  padding: 8px 0;
+  color: var(--sage);
+  border-bottom: 2px solid transparent;
+}
+.flow-tabs button[aria-pressed='true'],
+.flow-tabs button:hover {
+  color: var(--iw-gold);
+  border-color: currentColor;
+}
+.streams {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  min-height: clamp(372px, calc(100cqh - 310px), 790px);
+  margin: clamp(16px, 2.4cqh, 40px) 0;
+  font-variant-numeric: tabular-nums;
+}
+.stream-rows,
+.stream-stages {
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+.stream-rows button,
+.stream-stages button {
+  position: relative;
+  justify-content: space-between;
+  gap: clamp(10px, 1.8cqw, 35px);
+  white-space: nowrap;
+}
+.stream-rows button {
+  padding-right: 17px;
+  font-size: clamp(13px, 1.05cqw, 18px);
+  color: #e4eee1;
+}
+.stream-rows small {
+  color: var(--sage);
+}
+.stream-stages button {
+  padding-left: 21px;
+  color: var(--tint);
+}
+.stream-stages strong {
+  font: 600 clamp(16px, 1.33cqw, 25px)/1.5 var(--iw-serif);
+  letter-spacing: 0.05em;
+}
+.stream-stages small {
+  color: var(--tint);
+  font:
+    400 clamp(17px, 1.6cqw, 26px)/1.2 Georgia,
+    serif;
+}
+.stream-rows button:after,
+.stream-stages button:before {
+  position: absolute;
+  content: '';
+  width: 3px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.stream-rows button:after {
+  height: 46%;
+  right: 0;
+  opacity: 0.52;
+}
+.stream-stages button:before {
+  height: 61%;
+  left: 0;
+}
+.stream-rows button:is([aria-pressed='true'], :hover:enabled),
+.stream-rows button:is([aria-pressed='true'], :hover:enabled) small {
+  color: var(--iw-gold);
+}
+.streams button:is([aria-pressed='true'], :hover:enabled) {
+  background: #f4eed90b;
+}
+.stream-rows button[aria-pressed='true']:after {
+  opacity: 1;
+  height: 80%;
+}
+.stream-stages button[aria-pressed='true'] strong {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+.streams svg {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  contain: size;
+}
+.streams path {
+  opacity: 0.84;
+  cursor: pointer;
+  transition: opacity 0.18s;
+}
+.streams .dim,
+.streams .muted {
+  opacity: 0.085;
+}
+.streams .focused {
+  opacity: 1;
+}
+.flow-caption {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--sage);
+  min-height: 28px;
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+}
+.flow-caption button {
+  color: var(--paper);
+  white-space: nowrap;
+  gap: 4px;
+}
+.flow-side {
+  padding: 12px 0 0 clamp(22px, 3cqw, 54px);
+  border-left: 1px solid var(--edge);
+}
+.flow-selection {
+  min-height: 45px;
+  align-items: flex-start;
+}
+.flow-selection h2 {
+  font: 500 clamp(17px, 1.42cqw, 25px)/1.45 var(--iw-serif);
+  letter-spacing: 0.06em;
+}
+.flow-selection button {
+  white-space: nowrap;
+  color: var(--sage);
+  font-size: 13px;
+  padding-top: 4px;
+}
+.flow-reading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.flow-reading button {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  gap: 5px;
+  text-align: left;
+  padding: 12px 23px 12px 0;
+  border-top: 1px solid var(--edge);
+}
+.flow-reading span {
+  color: var(--sage);
+  font-size: 12px;
+}
+.flow-reading small {
+  color: var(--tint);
+  font-size: inherit;
+}
+.flow-reading strong {
+  font: 500 clamp(15px, 1.16cqw, 21px)/1.5 var(--iw-serif);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.flow-reading button svg {
+  position: absolute;
+  right: 2px;
+  color: var(--sage);
+}
+.flow-reading button:is(:hover, [aria-current='true']) strong,
+.flow-caption button:hover,
+.flow-selection button:hover {
+  color: var(--iw-gold);
+}
+.flow-visit {
+  color: var(--iw-gold);
+  border-top: 1px solid var(--edge);
+  padding-top: 14px;
+}
+.flow-visit:hover {
+  color: var(--paper);
+}
+@container progress (max-width:935px) {
+  .flow-body {
+    grid-template-columns: 100%;
+    max-width: 810px;
+    gap: 32px;
+  }
+  .streams {
+    min-height: clamp(386px, 55cqh, 540px);
+  }
+  .flow-side {
+    padding: 0;
+    border: 0;
+  }
+  .flow-reading button {
+    min-height: 78px;
+  }
+  .progress .flow-page {
+    display: block;
+  }
+}
+@container progress (max-width:620px) {
+  .flow-body {
+    padding: 4px 0 25px;
+    gap: 24px;
+  }
+  .progress .flow-page {
+    inset: 62px 0 0;
+    padding: 0 16px;
+  }
+  .progress .about {
+    display: none;
+  }
+  .progress .toolbar {
+    top: 10px;
+  }
+  .flow-heading h1 {
+    font-size: 24px;
+  }
+  .flow-heading p {
+    font-size: 11px;
+  }
+  .flow-tabs {
+    gap: 12px;
+  }
+  .flow-tabs button {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .stream-stages button {
+    padding-left: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3px;
+  }
+  .stream-stages strong {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+  .stream-rows button {
+    gap: 8px;
+    font-size: 12px;
+    padding-right: 10px;
+  }
+  .stream-rows small {
+    font-size: 11px;
+  }
+  .flow-caption {
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 51px;
+    padding-top: 10px;
+  }
+  .flow-caption button {
+    padding: 1px 0;
+  }
+  .streams {
+    margin: 10px 0;
+    min-height: clamp(384px, 52cqh, 504px);
+  }
+}
+@container progress (max-width:360px) {
+  .flow-heading {
+    gap: 5px;
+  }
+  .flow-tabs {
+    gap: 8px;
+  }
+  .flow-heading p {
+    letter-spacing: -0.4px;
+  }
+  .stream-rows button {
+    gap: 5px;
+    font-size: 11px;
+  }
+  .stream-stages button {
+    padding-left: 8px;
+  }
+  .stream-stages strong {
+    font-size: 13px;
+  }
+  .progress .flow-page {
+    padding-inline: 11px;
+  }
+}
+.status-mark {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.5;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 10px;
+  color: color-mix(in srgb, var(--tint) 36%, #14291e);
+}
+.status-mark:before {
+  content: '';
+  background: var(--tint);
+  border: 1px solid #192c233f;
+  border-radius: 100%;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+}
+.detail-body .progress-note {
+  margin: 0 0 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.progress-note .status-mark {
+  font-size: 15px;
+  color: var(--fg);
+}
+.progress-note time,
+.detail-body .progress-note small,
+.detail-body .not-assessed {
+  color: var(--muted);
+  font-size: 12px;
+}
+.detail-body .progress-note :is(section, h4, p) {
+  margin: 8px 0;
+}
+.detail-body .progress-note section {
+  padding: 8px 0;
+}
+.progress-note section small {
+  display: block;
+}
+.detail-body .progress-note .limits {
+  font-size: 13px;
+  color: var(--muted);
+}
+.progress-note a,
+.progress-note button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-align: left;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--accent);
+  padding: 4px 0;
+}
+.progress-note a:hover,
+.progress-note button:hover {
+  text-decoration: underline;
+}
+.progress-note button {
+  width: 100%;
+}
+.progress-note a.progress-basis {
+  justify-content: flex-start;
+  font-size: 12px;
+}
+.progress-note .icon {
+  flex-shrink: 0;
+}
+.not-assessed {
+  margin-bottom: 16px;
+}
+.not-assessed summary {
+  cursor: pointer;
+}
+.tree-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  color: var(--pale);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.tree-progress select {
+  background: #133137;
+  border: 1px solid var(--frost);
+  color: var(--ivory);
+  padding: 6px;
+  border-radius: 5px;
+  width: 94px;
+}
+.tree-progress button {
+  gap: 2px;
+}
+.tree-progress button:hover {
+  color: var(--gold);
+}
+@container forest (max-width:1150px) or (max-height:650px) {
+  .tree-progress {
+    margin-top: 10px;
+    gap: 6px;
+  }
+  .tree .tree-scale {
+    margin-top: 12px;
+  }
+  .tree-progress select {
+    padding: 4px;
+    width: 88px;
+  }
+}
+@container forest (max-width:970px) or (max-height:520px) {
+  .tree-progress {
+    margin-top: 0;
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .streams path {
+    transition: none;
+  }
+}

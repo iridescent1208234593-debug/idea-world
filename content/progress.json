@@ -1,0 +1,457 @@
+[
+  {
+    "id": "pt-stone-tools",
+    "key": "solved",
+    "result": "距今约 330 万年的石器遗存表明，打制石块已经能获得锋利的切削边。",
+    "limit": "不同遗址的年代相差很大，最早发现的器物只能说明当时已有这种技术。",
+    "evidence": "ref-ht-stone-tools"
+  },
+  {
+    "id": "ht-writing",
+    "key": "solved",
+    "result": "约公元前 3200 年，两河流域已经能用文字把账目保存下来，供旁人日后查阅。",
+    "limit": "这条记录只标出一个早期书写传统，其他地区有各自的发展历程。",
+    "evidence": "ref-ht-writing"
+  },
+  {
+    "id": "ht-glassmaking-and-glassblowing",
+    "key": "solved",
+    "result": "约公元前 50 年，工匠用吹制法把熔融玻璃制成中空容器。",
+    "limit": "这里标记的是吹制工艺。要用玻璃制成镜片，还得控制纯度和曲率。",
+    "evidence": "ref-ht-glassmaking-and-glassblowing"
+  },
+  {
+    "id": "ht-woodblock-and-movable-type-east-asia",
+    "key": "solved",
+    "result": "公元 868 年的《金刚经》印本见证了雕版复制整页文字和图像的能力。",
+    "limit": "活字排印在更晚的时候出现，不能沿用这件雕版印本的年代。",
+    "evidence": "ref-ht-woodblock-and-movable-type-east-asia"
+  },
+  {
+    "id": "ht-eyeglasses",
+    "key": "solved",
+    "result": "约 1286 年，意大利北部已有装进镜架的磨制镜片，人们可以戴着它阅读。",
+    "limit": "早期眼镜只适合部分视力需求，镜片的精度还有很大提升空间。",
+    "evidence": "ref-ht-eyeglasses"
+  },
+  {
+    "id": "ht-printing-press",
+    "key": "solved",
+    "result": "约 1450 年，欧洲印刷工坊用可反复排列的金属活字批量印书。",
+    "limit": "这里记录欧洲印刷机的应用。东亚更早已有雕版和活字印刷。",
+    "evidence": "ref-ht-printing-press"
+  },
+  {
+    "id": "ht-the-telescope",
+    "key": "solved",
+    "result": "1608 年，荷兰制镜师已能组合镜片放大远景。次年，伽利略用望远镜观测天空。",
+    "limit": "早期镜片的像差和有限口径限制了能看清的细节。",
+    "evidence": "ref-ht-the-telescope"
+  },
+  {
+    "id": "ht-optical-telegraph-chappe",
+    "key": "solved",
+    "result": "1792 年，沙普的信号塔用机械臂摆出编码，观测员通过望远镜逐站转发消息。",
+    "limit": "相邻站点必须彼此可见，雾天和黑夜都会妨碍传信。",
+    "evidence": "ref-ht-optical-telegraph-chappe"
+  },
+  {
+    "id": "ht-electric-telegraph",
+    "key": "solved",
+    "result": "1844 年，莫尔斯通过实验线路把电报从华盛顿发往巴尔的摩。",
+    "limit": "电信号可以越过视线障碍，沿线仍要铺设电线，并由报务员收发。",
+    "source": "美国国会图书馆 · 1844 年 5 月 24 日",
+    "url": "https://guides.loc.gov/telecommunications-industry/history"
+  },
+  {
+    "id": "pt-telephone",
+    "key": "solved",
+    "result": "1876 年，贝尔通过电话装置说了一句话，另一端的沃森听懂了。",
+    "limit": "这次实验验证了清晰传话。把众多用户接到一起还需要交换设施。",
+    "source": "美国国会图书馆 · 1876 年 3 月 10 日",
+    "url": "https://guides.loc.gov/chronicling-america-telephone-invention/introduction"
+  },
+  {
+    "id": "ht-the-internet",
+    "key": "solved",
+    "result": "1969 年，ARPANET 连接了最早的一批计算机。1983 年采用 TCP/IP 后，不同网络开始借共同协议互通。",
+    "limit": "1969 年标记早期联网实验，全球互联经历了更长的建设过程。",
+    "evidence": "ref-ht-the-internet"
+  },
+  {
+    "id": "pt-world-wide-web",
+    "key": "solved",
+    "result": "1990 年底，CERN 的首台 Web 服务器和浏览器已经可以工作，超文本提案有了可运行的实现。",
+    "limit": "图谱上的 1989 年指提案年份。实际运行和后来的公开推广各有时间节点。",
+    "source": "CERN · 万维网简史",
+    "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
+  },
+  {
+    "id": "ht-cinema",
+    "key": "solved",
+    "result": "1895 年，卢米埃尔兄弟在巴黎向观众放映影片，让多人能同时在银幕上观看活动影像。",
+    "limit": "这次放映记录的是一次公开展示，声音同步和色彩还要另外解决。",
+    "evidence": "ref-ht-cinema"
+  },
+  {
+    "id": "ht-arxiv-preprint-server",
+    "key": "solved",
+    "result": "1991 年，arXiv 开始让物理学家通过网络分享预印本，无需等待期刊正式出版。",
+    "limit": "预印本的传播速度提高了，论文结论仍需独立检验。",
+    "evidence": "ref-ht-arxiv-preprint-server"
+  },
+  {
+    "id": "ht-satellite-navigation-gps",
+    "key": "solved",
+    "result": "1995 年，GPS 达到全面运行能力，接收机可利用卫星时钟信号计算自己的位置。",
+    "limit": "建筑遮挡和信号反射仍会影响定位精度。",
+    "evidence": "ref-ht-satellite-navigation-gps"
+  },
+  {
+    "id": "pt-ligo-gravitational-waves",
+    "key": "solved",
+    "result": "2015 年 9 月 14 日，LIGO 两座探测器记录到同一次双黑洞并合发出的引力波。",
+    "limit": "这里确认的是首次直接探测。探测器能覆盖的频段和距离仍有限。",
+    "source": "LIGO · 首次直接探测公告",
+    "url": "https://www.ligo.caltech.edu/news/ligo20160211",
+    "by": "LIGO 与 Virgo 合作组"
+  },
+  {
+    "id": "ht-solar-cells-photovoltaics",
+    "key": "solved",
+    "result": "1954 年，贝尔实验室展示了能把阳光转成可用电能的硅电池。",
+    "limit": "要在夜间用上白天收集的能量，还需要储能或其他电源配合。",
+    "evidence": "ref-ht-solar-cells-photovoltaics"
+  },
+  {
+    "id": "ht-pumped-storage-hydropower",
+    "key": "solved",
+    "result": "约 1890 年，抽水蓄能已能把低谷电力转为水的势能，等到用电高峰再放水发电。",
+    "limit": "上下水库需要合适的地形，储能时长也受库容限制。",
+    "evidence": "ref-ht-pumped-storage-hydropower"
+  },
+  {
+    "id": "ht-high-voltage-dc-transmission-hvdc",
+    "key": "solved",
+    "result": "1954 年，瑞典哥特兰岛的海底电缆用高压直流把电送过海峡。",
+    "limit": "远距离输电可以调剂地区余缺，线路容量和两端换流设备仍有限制。",
+    "evidence": "ref-ht-high-voltage-dc-transmission-hvdc"
+  },
+  {
+    "id": "ht-offshore-wind-farms",
+    "key": "solved",
+    "result": "1991 年，丹麦 Vindeby 风电场把 11 台风机装到海上，验证了成组海上发电。",
+    "limit": "近岸示范留下了更深海域的基础施工、维护和送电问题。",
+    "evidence": "ref-ht-offshore-wind-farms"
+  },
+  {
+    "id": "silicon-pv",
+    "key": "solved",
+    "result": "1954 年，贝尔实验室展示了实用的晶体硅光伏电池，阳光可以直接转换为电能。",
+    "limit": "单片电池的演示尚无法回答整座电站的成本、寿命和夜间供电问题。",
+    "evidence": "ref-silicon-history"
+  },
+  {
+    "id": "lithium-ion",
+    "key": "solved",
+    "result": "1991 年，锂离子电池在日本上市，可反复充电的产品走出实验室。",
+    "limit": "小型电池的商用经历不能直接证明跨季节储能的经济性。",
+    "evidence": "ref-yoshino"
+  },
+  {
+    "id": "sputnik",
+    "key": "solved",
+    "result": "1957 年，斯普特尼克一号进入地球轨道，人造物体首次环绕地球飞行。",
+    "limit": "卫星入轨之后，还需搭载合适的仪器才能观测地表。",
+    "evidence": "ref-sputnik"
+  },
+  {
+    "id": "tiros",
+    "key": "solved",
+    "result": "1960 年，TIROS-1 从轨道传回云层图像，验证了从太空观测天气的可行性。",
+    "limit": "一次过境只能看见一段时间内的云况，连续追踪还需要更多观测。",
+    "evidence": "ref-tiros"
+  },
+  {
+    "id": "landsat",
+    "key": "solved",
+    "result": "1972 年，陆地卫星一号升空，为反复观测同一地区的地貌和植被提供了多光谱影像。",
+    "limit": "云层、像元大小和重访间隔会限制可以分辨的变化。",
+    "evidence": "ref-landsat"
+  },
+  {
+    "id": "openstreetmap",
+    "key": "solved",
+    "result": "2004 年，OpenStreetMap 在英国启动，志愿者有了共同绘制和持续修订地图的平台。",
+    "limit": "协作机制已经运行，各地地图的覆盖度和时效性仍须逐处核查。",
+    "evidence": "ref-osm-history"
+  },
+  {
+    "id": "clean-energy",
+    "key": "partial",
+    "result": "联合国统计显示，2023 年全球终端能源消费中，可再生能源占 18%，高于 2015 年的 15.6%。",
+    "limit": "全球占比掩盖了地区差异。具体社区能否负担电费、夜间供电是否稳定，还要查当地数据。",
+    "evidence": "ref-sdg-seven"
+  },
+  {
+    "id": "solar-mismatch",
+    "key": "partial",
+    "result": "储能可以在光伏出力高的中午充电，把部分电量留到日落后的用电高峰。",
+    "limit": "跨过几个小时的晚高峰之后，还得核算连续阴天所需的容量、损耗和成本。",
+    "evidence": "ref-duck-curve"
+  },
+  {
+    "id": "solar-land",
+    "key": "partial",
+    "result": "已有项目在光伏板下种植作物或保留传粉昆虫栖息地，让同一块地承担多种用途。",
+    "limit": "作物对遮阴的反应各异，还要检查当地水分、产量和动物通行情况。",
+    "evidence": "ref-agrivoltaics"
+  },
+  {
+    "id": "cloud-gaps",
+    "key": "partial",
+    "result": "Sentinel-1 的雷达能穿过云层，在夜间和阴雨天补充地面观测。",
+    "limit": "雷达回波和可见光影像记录的是不同特征。识别积水还需地形和现场资料。",
+    "evidence": "ref-radar"
+  },
+  {
+    "id": "sensor-drift",
+    "key": "partial",
+    "result": "NASA 的 HLS 计划把 Landsat 和 Sentinel-2 影像校准到可比较的网格和反射率尺度。",
+    "limit": "传感器差异仍可能留在观测里，微小变化要结合稳定地物和实地测量验证。",
+    "evidence": "ref-hls"
+  },
+  {
+    "id": "offline-classroom",
+    "key": "partial",
+    "result": "Kolibri 允许教室通过局域网共享课程和练习，外网中断时仍能继续上课。",
+    "limit": "设备容量、更新方式和重新联网后的学习记录同步仍需在当地学校测试。",
+    "evidence": "ref-kolibri",
+    "by": "Learning Equality · Kolibri"
+  },
+  {
+    "id": "offline-branches",
+    "key": "partial",
+    "result": "Automerge 能合并多台设备离线期间产生的独立修改。",
+    "limit": "同一句话可能被两个人改成相反的意思。数据同步后，作者仍需裁定语义分歧。",
+    "evidence": "ref-automerge",
+    "by": "Automerge"
+  },
+  {
+    "id": "reproduction",
+    "key": "partial",
+    "result": "DataLad 能追踪实验数据和代码的版本，让复查者定位当时使用的文件。",
+    "limit": "缺少数据权限、环境依赖或运行参数时，即使版本一致，也可能无法复现结果。",
+    "evidence": "ref-datalad",
+    "by": "DataLad"
+  },
+  {
+    "id": "pv-recovery",
+    "key": "research",
+    "result": "PV ICE 用组件装机量、寿命和材料构成模拟光伏组件退役时的材料流向。",
+    "limit": "估算值取决于当地组件寿命和回收率，仍需回收站的实际记录校准。",
+    "evidence": "ref-pv-ice",
+    "by": "NatLabRockies · PV ICE"
+  },
+  {
+    "id": "ht-ai-weather-models",
+    "key": "research",
+    "result": "欧洲中期天气预报中心已把机器学习预报模型投入业务运行，研究人员可按地区和预报时长比较误差。",
+    "limit": "平均误差缩小后，极端天气和不同地区的表现仍需单独评估。",
+    "evidence": "ref-ht-ai-weather-models",
+    "by": "欧洲中期天气预报中心 · ECMWF"
+  },
+  {
+    "id": "ht-ai-bioacoustic-monitoring",
+    "key": "research",
+    "result": "BirdNET 等工具可以从野外录音中识别鸟鸣，帮助研究者整理长时间的声音记录。",
+    "limit": "环境噪声和物种覆盖都会影响识别结果，漏检情况仍需人工抽查。",
+    "evidence": "ref-ht-ai-bioacoustic-monitoring",
+    "by": "BirdNET"
+  },
+  {
+    "id": "ht-james-webb-space-telescope",
+    "key": "research",
+    "result": "韦布望远镜正在用红外观测追踪早期星系，并通过光谱研究系外行星的大气。",
+    "limit": "遥远目标的信号很弱，推断大气成分时还要比较不同模型并重复观测。",
+    "evidence": "ref-ht-james-webb-space-telescope",
+    "by": "韦布空间望远镜项目"
+  },
+  {
+    "id": "ht-gravitational-waves-detected",
+    "key": "research",
+    "result": "2015 年的首次直接探测之后，研究团队持续积累并合事件，比较不同天体的质量和演化。",
+    "limit": "这条记录跟踪后续研究。现有探测器更容易看见较强信号，统计时需要校正观测偏差。",
+    "evidence": "ref-ht-gravitational-waves-detected",
+    "by": "LIGO 科学合作组"
+  },
+  {
+    "id": "ht-dark-matter",
+    "key": "open",
+    "result": "星系转速和星系团观测都提示，可见物质不足以解释观测到的引力效应。",
+    "limit": "引力效应能帮助估计暗物质的分布，它究竟由什么组成仍待确认。",
+    "evidence": "ref-ht-dark-matter"
+  },
+  {
+    "id": "ht-seasonal-energy-storage",
+    "key": "open",
+    "result": "抽水蓄能等技术已经能够调节供需。跨季节储能还要把夏季盈余留到冬季使用。",
+    "limit": "怎样在不同地形下兼顾数月的储存时长、能量损耗和可承受的成本，仍是难题。",
+    "evidence": "ref-ht-seasonal-energy-storage"
+  },
+  {
+    "id": "ht-stable-100-renewable-grid",
+    "key": "open",
+    "result": "风电和光伏已经能承担大量发电任务，难点在于让全可再生能源电网长期稳定运行。",
+    "limit": "连续低风低照时怎样补足电量、维持电压和频率，还要结合当地电网验证。",
+    "evidence": "ref-ht-stable-100-renewable-grid"
+  },
+  {
+    "id": "ht-humans-on-mars",
+    "key": "open",
+    "result": "载人火星任务需要把人员和重型物资送到火星表面，再支持长期生活和返航。",
+    "limit": "重载着陆、深空辐射防护与长期生命保障仍缺少完整的载人任务验证。",
+    "evidence": "ref-ht-humans-on-mars"
+  },
+  {
+    "id": "ht-permanent-mars-base",
+    "key": "future",
+    "result": "设想在火星建立长期有人驻守的基地，利用当地资源供应空气、水和推进剂。",
+    "limit": "先要实现载人抵达和持续生命保障。上游列出的月球基地是一条验证路线，落成年份仍未确定。",
+    "evidence": "ref-ht-permanent-mars-base"
+  },
+  {
+    "id": "ht-all-renewable-energy-supply",
+    "key": "future",
+    "result": "设想一个国家全年依靠可再生能源，满足供电、供热和交通需求。",
+    "limit": "除了电源建设，还需跨区域输电、跨季节储能和稳定的电网，并解决供热与交通的能源替代。",
+    "evidence": "ref-ht-all-renewable-energy-supply"
+  },
+  {
+    "id": "ht-hieroglyphs-deciphered",
+    "key": "solved",
+    "result": "1822 年，商博良借助罗塞塔石碑和科普特语找到解读古埃及象形文字的关键。",
+    "limit": "从读出特定名字到翻译整篇铭文，还得结合语法和出土背景。",
+    "evidence": "ref-ht-hieroglyphs-deciphered"
+  },
+  {
+    "id": "pt-braille",
+    "key": "solved",
+    "result": "1824 年，路易·布莱叶设计出六点式触读文字，盲人可以靠指尖分辨字母并自行书写。",
+    "limit": "不同语言、数学公式和乐谱还要各自约定点位组合。",
+    "evidence": "ref-ht-braille"
+  },
+  {
+    "id": "pt-airplane",
+    "key": "solved",
+    "result": "1903 年 12 月 17 日，莱特兄弟在有动力、可操纵的飞机上完成持续飞行，首次飞行持续 12 秒。",
+    "limit": "短距离试飞过后，飞机还要解决航程、可靠性和载荷问题。",
+    "evidence": "ref-ht-airplane"
+  },
+  {
+    "id": "pt-electron-microscope",
+    "key": "solved",
+    "result": "1931 年，克诺尔和鲁斯卡用电子透镜验证了成像原理。1933 年，改进的装置超过了光学显微镜的分辨能力。",
+    "limit": "两次实验分别回答能否成像、能看多细，观察不同材料仍需合适的制样条件。",
+    "evidence": "ref-ht-electron-microscope"
+  },
+  {
+    "id": "ht-programmable-computer-zuse-z3",
+    "key": "solved",
+    "result": "1941 年，楚泽的 Z3 能按照读入的程序自动执行一连串数字运算。",
+    "limit": "可更换程序的能力已经实现，运算速度和存储空间仍受当时硬件限制。",
+    "evidence": "ref-ht-programmable-computer-zuse-z3"
+  },
+  {
+    "id": "ht-linear-programming-simplex-method",
+    "key": "solved",
+    "result": "1947 年，丹齐格提出单纯形法，让人们能在一组线性约束下系统地寻找最优分配方案。",
+    "limit": "若成本或产量随规模非线性变化，直接套用线性模型可能得出不适用的答案。",
+    "evidence": "ref-ht-linear-programming-simplex-method"
+  },
+  {
+    "id": "ht-keeling-curve-co2-record",
+    "key": "solved",
+    "result": "1958 年，基林开始在冒纳罗亚山连续测量大气二氧化碳，长期记录让人们能分辨季节波动和逐年上升的趋势。",
+    "limit": "单个观测站不能代表所有地区，解释空间差异仍需其他站点的数据。",
+    "evidence": "ref-ht-keeling-curve-co2-record"
+  },
+  {
+    "id": "ht-humpback-whale-song-described",
+    "key": "solved",
+    "result": "1971 年，佩恩和麦克维发表录音分析，发现座头鲸会按一定次序反复唱出长段声音。",
+    "limit": "识别出重复结构后，歌声的功能以及不同种群之间如何传播仍值得追踪。",
+    "evidence": "ref-ht-humpback-whale-song-described"
+  },
+  {
+    "id": "pt-unicode",
+    "key": "solved",
+    "result": "1991 年，Unicode 1.0 发布，多种文字可以在同一套字符编码中表示。",
+    "limit": "字符有了编号，设备上仍需相应的字体和排版支持才能正确显示。",
+    "evidence": "ref-ht-unicode"
+  },
+  {
+    "id": "ht-web-archives-and-mass-digitization",
+    "key": "solved",
+    "result": "1996 年，互联网档案馆开始留存网页副本，给后来的人留下查询旧页面的途径。",
+    "limit": "抓取日期之间的变化可能遗漏，动态内容也未必能完整重现。",
+    "evidence": "ref-ht-web-archives-and-mass-digitization"
+  },
+  {
+    "id": "pt-wikipedia",
+    "key": "solved",
+    "result": "2001 年，维基百科上线，让分散在各地的志愿者能够共同编写和修订同一部百科全书。",
+    "limit": "协作出版已经可行，词条的准确性和不同语言的覆盖仍需逐项查证。",
+    "evidence": "ref-ht-wikipedia"
+  },
+  {
+    "id": "ht-mobile-money-m-pesa",
+    "key": "solved",
+    "result": "2007 年，肯尼亚的 M-Pesa 让使用普通手机的人也能通过移动网络转账。",
+    "limit": "能发出转账指令之后，用户仍需要通信覆盖和方便的现金存取服务。",
+    "evidence": "ref-ht-mobile-money-m-pesa"
+  },
+  {
+    "id": "offline-library",
+    "key": "partial",
+    "result": "Kiwix 的工具可以把 ZIM 文件中的百科和图书通过本地网络分发给读者。",
+    "limit": "存储空间有限时要取舍内容，课程所需的插图和链接也得逐项检查。",
+    "evidence": "ref-kiwix-tools",
+    "by": "Kiwix"
+  },
+  {
+    "id": "sound-captions",
+    "key": "partial",
+    "result": "同步字幕能标明说话人和关键环境声，帮助学习者在静音时跟上演示。",
+    "limit": "听觉信息密集时，字幕速度、位置和用词都会影响理解，仍需请学习者试读。",
+    "evidence": "ref-wai-captions"
+  },
+  {
+    "id": "diagram-text",
+    "key": "partial",
+    "result": "简短描述加上详细趋势说明和数据表，可以让使用读屏软件的人逐项查阅图表内容。",
+    "limit": "要确认读者能否找到拐点和差值，还需针对每幅图检查文字顺序和数据完整性。",
+    "evidence": "ref-wai-complex"
+  },
+  {
+    "id": "ht-granaries-and-grain-storage",
+    "key": "solved",
+    "result": "约公元前 9300 年，今约旦境内的居民已经用架高的粮仓保存收获的谷物。",
+    "limit": "把谷物与地面隔开有助于储存，收获量、储藏损耗和分配仍会影响实际供应。",
+    "evidence": "ref-ht-granaries-and-grain-storage"
+  },
+  {
+    "id": "ht-seed-drill",
+    "key": "solved",
+    "result": "1701 年，英国的杰思罗·塔尔用马拉播种机把种子按行送入深度较一致的土层。",
+    "limit": "这条记录关注英国的具体机型，其他地区的条播技术出现得更早。",
+    "evidence": "ref-ht-seed-drill"
+  },
+  {
+    "id": "ht-three-field-rotation",
+    "key": "solved",
+    "result": "约公元 800 年，欧洲部分农田轮换安排冬播、春播和休耕，把农活分散到不同季节。",
+    "limit": "轮作效果受气候和土壤影响，固定三块地的安排未必适合别处。",
+    "evidence": "ref-ht-three-field-rotation"
+  }
+]

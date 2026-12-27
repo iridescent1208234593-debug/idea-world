@@ -1,5 +1,6 @@
 import './database.css'
-import { chooseProvider, pageOf, paging, scope as selectScope, browse } from './browse'
+import { chooseProvider, pageOf, paging, scope as selectScope, browse, inScope, dated } from './browse'
+import { statusMark } from './progress-view'
 import { kinds, topic } from './catalog'
 import { domains, type Domain, type Idea, type Kind } from './model'
 import { esc, icon } from './ui'
@@ -64,7 +65,7 @@ function item({ idea: n, links, evidence }: Entry, selected: string, boundary: b
       aria-label="${esc(n.title)}，${label}，${kinds[n.kind]}，${links} 条关联，${evidence} 项证据">
     <span class="db-idea">
       <strong>${esc(n.title)}</strong>
-      <span id="summary-${esc(n.id)}">${esc(n.summary)}</span>
+      <span id="summary-${esc(n.id)}">${statusMark(n)}${esc(n.summary)}</span>
     </span>
     <span class="db-domain"><i style="background:${color}"></i>${label}</span>
     <span class="db-kind">${icon(symbols[n.kind], 15)}${kinds[n.kind]}</span>
@@ -75,7 +76,7 @@ function item({ idea: n, links, evidence }: Entry, selected: string, boundary: b
 
 export function database(filter: Domain | null, kind: Kind | '', selected: string): string {
   const { nodes, edges, evidence } = index.data
-  const scope = selectScope(filter)
+  const scope = selectScope(filter).filter((n) => inScope(dated(n)))
   const entries = new Map<string, Entry>()
   for (const idea of scope) {
     if (!kind || kind === idea.kind) entries.set(idea.id, { idea, links: 0, evidence: 0 })

@@ -1,4 +1,4 @@
-import cytoscape from 'cytoscape'
+import { resourceGraph, resources } from './resources'
 import MiniSearch from 'minisearch'
 import { imported, primary, provenance } from './corpus'
 import type { Atlas, Idea, Edge, Evidence } from './model'
@@ -8,9 +8,20 @@ import society from '../content/society.json'
 import bridges from '../content/bridges.json'
 
 export const seed: Atlas = {
-  nodes: [...earth.nodes, ...society.nodes, ...imported.nodes] as Atlas['nodes'],
-  edges: [...earth.edges, ...society.edges, ...bridges, ...imported.edges] as Atlas['edges'],
-  evidence: [...earth.evidence, ...society.evidence, ...imported.evidence] as Atlas['evidence'],
+  nodes: [...earth.nodes, ...society.nodes, ...imported.nodes, ...resourceGraph.nodes] as Atlas['nodes'],
+  edges: [
+    ...earth.edges,
+    ...society.edges,
+    ...bridges,
+    ...imported.edges,
+    ...resourceGraph.edges,
+  ] as Atlas['edges'],
+  evidence: [
+    ...earth.evidence,
+    ...society.evidence,
+    ...imported.evidence,
+    ...resourceGraph.evidence,
+  ] as Atlas['evidence'],
 }
 
 const normalize = (s: string) => s.normalize('NFKC').toLowerCase().trim()
@@ -25,7 +36,6 @@ function tokens(input: string) {
 
 export class Index {
   private search = new MiniSearch({ fields: ['title', 'tags', 'body', 'sources'], tokenize: tokens })
-  private graph?: cytoscape.Core
   private adjacent = new Map<string, Edge[]>()
   private refs = new Map<string, Evidence[]>()
   private texts: { idea: Idea; title: string; aliases: string; body: string }[] = []
@@ -46,7 +56,7 @@ export class Index {
         .map((e) => e.title + ' ' + e.url)
         .join(' ')
       const body = [n.summary, n.question, n.test, topic[n.domain].label, kinds[n.kind], n.year].join(' ')
-      if (!provenance.has(n.id))
+      if (!provenance.has(n.id) && !resources.has(n.id))
         this.search.add({ id: n.id, title: n.title, tags: n.tags.join(' '), sources, body })
       this.texts.push({
         idea: n,
@@ -105,21 +115,30 @@ export class Index {
     a = primary(a)
     b = primary(b)
     if (!this.byId.has(a) || !this.byId.has(b)) return []
-    this.graph ??= cytoscape({
-      headless: true,
-      styleEnabled: false,
-      elements: [
-        ...this.data.nodes.map((n) => ({ data: { id: n.id } })),
-        ...this.data.edges.map((e, i) => ({ data: { id: 'edge:' + i, source: e.from, target: e.to } })),
-      ],
-    })
-    const route = this.graph
-      .elements()
-      .aStar({ root: this.graph.getElementById(a), goal: this.graph.getElementById(b), directed: false })
-    if (!route.found) return []
-    return route.path.nodes().map((n) => this.byId.get(n.id())!)
+    // Edges are unweighted. Reuse the existing undirected adjacency index,
+    // visiting each vertex once, with stable tie-breaking in import order.
+    const queue = [a]
+    const previous = new Map([[a, a]])
+    for (let i = 0; i < queue.length && !previous.has(b); i++) {
+      const current = queue[i]
+      for (const edge of this.adjacent.get(current)!) {
+        const next = current === edge.from ? edge.to : edge.from
+        if (previous.has(next)) continue
+        previous.set(next, current)
+        queue.push(next)
+        if (next === b) break
+      }
+    }
+    if (!previous.has(b)) return []
+    const path: Idea[] = []
+    for (let id = b; id !== a; id = previous.get(id)!) path.push(this.byId.get(id)!)
+    return [...path, this.byId.get(a)!].reverse()
   }
   destroy() {
-    this.graph?.destroy()
+    this.search.removeAll()
+    this.texts.length = 0
+    this.byId.clear()
+    this.adjacent.clear()
+    this.refs.clear()
   }
 }

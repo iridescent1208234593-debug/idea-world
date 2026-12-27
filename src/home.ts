@@ -28,6 +28,6 @@ export function cover() {
    <div class="doors"><button data-page="map">进入图谱 ${icon('ArrowRight', 19)}</button><button data-page="list">浏览点子库 ${icon('BookOpen', 16)}</button></div>
   </div>
   <div class="suggestion">${question()}</div>
-  <div class="cover-notes"><button data-do="about">关于</button><button data-do="fullscreen" aria-label="切换全屏">${icon('Maximize', 17)}</button></div>
+  <div class="cover-notes"><button data-page="frontier">${icon("Orbit",16)}未来星图</button><button data-do="about">关于</button><button data-do="fullscreen" aria-label="切换全屏">${icon('Maximize', 17)}</button></div>
  </section>`
 }

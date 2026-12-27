@@ -15,7 +15,7 @@ export type Change = Draft & { id: string; createdAt: string; revisions: string[
 
 const seed = 'atlas-0.2'
 const collection = 'open-2026-12'
-const original = (id: string) => (/^(pt|ht|oa|ke|np|wd|tt)-/.test(id) ? collection : seed)
+const original = (id: string) => (/^(pt|ht|oa|ke|np|wd|tt|rd|db|sw|wb)-/.test(id) ? collection : seed)
 const maxBytes = 4 * 1024 * 1024
 const maxChanges = 1000
 const format = 'idea-world/history@1'

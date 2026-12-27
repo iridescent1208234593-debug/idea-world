@@ -1,3 +1,4 @@
+import { resources } from '../src/resources'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { Index, seed } from '../src/atlas'
 import { kinds, references, relations, topic } from '../src/catalog'
@@ -20,7 +21,7 @@ describe('图谱数据完整性', () => {
   it('各领域有有效入口，原六组点子保留问题、方案、愿景、里程碑与验证步骤', () => {
     expect(Object.keys(topic).sort()).toEqual([...domains].sort())
     for (const domain of domains) expect(byId.get(topic[domain].root)?.domain, domain).toBe(domain)
-    const original = seed.nodes.filter((n) => !provenance.has(n.id))
+    const original = seed.nodes.filter((n) => !provenance.has(n.id) && !resources.has(n.id))
     expect(original).toHaveLength(57)
     for (const domain of ['ecology', 'energy', 'space', 'society', 'knowledge', 'learning']) {
       expect(new Set(original.filter((n) => n.domain === domain).map((n) => n.kind)), domain).toEqual(

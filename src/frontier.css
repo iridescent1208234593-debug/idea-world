@@ -1,229 +1,3 @@
-#view.frontier {
-  background: radial-gradient(ellipse at 66% 44%, #153f33 0%, #0a2a23 41%, #061e19 78%);
-  color: var(--iw-cream);
-}
-.frontier .workspace {
-  container-type: inline-size;
-}
-#view.frontier :is(.search, .path) {
-  background: #12362df0;
-  border: 1px solid #b0ead538;
-  color: #d9eee4;
-  box-shadow: none;
-}
-#view.frontier .search input {
-  color: var(--iw-cream);
-}
-#view.frontier .search input::placeholder {
-  color: #afc9bf;
-}
-#view.frontier .about {
-  color: #c2d5c9;
-}
-.frontier .workspace :focus-visible {
-  outline-color: var(--iw-gold);
-}
-.switch-orbits {
-  display: flex;
-  align-items: stretch;
-  background: #07211c;
-  border: 1px solid #ffe9b740;
-  border-radius: 9px;
-  padding: 3px;
-}
-.switch-orbits button {
-  padding: 8px 15px;
-  border-radius: 6px;
-  color: #bdd8ce;
-  white-space: nowrap;
-  font-size: 13px;
-}
-.switch-orbits [aria-pressed='true'] {
-  color: #142d23;
-  background: var(--iw-gold);
-  font-weight: 600;
-}
-.frontier-body {
-  position: absolute;
-  inset: 94px var(--left) 78px;
-  display: flex;
-  gap: 2.5cqw;
-}
-.star-menu {
-  width: clamp(245px, 24cqw, 335px);
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  position: relative;
-  z-index: 3;
-}
-.star-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin: 4px 0 18px;
-}
-.star-heading h1 {
-  font: 600 clamp(26px, 2.55cqw, 38px)/1.2 var(--iw-serif);
-  letter-spacing: 0.06em;
-  color: var(--iw-cream);
-}
-.star-heading small {
-  color: var(--iw-gold);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-.focus-fields {
-  display: flex;
-  gap: 7px;
-  flex-shrink: 0;
-}
-.focus-fields select {
-  color: var(--iw-cream);
-  background: #10372c;
-  border: 1px solid #d4eec435;
-  min-height: 42px;
-  border-radius: 6px;
-  padding: 7px 9px;
-  min-width: 0;
-  flex: 1;
-  font-size: 14px;
-  text-overflow: ellipsis;
-  cursor: pointer;
-}
-.focus-fields #focus-domain {
-  flex: 0 1 38%;
-}
-.star-menu p {
-  margin: 13px 0;
-  color: #b2cfc2;
-  font-size: 12px;
-}
-.star-list {
-  overflow: auto;
-  scrollbar-color: #638379 transparent;
-  scrollbar-width: thin;
-  border-top: 1px solid #cfecdc30;
-  overscroll-behavior: contain;
-}
-.star-list button {
-  width: 100%;
-  border-bottom: 1px solid #bedfc618;
-  gap: 10px;
-  justify-content: flex-start;
-  min-height: 46px;
-  padding: 10px 6px;
-  text-align: left;
-  font-size: 14px;
-  color: #f5f4df;
-}
-.star-list button span {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;
-}
-.star-list button small {
-  font-size: 11px;
-  color: var(--star, #fff);
-}
-.star-list button:is(:hover, :focus-visible, [aria-current='true']) {
-  background: #ffffff12;
-  color: white;
-}
-.star-list button:focus-visible {
-  outline-offset: -2px;
-}
-.star-list i,
-.constellation-key i {
-  display: inline-block;
-  background: var(--star);
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: 50%;
-  box-shadow: 0 0 8px color-mix(in srgb, var(--star) 50%, transparent);
-}
-.toggle-stars {
-  display: none;
-}
-.cosmos {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-}
-.observatory {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-}
-.observatory canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-  cursor: grab;
-}
-.observatory canvas:active {
-  cursor: grabbing;
-}
-.empty-stars {
-  position: absolute;
-  top: 50%;
-  width: 100%;
-  color: var(--iw-gold);
-}
-.constellation-key {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 7px 24px;
-  align-items: center;
-  color: #cfdfd5;
-  font-size: 12px;
-  margin: 12px 0 0;
-}
-.constellation-key :is(button, span) {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-}
-.constellation-key button:hover {
-  color: var(--iw-gold);
-}
-.orbit-actions {
-  position: absolute;
-  bottom: -55px;
-  right: 0;
-  display: flex;
-  align-items: center;
-  color: #f7edd5;
-}
-.orbit-actions span {
-  font-size: 12px;
-  margin-right: 24px;
-  color: #aac9bc;
-}
-.orbit-actions button {
-  min-height: 36px;
-  min-width: 38px;
-  background: #163a30;
-  font-size: 12px;
-}
-.orbit-actions button:first-of-type {
-  border-radius: 7px 0 0 7px;
-}
-.orbit-actions button:last-of-type {
-  border-radius: 0 7px 7px 0;
-}
-.orbit-actions button:hover {
-  color: #ffe194;
-  background: #265545;
-}
 .open-frontier {
   font-size: 13px;
   border-bottom: 1px solid var(--line);
@@ -301,150 +75,6 @@
 .observations td:first-child {
   text-align: left;
 }
-@container (max-width:800px) {
-  .frontier-body {
-    flex-direction: column;
-    gap: 6px;
-    top: 82px;
-    bottom: 65px;
-  }
-  .star-menu {
-    width: 100%;
-    padding-right: 0;
-  }
-  .star-heading {
-    margin: 0 0 9px;
-    justify-content: flex-start;
-    gap: 14px;
-  }
-  .star-heading h1 {
-    font-size: 23px;
-  }
-  .toggle-stars {
-    display: flex;
-    position: absolute;
-    right: 0;
-    top: 0;
-    font-size: 13px;
-    color: var(--iw-gold);
-  }
-  .star-menu p {
-    margin: 6px 0 0;
-    font-size: 11px;
-  }
-  .star-list {
-    display: none;
-  }
-  .expanded .star-list {
-    display: block;
-    position: absolute;
-    top: 100%;
-    background: #08271ffa;
-    width: 100%;
-    max-height: clamp(115px, calc(100dvh - 335px), 560px);
-    padding: 0 6px;
-    box-shadow: 0 15px 36px #04140dbb;
-  }
-  .orbit-actions {
-    bottom: -47px;
-  }
-  .orbit-actions span {
-    display: none;
-  }
-  .cosmos .constellation-key {
-    font-size: 11px;
-    gap: 4px 14px;
-  }
-  .frontier .tools .path {
-    display: none;
-  }
-  .frontier .search {
-    width: auto;
-    flex: 1;
-  }
-  .switch-orbits button {
-    padding: 7px 9px;
-    font-size: 12px;
-  }
-  .focus-fields select {
-    min-height: 36px;
-    font-size: 13px;
-  }
-}
-@container (max-width:490px) {
-  .frontier-body {
-    top: 68px;
-  }
-  .frontier .toolbar {
-    top: 12px;
-  }
-  .star-heading small {
-    font-size: 11px;
-  }
-  .frontier .search kbd,
-  .frontier .about span {
-    display: none;
-  }
-  .cosmos .constellation-key {
-    gap: 3px 11px;
-  }
-  .frontier .search input::placeholder {
-    color: transparent !important;
-  }
-  .frontier .search:has(input:placeholder-shown)::before {
-    content: '搜索';
-    position: absolute;
-    left: 35px;
-    color: #bed7cf;
-    font-size: 12px;
-    pointer-events: none;
-  }
-}
-@media (max-height: 620px) {
-  .frontier-body {
-    top: 65px;
-    bottom: 53px;
-  }
-  .star-menu p,
-  .orbit-actions span,
-  .frontier .about {
-    display: none;
-  }
-  .frontier .toolbar {
-    top: 10px;
-  }
-  .orbit-actions {
-    bottom: -46px;
-  }
-}
-@media (max-height: 510px) and (orientation: landscape) {
-  .frontier-body {
-    flex-direction: row;
-  }
-  .star-menu {
-    width: 30%;
-    min-width: 180px;
-  }
-  .star-heading small,
-  .cosmos .constellation-key {
-    display: none;
-  }
-  .star-menu .star-list {
-    display: block;
-    position: static;
-    max-height: none;
-  }
-  .toggle-stars {
-    display: none;
-  }
-  .focus-fields {
-    flex-wrap: wrap;
-  }
-  .focus-fields select {
-    padding: 3px 4px;
-  }
-}
-
 @media (max-aspect-ratio: 1.05) {
   .cover-notes:has([data-page='frontier']) {
     display: flex;
@@ -459,4 +89,712 @@
   .cover-notes:has([data-page='frontier']) {
     top: 0;
   }
+}
+
+#app:has(.frontier) header {
+  background: #050e1b;
+  border-color: #ebd8a423;
+}
+#view.frontier {
+  color: #f8f3e7;
+  background: #030915;
+  --left: clamp(20px, 4.7vw, 112px);
+  --blue-white: #becde4;
+  --gold: #f1cc8f;
+}
+.frontier .workspace {
+  container-type: inline-size;
+}
+#view.frontier .about {
+  display: none;
+}
+#view.frontier .toolbar {
+  top: clamp(15px, 4vh, 42px);
+  align-items: center;
+}
+#view.frontier :is(.search, .path) {
+  background: transparent;
+  color: var(--blue-white);
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+}
+#view.frontier .search {
+  padding: 0 0 0 3px;
+  width: min(24cqw, 336px);
+  border-bottom: 1px solid #cfdcf64f;
+}
+#view.frontier .search kbd {
+  color: #c7d4e8;
+  background: none;
+  border-color: #d0e2ff42;
+}
+#view.frontier .search input {
+  color: #fff;
+  font-size: 13px;
+}
+#view.frontier .search input::placeholder {
+  color: #b1c2dc;
+}
+.frontier .workspace :focus-visible {
+  outline-color: var(--gold);
+}
+#view.frontier .path {
+  padding-right: 0;
+  margin-left: 10px;
+}
+.switch-orbits {
+  display: flex;
+  gap: clamp(16px, 2.5cqw, 48px);
+  align-items: center;
+}
+.switch-orbits button {
+  position: relative;
+  white-space: nowrap;
+  color: #cbd7e8;
+  font-size: 14px;
+  min-height: 42px;
+  letter-spacing: 0.055em;
+}
+.switch-orbits button[aria-pressed='true'],
+.switch-orbits button:hover {
+  color: var(--gold);
+}
+.switch-orbits button[aria-pressed='true']:after {
+  position: absolute;
+  content: '';
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: currentColor;
+}
+.frontier-body,
+.firmament,
+.frontier-body:before,
+.frontier-body:after {
+  position: absolute;
+  inset: 0;
+}
+.firmament {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.frontier-body:before,
+.frontier-body:after {
+  content: '';
+  pointer-events: none;
+}
+.frontier-body:before {
+  background: radial-gradient(ellipse at 64% 46%, #133154, #050918 68%);
+}
+.frontier-body:after {
+  background:
+    linear-gradient(90deg, #040b19ee 0%, #040b19a6 20%, transparent 48%),
+    linear-gradient(180deg, #030915d9, transparent 23%, transparent 76%, #030915ef);
+}
+.survey:after {
+  background:
+    linear-gradient(90deg, #040b19ac 0%, transparent 35%),
+    linear-gradient(180deg, #030915d9, transparent 15%, transparent 85%, #030915e5);
+}
+.observatory {
+  position: absolute;
+  inset: 8% 0 9% 26%;
+  z-index: 1;
+}
+.survey .observatory {
+  inset: 0;
+}
+.observatory canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.observatory canvas:active {
+  cursor: grabbing;
+}
+.star-menu {
+  position: absolute;
+  left: var(--left);
+  top: 48%;
+  transform: translateY(-50%);
+  width: min(24cqw, 430px);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+  max-height: 70%;
+}
+.star-menu :is(button, select, label, .star-list) {
+  pointer-events: auto;
+}
+.sky-overline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+}
+.sky-overline em {
+  font-style: normal;
+  color: #dfd4ba7d;
+}
+.sky-overline i {
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+.star-heading {
+  width: 100%;
+  text-shadow: 0 2px 14px #02060f;
+}
+.star-heading h1 {
+  margin: clamp(15px, 3vh, 31px) 0 0;
+  color: #fffaec;
+  font: 500 clamp(29px, min(4.02cqw, 7.3vh), 78px)/1.24 var(--iw-serif);
+  letter-spacing: 0.048em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.star-heading h1 span {
+  display: inline-block;
+}
+.star-heading h1.long {
+  font-size: clamp(21px, 2.55cqw, 48px);
+}
+.sky-question {
+  font-size: clamp(14px, 1.12cqw, 20px);
+  letter-spacing: 0.04em;
+  line-height: 1.85;
+  color: #d3dfef;
+  margin: clamp(13px, 2.65vh, 32px) 0 0;
+  text-wrap: pretty;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sky-measure {
+  font:
+    13px/1.95 ui-monospace,
+    monospace;
+  color: #eacd9e;
+  letter-spacing: 0.015em;
+  margin-top: 12px;
+}
+.focus-fields,
+.sky-select,
+.toggle-stars,
+.goal-page,
+.stellar-foot,
+.orbit-actions,
+.constellation-key,
+.constellation-key span {
+  display: flex;
+  align-items: center;
+}
+.focus-fields {
+  margin-top: clamp(18px, 4.6vh, 48px);
+  gap: 26px;
+}
+.sky-select,
+.goal-page,
+.focus-fields select,
+.toggle-stars {
+  gap: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  min-height: 38px;
+  white-space: nowrap;
+}
+.sky-select {
+  cursor: pointer;
+  color: var(--gold);
+  position: relative;
+  border-bottom: 1px solid #edcc8f80;
+}
+.sky-select select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.sky-select:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+.frontier .focus-fields select {
+  background: #071124;
+  color: #edecdf;
+  cursor: pointer;
+  max-width: 100%;
+}
+.galaxy .focus-fields {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.galaxy select {
+  border: 1px solid #d5e3ff36;
+  border-radius: 4px;
+  padding: 6px;
+  font-size: 13px;
+}
+.goal-page {
+  color: #e7edf9;
+  border-bottom: 1px solid #dce8ff45;
+}
+.star-menu :is(.goal-page, .sky-select, .toggle-stars):hover {
+  color: white;
+  border-color: white;
+}
+.star-menu .toggle-stars {
+  margin-top: 12px;
+  gap: 9px;
+  color: var(--blue-white);
+  font-size: 13px;
+}
+.toggle-stars b {
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  color: #ffdc9f;
+  font-weight: 400;
+}
+.star-list {
+  display: none;
+}
+.star-menu.expanded {
+  background: #060f20f2;
+  border: 1px solid #cde3ff30;
+  border-radius: 5px;
+  top: 16%;
+  bottom: 16%;
+  transform: none;
+  width: clamp(318px, 26cqw, 440px);
+  padding: 12px 17px 6px;
+  box-shadow: 0 15px 44px #0006;
+}
+.expanded .star-heading {
+  display: none;
+}
+.expanded .toggle-stars {
+  margin: 0 0 5px;
+  width: 100%;
+  justify-content: flex-start;
+}
+.expanded .toggle-stars:after {
+  content: '×';
+  margin-left: auto;
+  font-size: 21px;
+}
+.expanded .star-list {
+  display: block;
+  width: 100%;
+  overflow: auto;
+  scrollbar-color: #66809a transparent;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.star-list button {
+  width: 100%;
+  border-top: 1px solid #d2e1fc17;
+  gap: 9px;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 13px;
+  padding: 10px 5px;
+  min-height: 43px;
+}
+.star-list button span {
+  flex: 1;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  min-width: 0;
+}
+.star-list button small {
+  color: var(--star);
+  flex: none;
+}
+.star-list button:is(:hover, :focus-visible, [aria-current='true']) {
+  background: #ffffff12;
+  color: white;
+}
+.star-list button:focus-visible {
+  outline-offset: -2px;
+}
+.empty-stars {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  color: #ffdc9f;
+}
+.stellar-foot {
+  z-index: 2;
+  position: absolute;
+  bottom: clamp(16px, 4.1vh, 50px);
+  left: var(--left);
+  right: var(--left);
+  justify-content: space-between;
+  color: var(--blue-white);
+  gap: 12px;
+  pointer-events: none;
+}
+.stellar-foot :is(button, span) {
+  pointer-events: auto;
+}
+.stellar-foot > button {
+  font-size: 11px;
+  letter-spacing: 0.065em;
+  white-space: nowrap;
+  gap: 8px;
+}
+.stellar-foot button:hover {
+  color: var(--gold);
+}
+.constellation-key {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 2.1cqw;
+  flex: 1;
+  font-size: 12px;
+}
+.constellation-key :is(button, span) {
+  gap: 8px;
+  letter-spacing: 0.025em;
+}
+.star-list i,
+.constellation-key i {
+  display: inline-block;
+  background: var(--star);
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 100%;
+  box-shadow: 0 0 7px var(--star);
+}
+.sky-readout {
+  font-size: 12px;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.04em;
+}
+.orbit-actions {
+  gap: 9px;
+}
+.orbit-actions button {
+  min-width: 31px;
+  min-height: 35px;
+  font-size: 12px;
+  font-feature-settings: 'tnum';
+}
+.orbit-actions button:last-child {
+  border-left: 1px solid #d8e6ff3f;
+  padding-left: 16px;
+  margin-left: 5px;
+}
+@container (max-width:940px) {
+  #view.frontier .search {
+    width: 27cqw;
+  }
+  .star-menu {
+    width: 26cqw;
+  }
+  .focus-fields {
+    gap: 12px;
+  }
+  .sky-select,
+  .goal-page {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .stellar-foot > button {
+    letter-spacing: 0;
+    font-size: 10px;
+  }
+  .orbit-actions {
+    gap: 3px;
+  }
+  .frontier .tools .path span {
+    display: none;
+  }
+  .sky-overline {
+    gap: 6px;
+    letter-spacing: 0.05em;
+  }
+}
+@container (max-width:750px) {
+  #view.frontier .toolbar {
+    top: 9px;
+  }
+  #view.frontier .path,
+  #view.frontier kbd {
+    display: none;
+  }
+  .switch-orbits {
+    gap: 14px;
+  }
+  .switch-orbits button {
+    font-size: 12px;
+    letter-spacing: 0;
+    min-height: 37px;
+  }
+  #view.frontier .search {
+    width: auto;
+    flex: 1;
+    min-height: 37px;
+    gap: 4px;
+    padding: 0;
+  }
+  #view.frontier .search input {
+    font-size: 12px;
+  }
+  .sky-overline {
+    font-size: 11px;
+  }
+  .sky-overline i {
+    width: 15px;
+  }
+  .star-menu {
+    top: 67px;
+    transform: none;
+    width: auto;
+    right: var(--left);
+    max-height: 72%;
+  }
+  .star-heading h1,
+  .star-heading h1.long {
+    font-size: clamp(22px, 6.4cqw, 34px);
+    margin-top: 10px;
+    letter-spacing: 0.015em;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .sky-question {
+    display: none;
+  }
+  .star-menu .toggle-stars {
+    position: absolute;
+    right: 0;
+    top: -10px;
+    margin: 0;
+    min-height: 35px;
+    font-size: 12px;
+  }
+  .star-menu.expanded {
+    width: auto;
+    bottom: 14%;
+    top: 70px;
+    padding-top: 4px;
+  }
+  .star-menu.expanded .toggle-stars {
+    position: static;
+  }
+  .focus-fields {
+    margin-top: 5px;
+    gap: 22px;
+  }
+  .sky-select,
+  .goal-page,
+  .focus-fields select {
+    min-height: 30px;
+    font-size: 12px;
+  }
+  .galaxy .focus-fields {
+    flex-wrap: nowrap;
+  }
+  .galaxy select {
+    max-width: 48%;
+    height: 32px;
+    min-width: 0;
+    padding: 3px;
+  }
+  .sky-measure {
+    font-size: 11px;
+    margin: 6px 0;
+  }
+  .observatory {
+    inset: 164px 0 93px;
+  }
+  .survey .observatory {
+    inset: 0;
+  }
+  .frontier-body:after {
+    background: linear-gradient(#030915e0, transparent 46%, transparent 68%, #030915d4);
+  }
+  .stellar-foot {
+    bottom: 8px;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .constellation-key,
+  .sky-readout {
+    order: -1;
+    flex: 0 0 100%;
+    justify-content: center;
+    font-size: 11px;
+    gap: 4px 14px;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .constellation-key :is(span, button) {
+    gap: 5px;
+    letter-spacing: 0;
+  }
+  .constellation-key i {
+    width: 5px;
+    height: 5px;
+  }
+  .orbit-actions button:last-child {
+    padding-left: 7px;
+    margin-left: 0;
+  }
+  .frontier .search input::placeholder {
+    color: transparent !important;
+  }
+  .frontier .search:has(input:placeholder-shown)::before {
+    content: '搜索';
+    position: absolute;
+    left: 24px;
+    font-size: 12px;
+    pointer-events: none;
+  }
+}
+@container (max-width:365px) {
+  .switch-orbits {
+    gap: 9px;
+  }
+  .stellar-foot > button {
+    gap: 3px;
+    font-size: 9px;
+  }
+  .orbit-actions {
+    gap: 0;
+  }
+}
+@media (max-height: 650px) {
+  .star-heading h1,
+  .star-heading h1.long {
+    margin: 6px 0;
+    font-size: clamp(21px, 3.2cqw, 31px);
+  }
+  .sky-question {
+    display: none;
+  }
+  .focus-fields {
+    margin-top: 8px;
+  }
+  .star-menu .toggle-stars {
+    margin-top: 0;
+  }
+  .stellar-foot {
+    bottom: 6px;
+  }
+  .observatory:not(.survey *) {
+    bottom: 73px;
+  }
+}
+@media (max-height: 470px) and (orientation: landscape) {
+  .frontier-body .star-menu {
+    left: 14px;
+    top: 59px;
+    bottom: 42px;
+    right: auto;
+    width: 30%;
+    max-height: none;
+    transform: none;
+  }
+  .frontier-body .star-menu.expanded {
+    width: 55%;
+    z-index: 6;
+  }
+  .star-heading h1 {
+    font-size: 19px;
+  }
+  .star-heading .focus-fields {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .star-menu .toggle-stars {
+    position: static;
+  }
+  .frontier-body:not(.survey) .observatory {
+    inset: 42px 0 42px 30%;
+  }
+  .stellar-foot .constellation-key,
+  .stellar-foot .sky-readout {
+    display: none;
+  }
+}
+
+.nearby .firmament {
+  opacity: 0.12;
+  filter: blur(2px);
+}
+.nearby:before {
+  background: radial-gradient(ellipse at 64% 46%, #0c1e38, #020615 69%);
+}
+.frontier-body.survey.nearby .observatory {
+  inset: 8% 0 9% 26%;
+}
+.sky-radius {
+  display: flex;
+  gap: clamp(8px, 1.3cqw, 24px);
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.sky-radius button {
+  color: var(--blue-white);
+  font-size: 12px;
+  min-height: 32px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sky-radius button[aria-pressed='true'],
+.sky-radius button:hover {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+@container (max-width:750px) {
+  .frontier-body.survey.nearby .observatory {
+    inset: 222px 0 78px;
+  }
+  .sky-radius {
+    margin-top: 3px;
+    gap: 21px;
+  }
+  .star-heading h1 span {
+    display: inline;
+  }
+}
+@media (max-height: 470px) and (orientation: landscape) {
+  .frontier-body.survey.nearby .observatory {
+    inset: 42px 0 42px 30%;
+  }
+  .sky-radius {
+    gap: 6px;
+  }
+}
+
+.sky-measure {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
+}
+.sky-measure span {
+  white-space: nowrap;
+}
+.galaxy .firmament {
+  opacity: 0.46;
 }

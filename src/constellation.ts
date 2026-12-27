@@ -1,3 +1,4 @@
+import { tau } from './celestial'
 import type { Domain, Idea } from './model'
 import { domains } from './model'
 import { primary } from './corpus'
@@ -6,7 +7,7 @@ import { collectionOf, collections, linkedResources, resources } from './resourc
 import { assessment, progressOf } from './progress'
 
 export const firstGoal = 'ht-all-renewable-energy-supply'
-export const keys = ['all', ...Object.keys(collections)]
+export const keys = ['all', 'sky', 'nearby', ...Object.keys(collections)]
 export const types = { goal: '探索目标', requires: '前置技术', ...collections }
 export type Role = keyof typeof types
 export const colors: Record<Role, string> = {
@@ -40,7 +41,7 @@ export function at(t: Orbit, a: number): Point {
   }
 }
 export function projection(c: Camera, w: number, h: number) {
-  const scale = Math.min(w * 0.401, h * 0.477) * c.zoom
+  const scale = Math.min(w * 0.394, h * 0.425) * c.zoom
   const sy = Math.sin(c.yaw),
     cy = Math.cos(c.yaw),
     sp = Math.sin(c.pitch),
@@ -81,10 +82,11 @@ export function goalOptions(nodes: Map<string, Idea>) {
   return goals
 }
 export function constellation(nodes: Map<string, Idea>, focus: string, domain: Domain | null): Scene {
-  const cloud = keys.includes(focus)
+  const cloud = keys.includes(focus) && focus !== 'sky' && focus !== 'nearby'
   const stars: Star[] = [],
     tracks: Orbit[] = [],
     edges: Scene['edges'] = []
+  if (focus === 'sky' || focus === 'nearby') return { stars, tracks, edges, cloud }
   if (cloud) {
     const byField = domains
       .map((d) =>
@@ -96,32 +98,29 @@ export function constellation(nodes: Map<string, Idea>, focus: string, domain: D
         ),
       )
       .filter((g) => g.length)
-    // Give the largest field the central volume. The other fields share
-    // the outer ring in proportion to the radii of their point clouds.
+    // Each domain fans out along a spiral. These are research records,
+    // deliberately independent from the equatorial coordinates of the sky.
     byField.sort((a, b) => b.length - a.length)
-    const weights = byField.map((group, i) => (i ? 1.8 + Math.cbrt(group.length) : 0))
-    const sum = weights.reduce((a, b) => a + b, 0) || 1
-    let angle = -Math.PI * 0.54
+    const tilt = 0.66
+    const disk = { tilt, twist: -0.33, radius: 1 }
     byField.forEach((group, i) => {
-      const arc = (2 * Math.PI * weights[i]) / sum
-      const a = angle + arc / 2
-      angle += arc
-      const radius = i === 0 ? 0 : 0.708
-      const spread = byField.length === 1 ? 0.92 : i === 0 ? 0.39 : Math.min(0.279, arc * 0.29)
+      const arms = byField.length === 1 ? 4 : byField.length
       group.forEach(({ id }, j) => {
         const n = nodes.get(id)!
-        const t = (j + 0.5) / group.length,
-          phi = Math.acos(1 - 2 * t),
-          theta = j * 2.39996323
-        const r = spread * Math.cbrt(0.13 + 0.87 * ((j * 0.754877666) % 1))
+        const unit = (j + 0.8) / group.length
+        const radius = 0.09 + Math.pow(unit, 0.64) * 1.01
+        const angle = tau * ((byField.length === 1 ? j % 4 : i) / arms) + unit * 2.37
+        const delta = Math.sin(j * 418.237 + i * 17) * 0.26
+        const spread = 0.052 + 0.12 * Math.pow(1 - unit, 1.8)
+        const pos = at({ ...disk, radius: radius + spread * Math.sin(j * 93.1) }, angle + delta)
         stars.push({
           n,
           role: collectionOf(id)!,
           color: light[n.domain],
-          size: group.length > 45 ? 2.5 : 4.4,
-          x: Math.cos(a) * radius + r * Math.sin(phi) * Math.cos(theta),
-          y: Math.sin(a) * radius + r * Math.cos(phi),
-          z: Math.sin(2 * a) * radius * 0.37 + r * Math.sin(phi) * Math.sin(theta),
+          size: group.length > 45 ? 1.5 + 1.9 * ((j * 0.37878) % 1) ** 7 : 4.4,
+          x: pos.x,
+          y: pos.y + spread * Math.cos(j * 220.021),
+          z: pos.z + spread * Math.sin(j * 115.33),
         })
       })
     })
@@ -155,8 +154,8 @@ export function constellation(nodes: Map<string, Idea>, focus: string, domain: D
       })
     }
   }
-  ring(prereqs, { radius: satellites.size ? 0.48 : 0.76, tilt: 0.73, twist: -0.36 }, 0.93)
-  ring(satellites, { radius: 0.98, tilt: 0.83, twist: -0.28 }, -0.2)
+  ring(prereqs, { radius: satellites.size ? 0.78 : 0.9, tilt: 0.72, twist: -0.37 }, 0.93)
+  ring(satellites, { radius: 1.1, tilt: 0.71, twist: -0.37 }, -0.2)
   return { cloud, stars, tracks, edges }
 }
 export function shortTitle(star: Star) {

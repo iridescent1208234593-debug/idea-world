@@ -25,6 +25,12 @@
 - 37 项[世界发展指标](sources/metrics.md)源自 The World Bank, World Development Indicators。署名包含指标记录中的提供机构。使用时保留 CC BY 4.0 声明，遵守[世界银行数据集条款](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets)及第三方例外。
 - [软件清单](sources/software.md)和[精选数据库](sources/catalogs.md)链接到各自来源，未随应用打包这些项目的源码、二进制或数据库内容。第三方名称与标识的权利由权利人保留。
 
+## 天文数据和行星地图
+
+- [银河全天图](sources/sky.md)来自 NASA Goddard Scientific Visualization Studio 的 Deep Star Maps 2020，Ernie Wright 制作。保留公开原图、坐标版本和转码方法的记录。
+- [亮星数据](sources/stars.md)源自 Astronomy Nexus HYG 4.1。[筛选、换算和标注后的星表](../content/sky/stars.json)单独按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分发，分享改编星表时请保留署名并按相同或兼容许可共享。
+- [行星地图](sources/planets.md)分别使用 NASA Earth Observatory 的日间地球与夜光图、Solar System Scope 的火星图。后者适用 CC BY 4.0。截图中的第三方素材继续适用各自条款。
+
 ## 既有授权
 
 此前按 AGPL-3.0-only 提供的代码以及按 CC BY 4.0 提供的图谱文字、文档和图像，已取得的许可继续按各自条款执行。历史许可范围可查阅[当时的授权说明](https://github.com/iridescent1208234593-debug/idea-world/blob/f4f1b911d02d8ab5ea4fcf0694e366b6459d4ef6/docs/licensing.md)。其他贡献者和第三方保留对各自作品的权利。

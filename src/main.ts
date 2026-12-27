@@ -34,9 +34,10 @@ import reserved from '../LICENSE.md?raw'
 import techLicense from '../docs/licenses/TechTree-MIT.txt?raw'
 import thirdParty from '../THIRD-PARTY.txt?raw'
 import './spirit.css'
-import { frontier } from './frontier'
+import { frontier, skyCredits } from './frontier'
 import { firstGoal, keys, emptyCamera } from './constellation'
 import { attachOrbit } from './orbit'
+import { bright, findStars, type CatalogStar } from './firmament'
 import { linkedResources } from './resources'
 import './frontier.css'
 const logo = 'data:image/svg+xml,' + encodeURIComponent(mark)
@@ -53,6 +54,7 @@ let page: Page = 'home',
 let map: ReturnType<typeof attachMap> | undefined
 let focus = firstGoal,
   lastGoal = firstGoal
+let targetStar: CatalogStar | undefined
 const camera = emptyCamera()
 let webRoute = false
 let from = ''
@@ -86,11 +88,11 @@ const picker = document.querySelector<HTMLInputElement>('#file')!
 
 function toolbar() {
   return `<div class="toolbar">
-  <div class="search">${icon('Search', 19)}<input id="search" aria-label="搜索图谱" placeholder="${page === 'tree' || page === 'timeline' ? '搜索发明与学科' : '搜索点子、学科、发明或项目'}" autocomplete="off"><kbd>/</kbd>
+  <div class="search">${icon('Search', 19)}<input id="search" aria-label="搜索图谱" placeholder="${page === 'tree' || page === 'timeline' ? '搜索发明与学科' : page === 'frontier' ? '搜索星名、编号或点子' : '搜索点子、学科、发明或项目'}" autocomplete="off"><kbd>/</kbd>
     <div class="matches" hidden></div>
   </div>
   <div class="tools">
-  ${page === 'frontier' ? `<div class="switch-orbits"><button data-aim="${esc(lastGoal)}" aria-pressed="${!keys.includes(focus)}">探索目标</button><button data-aim="all" aria-pressed="${keys.includes(focus)}">全部资源</button></div>` : ''}
+  ${page === 'frontier' ? `<div class="switch-orbits"><button data-aim="${esc(lastGoal)}" aria-pressed="${!keys.includes(focus)}">探索目标</button><button data-aim="all" aria-pressed="${focus !== 'sky' && focus !== 'nearby' && keys.includes(focus)}">全部资源</button><button data-aim="sky" aria-pressed="${focus === 'sky' || focus === 'nearby'}">真实星空</button></div>` : ''}
   ${page === 'map' ? `<button class="path ghost" data-page="frontier" aria-label="未来星图">${icon('Orbit', 18)}<span>未来星图</span></button>` : ''}
    ${
      page === 'timeline' || page === 'tree'
@@ -113,11 +115,13 @@ function filters() {
  <select id="mobile-filter" aria-label="领域">${options({ '': '全部领域', ...domainLabels }, domain || '')}</select>`
 }
 
-function rememberView() {
+function rememberView(replace = false) {
   const state = new URLSearchParams()
   if (page !== 'home') state.set('view', page)
   if (active) state.set('idea', active)
   if (page === 'frontier') state.set('focus', focus)
+  if (page === 'frontier' && (focus === 'nearby' || focus === 'sky') && targetStar)
+    state.set('star', targetStar.designation)
   if (domain) state.set('domain', domain)
   if (page === 'tree' && webRoute) state.set('trail', 'web')
   if (page === 'tree' && active && from) state.set('from', from)
@@ -126,7 +130,8 @@ function rememberView() {
   if (page === 'sources' && sourceFilter !== 'implementation') state.set('sources', sourceFilter)
   storeBrowse(state, page)
   const hash = state.size ? '#' + state.toString() : ''
-  if (location.hash !== hash) history.pushState(null, '', location.href.split('#')[0] + hash)
+  if (location.hash !== hash)
+    history[replace ? 'replaceState' : 'pushState'](null, '', location.href.split('#')[0] + hash)
 }
 function restore() {
   const state = new URLSearchParams(location.hash.slice(1))
@@ -149,6 +154,11 @@ function restore() {
         (linkedResources.has(key) || index.links(key).some((e) => e.type === 'depends_on' && e.from === key)))
         ? key
         : firstGoal
+    const designation = state.get('star')
+    targetStar =
+      designation && (focus === 'sky' || focus === 'nearby')
+        ? bright.find((s) => s.designation === designation && (focus !== 'nearby' || s.pc))
+        : undefined
     if (!keys.includes(focus)) lastGoal = focus
     Object.assign(camera, emptyCamera())
   }
@@ -253,8 +263,14 @@ function render(track = true, top = false) {
  <button class="about" data-do="about">${icon('CircleHelp', 16)} <span>关于点子世界</span></button>
  </div>${n ? detail(n, tab, page, tree?.context) : ''}`
   if (space) {
-    view.querySelector('.star-list')!.scrollTop = oldStars ?? 0
-    map = attachOrbit(view, space.scene, camera, active, openIdea)
+    const stars = view.querySelector('.star-list')
+    if (stars) stars.scrollTop = oldStars ?? 0
+    map = attachOrbit(view, space.scene, camera, active, openIdea, targetStar, (star) => {
+      if (star !== targetStar) {
+        targetStar = star
+        rememberView(true)
+      }
+    })
   }
   if (tree) map = attachTree(view, tree, openIdea)
   if (page === 'progress') attachFlows(view, selectFlow)
@@ -294,8 +310,18 @@ function showResults(value: string) {
     : ['solar-mismatch', 'pollinator-count', 'dialogue', 'search', 'offline-classroom'].map((k) =>
         index.byId.get(k)!,
       )
+  const stars = page === 'frontier' ? findStars(value) : []
+  const suggestions = stars
+    .map(
+      (star) =>
+        `<button class="result" data-star="${star.id}">${icon('Orbit', 16)} <strong>${esc(star.name || star.designation)}</strong><small>${star.name ? star.designation : '真实星空'}</small></button>`,
+    )
+    .join('')
   box.innerHTML =
-    `<small>${value.trim() ? found.length + ' 个相关点子' : '推荐探索'}</small>` +
+    (suggestions ? '<small>真实星空</small>' + suggestions : '') +
+    (stars.length && !found.length
+      ? ''
+      : `<small>${value.trim() ? found.length + ' 个相关点子' : '推荐探索'}</small>`) +
     found
       .slice(0, 60)
       .map((n) => row(n))
@@ -309,7 +335,7 @@ function showResults(value: string) {
         icon('ArrowRight', 15) +
         '</button>'
       : '') +
-    (found.length ? '' : '<p>没有匹配项。试试其他关键词，或新建点子。</p>')
+    (found.length || stars.length ? '' : '<p>没有匹配项。试试其他关键词，或新建点子。</p>')
   box.scrollTop = 0
 }
 function hideSearch() {
@@ -336,7 +362,8 @@ function openIdea(id: string, nextTab = 'idea', via = '') {
   }
   render()
 }
-function explore(key: string) {
+function explore(key: string, star = targetStar) {
+  targetStar = key === 'sky' || (key === 'nearby' && star?.pc) ? star : undefined
   modal.close()
   page = 'frontier'
   focus = key
@@ -390,6 +417,9 @@ function record(draft: Draft) {
 }
 function run(action: string) {
   switch (action) {
+    case 'sky-source':
+      dialog(heading('星图来源与署名') + skyCredits())
+      break
     case 'stars': {
       const drawer = view.querySelector('.star-menu')!
       const shown = drawer.classList.toggle('expanded')
@@ -501,7 +531,10 @@ document.addEventListener('click', (e) => {
   if (!b) return
   const d = b.dataset
   try {
-    if (d.aim || d.page === 'frontier') explore(d.aim || lastGoal)
+    if (d.star !== undefined) {
+      const star = bright[Number(d.star)]
+      if (star) explore(focus === 'nearby' && star.pc ? 'nearby' : 'sky', star)
+    } else if (d.aim || d.page === 'frontier') explore(d.aim || lastGoal)
     else if (d.page) {
       page = d.page as Page
       sourceFilter = 'implementation'
@@ -728,6 +761,8 @@ document.addEventListener('keydown', (e) => {
     if (document.querySelector('.matches:not([hidden])')) {
       hideSearch()
       ;(document.activeElement as HTMLElement)?.blur()
+    } else if (page === 'frontier' && view.querySelector('.star-menu.expanded')) {
+      run('stars')
     } else if (active) {
       active = ''
       render()

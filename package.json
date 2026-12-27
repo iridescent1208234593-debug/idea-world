@@ -15,7 +15,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "cytoscape": "3.35.1",
     "lucide": "1.96.0",
     "minisearch": "7.3.0",
     "simple-statistics": "8.0.1",

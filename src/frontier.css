@@ -1,0 +1,462 @@
+#view.frontier {
+  background: radial-gradient(ellipse at 66% 44%, #153f33 0%, #0a2a23 41%, #061e19 78%);
+  color: var(--iw-cream);
+}
+.frontier .workspace {
+  container-type: inline-size;
+}
+#view.frontier :is(.search, .path) {
+  background: #12362df0;
+  border: 1px solid #b0ead538;
+  color: #d9eee4;
+  box-shadow: none;
+}
+#view.frontier .search input {
+  color: var(--iw-cream);
+}
+#view.frontier .search input::placeholder {
+  color: #afc9bf;
+}
+#view.frontier .about {
+  color: #c2d5c9;
+}
+.frontier .workspace :focus-visible {
+  outline-color: var(--iw-gold);
+}
+.switch-orbits {
+  display: flex;
+  align-items: stretch;
+  background: #07211c;
+  border: 1px solid #ffe9b740;
+  border-radius: 9px;
+  padding: 3px;
+}
+.switch-orbits button {
+  padding: 8px 15px;
+  border-radius: 6px;
+  color: #bdd8ce;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.switch-orbits [aria-pressed='true'] {
+  color: #142d23;
+  background: var(--iw-gold);
+  font-weight: 600;
+}
+.frontier-body {
+  position: absolute;
+  inset: 94px var(--left) 78px;
+  display: flex;
+  gap: 2.5cqw;
+}
+.star-menu {
+  width: clamp(245px, 24cqw, 335px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+  z-index: 3;
+}
+.star-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 4px 0 18px;
+}
+.star-heading h1 {
+  font: 600 clamp(26px, 2.55cqw, 38px)/1.2 var(--iw-serif);
+  letter-spacing: 0.06em;
+  color: var(--iw-cream);
+}
+.star-heading small {
+  color: var(--iw-gold);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.focus-fields {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.focus-fields select {
+  color: var(--iw-cream);
+  background: #10372c;
+  border: 1px solid #d4eec435;
+  min-height: 42px;
+  border-radius: 6px;
+  padding: 7px 9px;
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.focus-fields #focus-domain {
+  flex: 0 1 38%;
+}
+.star-menu p {
+  margin: 13px 0;
+  color: #b2cfc2;
+  font-size: 12px;
+}
+.star-list {
+  overflow: auto;
+  scrollbar-color: #638379 transparent;
+  scrollbar-width: thin;
+  border-top: 1px solid #cfecdc30;
+  overscroll-behavior: contain;
+}
+.star-list button {
+  width: 100%;
+  border-bottom: 1px solid #bedfc618;
+  gap: 10px;
+  justify-content: flex-start;
+  min-height: 46px;
+  padding: 10px 6px;
+  text-align: left;
+  font-size: 14px;
+  color: #f5f4df;
+}
+.star-list button span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.star-list button small {
+  font-size: 11px;
+  color: var(--star, #fff);
+}
+.star-list button:is(:hover, :focus-visible, [aria-current='true']) {
+  background: #ffffff12;
+  color: white;
+}
+.star-list button:focus-visible {
+  outline-offset: -2px;
+}
+.star-list i,
+.constellation-key i {
+  display: inline-block;
+  background: var(--star);
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--star) 50%, transparent);
+}
+.toggle-stars {
+  display: none;
+}
+.cosmos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.observatory {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.observatory canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.observatory canvas:active {
+  cursor: grabbing;
+}
+.empty-stars {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  color: var(--iw-gold);
+}
+.constellation-key {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px 24px;
+  align-items: center;
+  color: #cfdfd5;
+  font-size: 12px;
+  margin: 12px 0 0;
+}
+.constellation-key :is(button, span) {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.constellation-key button:hover {
+  color: var(--iw-gold);
+}
+.orbit-actions {
+  position: absolute;
+  bottom: -55px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  color: #f7edd5;
+}
+.orbit-actions span {
+  font-size: 12px;
+  margin-right: 24px;
+  color: #aac9bc;
+}
+.orbit-actions button {
+  min-height: 36px;
+  min-width: 38px;
+  background: #163a30;
+  font-size: 12px;
+}
+.orbit-actions button:first-of-type {
+  border-radius: 7px 0 0 7px;
+}
+.orbit-actions button:last-of-type {
+  border-radius: 0 7px 7px 0;
+}
+.orbit-actions button:hover {
+  color: #ffe194;
+  background: #265545;
+}
+.open-frontier {
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  margin: 12px 0 4px;
+  padding: 8px 0;
+  color: #21664f;
+  text-align: left;
+}
+.resource-source,
+.observations,
+.resource-links {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.resource-source small,
+.resource-links small,
+.observations small {
+  color: #536c63;
+  display: block;
+  line-height: 1.65;
+}
+.resource-source a {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  margin: 8px 12px 8px 0;
+  color: #136048;
+}
+.resource-links button {
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  width: 100%;
+  padding: 7px 0;
+  color: #0b6048;
+}
+.resource-links button small {
+  flex: none;
+}
+.resource-links button:hover,
+.resource-source a:hover {
+  text-decoration: underline;
+}
+.observations {
+  color: #1d6a52;
+  font-variant-numeric: tabular-nums;
+}
+.observations b {
+  font-size: 24px;
+}
+.observations svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.observations .extent {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.observations details {
+  margin-top: 6px;
+  font-size: 13px;
+}
+.observations summary {
+  cursor: pointer;
+}
+.observations table {
+  width: 100%;
+  text-align: right;
+  font-size: 13px;
+}
+.observations th:first-child,
+.observations td:first-child {
+  text-align: left;
+}
+@container (max-width:800px) {
+  .frontier-body {
+    flex-direction: column;
+    gap: 6px;
+    top: 82px;
+    bottom: 65px;
+  }
+  .star-menu {
+    width: 100%;
+    padding-right: 0;
+  }
+  .star-heading {
+    margin: 0 0 9px;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+  .star-heading h1 {
+    font-size: 23px;
+  }
+  .toggle-stars {
+    display: flex;
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 13px;
+    color: var(--iw-gold);
+  }
+  .star-menu p {
+    margin: 6px 0 0;
+    font-size: 11px;
+  }
+  .star-list {
+    display: none;
+  }
+  .expanded .star-list {
+    display: block;
+    position: absolute;
+    top: 100%;
+    background: #08271ffa;
+    width: 100%;
+    max-height: clamp(115px, calc(100dvh - 335px), 560px);
+    padding: 0 6px;
+    box-shadow: 0 15px 36px #04140dbb;
+  }
+  .orbit-actions {
+    bottom: -47px;
+  }
+  .orbit-actions span {
+    display: none;
+  }
+  .cosmos .constellation-key {
+    font-size: 11px;
+    gap: 4px 14px;
+  }
+  .frontier .tools .path {
+    display: none;
+  }
+  .frontier .search {
+    width: auto;
+    flex: 1;
+  }
+  .switch-orbits button {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+  .focus-fields select {
+    min-height: 36px;
+    font-size: 13px;
+  }
+}
+@container (max-width:490px) {
+  .frontier-body {
+    top: 68px;
+  }
+  .frontier .toolbar {
+    top: 12px;
+  }
+  .star-heading small {
+    font-size: 11px;
+  }
+  .frontier .search kbd,
+  .frontier .about span {
+    display: none;
+  }
+  .cosmos .constellation-key {
+    gap: 3px 11px;
+  }
+  .frontier .search input::placeholder {
+    color: transparent !important;
+  }
+  .frontier .search:has(input:placeholder-shown)::before {
+    content: '搜索';
+    position: absolute;
+    left: 35px;
+    color: #bed7cf;
+    font-size: 12px;
+    pointer-events: none;
+  }
+}
+@media (max-height: 620px) {
+  .frontier-body {
+    top: 65px;
+    bottom: 53px;
+  }
+  .star-menu p,
+  .orbit-actions span,
+  .frontier .about {
+    display: none;
+  }
+  .frontier .toolbar {
+    top: 10px;
+  }
+  .orbit-actions {
+    bottom: -46px;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .frontier-body {
+    flex-direction: row;
+  }
+  .star-menu {
+    width: 30%;
+    min-width: 180px;
+  }
+  .star-heading small,
+  .cosmos .constellation-key {
+    display: none;
+  }
+  .star-menu .star-list {
+    display: block;
+    position: static;
+    max-height: none;
+  }
+  .toggle-stars {
+    display: none;
+  }
+  .focus-fields {
+    flex-wrap: wrap;
+  }
+  .focus-fields select {
+    padding: 3px 4px;
+  }
+}
+
+@media (max-aspect-ratio: 1.05) {
+  .cover-notes:has([data-page='frontier']) {
+    display: flex;
+    top: 10px;
+    bottom: auto;
+  }
+  .cover-notes button:not([data-page='frontier']) {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 1.05) and (max-height: 670px) {
+  .cover-notes:has([data-page='frontier']) {
+    top: 0;
+  }
+}

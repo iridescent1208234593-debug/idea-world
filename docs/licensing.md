@@ -21,6 +21,10 @@
 - [TechTree 数据集](sources/techtree.md)提供方为 TechTree contributors，随应用附带[完整 MIT 许可](licenses/TechTree-MIT.txt)。
 - [OpenAlex](sources/openalex.md)、[Knowledge Ecosystems](sources/knowledge.md) 和 [Wikidata 结构数据](sources/inventions.md)适用 [CC0](https://creativecommons.org/publicdomain/zero/1.0/)。[历届授奖记录](sources/awards.md)按来源归档的 CC0 和 API 条款处理。
 
+- [re3data 目录](sources/re3data.md)仅取 CC0 授权的元数据。各仓储收录的数据集分别核对访问方式、署名和再分发许可。
+- 37 项[世界发展指标](sources/metrics.md)源自 The World Bank, World Development Indicators。署名包含指标记录中的提供机构。使用时保留 CC BY 4.0 声明，遵守[世界银行数据集条款](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets)及第三方例外。
+- [软件清单](sources/software.md)和[精选数据库](sources/catalogs.md)链接到各自来源，未随应用打包这些项目的源码、二进制或数据库内容。第三方名称与标识的权利由权利人保留。
+
 ## 既有授权
 
 此前按 AGPL-3.0-only 提供的代码以及按 CC BY 4.0 提供的图谱文字、文档和图像，已取得的许可继续按各自条款执行。历史许可范围可查阅[当时的授权说明](https://github.com/iridescent1208234593-debug/idea-world/blob/f4f1b911d02d8ab5ea4fcf0694e366b6459d4ef6/docs/licensing.md)。其他贡献者和第三方保留对各自作品的权利。
@@ -33,7 +37,6 @@
 
 | 随应用打包的依赖 | 用途 | 许可 |
 | --- | --- | --- |
-| [Cytoscape.js](https://github.com/cytoscape/cytoscape.js) | 图索引和寻路 | MIT |
 | [MiniSearch](https://github.com/lucaong/minisearch) | 本地检索 | MIT |
 | [Zod](https://github.com/colinhacks/zod) | 输入与文件校验 | MIT |
 | [simple-statistics](https://github.com/simple-statistics/simple-statistics) | 计算光伏实验统计量 | ISC |

@@ -1,0 +1,738 @@
+[
+  {
+    "code": "EG.ELC.ACCS.ZS",
+    "domain": "energy",
+    "provider": "World Bank · SDG 7.1.1",
+    "title": "电力可及率",
+    "unit": "%",
+    "summary": "能使用电力的人口占比。能接电的人也可能频繁遭遇停电。",
+    "question": "从有电可用到全天稳定供电，差距有多大？",
+    "test": "比较相同年份的城乡电力可及率，再为一个社区记录每月断电时长。",
+    "links": [
+      {
+        "id": "clean-energy",
+        "reason": "检验能源普及方案能否覆盖尚未接入的家庭。"
+      },
+      {
+        "id": "ht-all-renewable-energy-supply",
+        "reason": "评估能源转型时同时追踪能否扩大供电覆盖。"
+      }
+    ]
+  },
+  {
+    "code": "EG.ELC.ACCS.RU.ZS",
+    "domain": "energy",
+    "provider": "World Bank · SDG 7.1.1",
+    "title": "农村电力可及率",
+    "unit": "%",
+    "summary": "有电可用的农村居民占农村人口的比例。",
+    "question": "哪些村落适合先建独立供电系统？",
+    "test": "对照城乡差距，再按离电网的距离和当地用电需求比较接网与微电网的成本。",
+    "links": [
+      {
+        "id": "community-battery",
+        "reason": "评估偏远社区的储能需求，也需了解当地发电条件。"
+      },
+      {
+        "id": "offline-classroom",
+        "reason": "规划缺电教室的备用电源与无电时段课程。"
+      }
+    ]
+  },
+  {
+    "code": "EG.ELC.ACCS.UR.ZS",
+    "domain": "energy",
+    "provider": "World Bank · SDG 7.1.1",
+    "title": "城镇电力可及率",
+    "unit": "%",
+    "summary": "城镇人口中有电可用的比例。城乡界定随各国统计标准而异。",
+    "question": "城镇接电率很高的地方还有哪些用电障碍？",
+    "test": "挑选两个覆盖率接近的地区，比较停电时长与电费负担。",
+    "links": [
+      {
+        "id": "rooftop-solar",
+        "reason": "估算城市屋顶供电的受益范围时需要了解接入条件。"
+      }
+    ]
+  },
+  {
+    "code": "EG.FEC.RNEW.ZS",
+    "domain": "energy",
+    "provider": "International Energy Agency (IEA)",
+    "title": "可再生能源占终端能耗比重",
+    "unit": "%",
+    "summary": "终端使用的各种能源中可再生能源所占比重，涵盖用电以外的能源用途。",
+    "question": "发电先转向可再生能源时，终端用能跟得上吗？",
+    "test": "选取与可再生能源发电占比都有数值的年份，比较两者变化，再查交通和供热用能。",
+    "links": [
+      {
+        "id": "ht-all-renewable-energy-supply",
+        "reason": "追踪交通、供热与用电共同构成的能源转型进度。"
+      },
+      {
+        "id": "ht-green-hydrogen-economy",
+        "reason": "评估绿氢可能替代哪些尚难电气化的终端用能。"
+      }
+    ]
+  },
+  {
+    "code": "EG.ELC.RNEW.ZS",
+    "domain": "energy",
+    "provider": "International Energy Agency (IEA)",
+    "title": "可再生能源发电占比",
+    "unit": "%",
+    "summary": "各类可再生能源的发电量占总发电量的比例。年均数会掩盖分时供需缺口。",
+    "question": "可再生能源发电占比上升后，哪些时段最缺电？",
+    "test": "在发电占比上升的地区调取逐时发电和负荷曲线，统计连续供电缺口的时长。",
+    "links": [
+      {
+        "id": "ht-all-renewable-energy-supply",
+        "reason": "跟踪电力供给结构中可再生能源的份额。"
+      },
+      {
+        "id": "ht-stable-100-renewable-grid",
+        "reason": "设计电网稳定性试验时可以先按可再生能源渗透程度选样。"
+      },
+      {
+        "id": "solar-mismatch",
+        "reason": "比较年度电源结构与逐时光伏错配的不同时间尺度。"
+      }
+    ]
+  },
+  {
+    "code": "EG.ELC.LOSS.ZS",
+    "domain": "physics",
+    "provider": "International Energy Agency (IEA)",
+    "title": "输配电损失占比",
+    "unit": "%",
+    "summary": "输电与配电损失占电力产出的比例，含窃电等非技术损失。",
+    "question": "改良导线最多能挽回多少损失？",
+    "test": "把线路电阻和负荷曲线估算的热损耗同计量差额分开，比较可改进部分。",
+    "links": [
+      {
+        "id": "ht-lossless-power-grids",
+        "reason": "约束以新导线降低输电损失的收益上限。"
+      }
+    ]
+  },
+  {
+    "code": "EG.USE.ELEC.KH.PC",
+    "domain": "energy",
+    "provider": "International Energy Agency (IEA)",
+    "title": "人均年用电量",
+    "unit": "千瓦时/人",
+    "summary": "按人口折算的年度电力消耗。它同时包含工业和居民等部门的需求。",
+    "question": "人均用电上升时，最大负荷也会同比上升吗？",
+    "test": "按年份配对地区的年度人均用电与负荷峰值，另查工业占比和人口变化。",
+    "links": [
+      {
+        "id": "demand-shift",
+        "reason": "区分降低年度总用电和改变用电时段的不同目标。"
+      },
+      {
+        "id": "ht-the-computing-energy-wall",
+        "reason": "评估算力用电的相对规模还要补充数据中心单独计量。"
+      }
+    ]
+  },
+  {
+    "code": "EN.GHG.ALL.MT.CE.AR5",
+    "domain": "space",
+    "provider": "European Commission JRC & IEA · EDGAR",
+    "title": "温室气体年排放量",
+    "unit": "百万吨 CO₂ 当量",
+    "summary": "按 AR5 折算能源、工业、农业和废弃物等排放，不含土地利用、土地利用变化和林业。",
+    "question": "若年排放下降，大气浓度会马上下降吗？",
+    "test": "将相同年份的年度排放与浓度增量并列，再核对陆地、海洋吸收以及未计入的土地过程。",
+    "links": [
+      {
+        "id": "ht-stable-climate-falling-co2",
+        "reason": "考察年度排放与大气中累积存量的关系。"
+      },
+      {
+        "id": "ht-carbon-removal-at-billion-tonne-scale",
+        "reason": "对照年度排放规模评估移除方案，并区分各种温室气体。"
+      }
+    ]
+  },
+  {
+    "code": "AG.LND.FRST.ZS",
+    "domain": "ecology",
+    "provider": "FAO",
+    "title": "森林面积占陆地比重",
+    "unit": "%",
+    "summary": "统计自然林与人工林占陆地的比重，不将果树种植园计作森林。",
+    "question": "森林占比回升能否让分散的栖息地重新连通？",
+    "test": "用同期卫星图量取林地连片面积和廊道断点，再与森林总面积变化对照。",
+    "links": [
+      {
+        "id": "ht-recovering-biodiversity",
+        "reason": "跟踪生境规模，还要核对物种与群落变化。"
+      },
+      {
+        "id": "migration-corridor",
+        "reason": "评估林地面积之外的空间连通性。"
+      },
+      {
+        "id": "earth-observation",
+        "reason": "用遥感变化图核查地面统计口径。"
+      }
+    ]
+  },
+  {
+    "code": "AG.LND.AGRI.ZS",
+    "domain": "ecology",
+    "provider": "FAO",
+    "title": "农业用地占陆地比重",
+    "unit": "%",
+    "summary": "耕地、多年生作物用地与永久草场合计占陆地面积的比例。",
+    "question": "发展地面光伏时怎样减少与农业争地？",
+    "test": "将光伏候选地与三类农业用地图层叠加，比较排除高产农田前后的可用面积。",
+    "links": [
+      {
+        "id": "solar-land",
+        "reason": "核对能源建设与农业用地的空间竞争。"
+      },
+      {
+        "id": "agrivoltaics",
+        "reason": "估算共用设施潜在面积时还要逐地判断适宜性。"
+      }
+    ]
+  },
+  {
+    "code": "AG.YLD.CREL.KG",
+    "domain": "life",
+    "provider": "FAO",
+    "title": "谷物单产",
+    "unit": "千克/公顷",
+    "summary": "收获干粮的谷物产量除以收获面积，覆盖稻米、小麦、玉米等作物。",
+    "question": "精细管理能否在不增加灌溉量的情况下稳定单产？",
+    "test": "比较相同作物、土壤和季节下的灌溉记录与单产，并报告极端天气年份。",
+    "links": [
+      {
+        "id": "ht-precision-agriculture",
+        "reason": "以单位收获面积产量衡量精细管理表现。"
+      },
+      {
+        "id": "ht-secure-global-food-supply",
+        "reason": "产量变化是粮食供应评估中的一个环节。"
+      },
+      {
+        "id": "agrivoltaics",
+        "reason": "对照遮光区与露天区的保产效果。"
+      }
+    ]
+  },
+  {
+    "code": "AG.LND.CROP.ZS",
+    "domain": "ecology",
+    "provider": "FAO",
+    "title": "多年生作物用地占比",
+    "unit": "%",
+    "summary": "果园、咖啡等长期占地且不必每季重种的作物用地占陆地面积的比例。",
+    "question": "长期种植区能保留多少传粉昆虫的生境？",
+    "test": "选取面积相近的果园，按林带宽度分组，在相同花期重复观察。",
+    "links": [
+      {
+        "id": "pollinator-count",
+        "reason": "帮助选择适合跨年重复观察的多年生种植地。"
+      }
+    ]
+  },
+  {
+    "code": "ER.H2O.FWAG.ZS",
+    "domain": "ecology",
+    "provider": "FAO · AQUASTAT",
+    "title": "农业取水占比",
+    "unit": "%",
+    "summary": "农业年取水量在各部门淡水取水量中的份额。上游只提供部分年份的世界值。",
+    "question": "农业占比下降，是农业少取了水，还是其他部门取水增加？",
+    "test": "对照同年各部门取水总量，将份额换算成农业实际取水量，缺年留空。",
+    "links": [
+      {
+        "id": "ht-fresh-water-for-everyone",
+        "reason": "评估生活用水保障所面对的部门间分配。"
+      },
+      {
+        "id": "ht-precision-agriculture",
+        "reason": "节水灌溉评估需同时核对产量和实际取水变化。"
+      }
+    ]
+  },
+  {
+    "code": "SH.H2O.SMDW.ZS",
+    "domain": "life",
+    "provider": "WHO/UNICEF JMP",
+    "title": "安全管理饮水服务覆盖率",
+    "unit": "%",
+    "summary": "统计在住所范围内可取得、需要时可用且符合相关污染物要求的改良水源服务人口比例。",
+    "question": "已经接通管网的地方还有多少人不能稳定获得合格饮水？",
+    "test": "在同一地区对照基本供水和安全管理供水覆盖率，再查连续可用性与水质记录。",
+    "links": [
+      {
+        "id": "ht-safe-water-for-every-household",
+        "reason": "用覆盖指标核对供水设施能否持续满足家庭需求。"
+      },
+      {
+        "id": "ht-fresh-water-for-everyone",
+        "reason": "衡量淡水资源能否转化为可获得的饮水服务。"
+      }
+    ]
+  },
+  {
+    "code": "SH.STA.SMSS.ZS",
+    "domain": "life",
+    "provider": "WHO/UNICEF JMP",
+    "title": "安全管理环境卫生服务覆盖率",
+    "unit": "%",
+    "summary": "使用家庭独享改良卫生设施且排泄物得到安全处置或转运处理的人口比例。",
+    "question": "供水改善的同时，环境卫生设施能否同步覆盖？",
+    "test": "逐年配对两组服务的覆盖率并计算百分点差，再查覆盖较慢环节的建设记录。",
+    "links": [
+      {
+        "id": "ht-safe-water-for-every-household",
+        "reason": "追踪饮水安全所处的环境卫生条件。"
+      },
+      {
+        "id": "agenda-2030",
+        "reason": "观察基本公共服务目标中环境卫生的进展。"
+      }
+    ]
+  },
+  {
+    "code": "SN.ITK.DEFC.ZS",
+    "domain": "society",
+    "provider": "FAO",
+    "title": "营养不足人口比例",
+    "unit": "%",
+    "summary": "日常摄入的膳食能量长期不足以满足正常活动需求的人口比例。",
+    "question": "谷物单产上升时，营养不足是否同步缓解？",
+    "test": "对照同年谷物单产，再用当地食品价格和家庭可及性检查两条曲线分离的年份。",
+    "links": [
+      {
+        "id": "ht-secure-global-food-supply",
+        "reason": "从居民获得食物的结果评价供应体系。"
+      },
+      {
+        "id": "food",
+        "reason": "观察生产与分配改善能否覆盖食物不足的人群。"
+      }
+    ]
+  },
+  {
+    "code": "IT.NET.USER.ZS",
+    "domain": "computing",
+    "provider": "International Telecommunication Union (ITU)",
+    "title": "互联网使用率",
+    "unit": "%",
+    "summary": "过去三个月内从任意地点使用过互联网的人口比例。",
+    "question": "网络覆盖扩大，离线学习材料还需保留多久？",
+    "test": "将当地联网率与课程下载失败率、离线包使用频次按相同时间段对照。",
+    "links": [
+      {
+        "id": "offline-classroom",
+        "reason": "识别在线课程之外仍需备用学习渠道的人群。"
+      },
+      {
+        "id": "ht-satellite-internet-starlink",
+        "reason": "评价新增接入方案时追踪真实使用者。"
+      },
+      {
+        "id": "ht-open-access-and-open-science",
+        "reason": "获取在线论文还需要基础网络条件。"
+      }
+    ]
+  },
+  {
+    "code": "IT.NET.BBND.P2",
+    "domain": "computing",
+    "provider": "International Telecommunication Union (ITU)",
+    "title": "每百人固定宽带订阅数",
+    "unit": "户/百人",
+    "summary": "按人口折算的固定宽带订阅量。下行速率门槛为 256 kbit/s，多人可能共用一份订阅。",
+    "question": "订阅增加后，实际下载大型学习资源是否更方便？",
+    "test": "比较带宽实测分布与课程包下载成功率，区分学校、家庭和公共网络。",
+    "links": [
+      {
+        "id": "offline-library",
+        "reason": "估算离线资源包集中下载与定期更新的网络需求。"
+      },
+      {
+        "id": "ht-ai-tutors-in-schools",
+        "reason": "评估在线辅导服务的接入条件。"
+      }
+    ]
+  },
+  {
+    "code": "IT.CEL.SETS.P2",
+    "domain": "computing",
+    "provider": "International Telecommunication Union (ITU)",
+    "title": "每百人移动电话订阅数",
+    "unit": "份/百人",
+    "summary": "统计移动蜂窝电话服务的有效订阅。个人可持有多份订阅，数值可能超过一百。",
+    "question": "多卡用户会让移动服务的人群覆盖估计偏高多少？",
+    "test": "在同一地区核对订阅数、个人持机率和网络使用率，分开报告三项差别。",
+    "links": [
+      {
+        "id": "missing-voices",
+        "reason": "只用手机征集意见可能遗漏没有设备的群体。"
+      },
+      {
+        "id": "ht-fast-global-crisis-response",
+        "reason": "评估移动通知通道时要区分订阅数与可触达人数。"
+      }
+    ]
+  },
+  {
+    "code": "IP.JRN.ARTC.SC",
+    "domain": "knowledge",
+    "provider": "National Science Foundation (NSF)",
+    "title": "科学与工程论文量",
+    "unit": "篇（分数计数）",
+    "summary": "覆盖选定会议与同行评审期刊，采用分数计数和缺口估计，记录可能有小数。",
+    "question": "论文产量增长时，有多少成果可免费阅读且附有数据？",
+    "test": "从同年同领域抽取论文样本，核查全文与数据链接的可访问比例。",
+    "links": [
+      {
+        "id": "ht-open-access-and-open-science",
+        "reason": "对照出版规模与开放获取范围。"
+      },
+      {
+        "id": "reproduction",
+        "reason": "论文量之外还需检验多个团队能否重复结果。"
+      }
+    ]
+  },
+  {
+    "code": "GB.XPD.RSDV.GD.ZS",
+    "domain": "knowledge",
+    "provider": "UNESCO Institute for Statistics (UIS)",
+    "title": "研发经费占 GDP 比重",
+    "unit": "%",
+    "summary": "企业、政府、高校及私人非营利机构的研发经费占国内生产总值的比例。",
+    "question": "研发投入增长后，开放研究工具能持续维护多久？",
+    "test": "为同批获资助项目记录年度经费、维护者和版本发布，按领域分组比较。",
+    "links": [
+      {
+        "id": "ht-open-access-and-open-science",
+        "reason": "观察研究经费与成果可获取性之间的联系。"
+      },
+      {
+        "id": "collab",
+        "reason": "估计公共协作项目对长期研发投入的需要。"
+      }
+    ]
+  },
+  {
+    "code": "SP.POP.SCIE.RD.P6",
+    "domain": "knowledge",
+    "provider": "UNESCO Institute for Statistics (UIS)",
+    "title": "每百万人研发人员数",
+    "unit": "人/百万人",
+    "summary": "参与研究开发的研究人员数量按人口折算。全球汇总只覆盖部分年份。",
+    "question": "研究人员密度更高的地区能否承担更多复现工作？",
+    "test": "只比较有数据的同一年份，再按学科核对公开复现项目数量和参与团队。",
+    "links": [
+      {
+        "id": "reproduction",
+        "reason": "评估独立重复验证的研究人力条件。"
+      },
+      {
+        "id": "ht-open-access-and-open-science",
+        "reason": "描述开展共享研究的人员基础。"
+      }
+    ]
+  },
+  {
+    "code": "SE.ADT.LITR.ZS",
+    "domain": "learning",
+    "provider": "UNESCO Institute for Statistics (UIS)",
+    "title": "成人识字率",
+    "unit": "%",
+    "summary": "15 岁及以上人口中，能读懂并写出简短日常文字的比例。",
+    "question": "读写能力不同的使用者从哪种课程入口获益更多？",
+    "test": "对同一课题分别提供文字与图声入口，按阅读水平分组比较任务完成率。",
+    "links": [
+      {
+        "id": "ht-global-literacy-at-88",
+        "reason": "将单个识字率估计放回年度序列。"
+      },
+      {
+        "id": "ht-quality-education-for-all",
+        "reason": "衡量基础读写能力覆盖。"
+      },
+      {
+        "id": "local-course",
+        "reason": "评估本地语言和多种表达形式的需要。"
+      }
+    ]
+  },
+  {
+    "code": "SE.PRM.CMPT.ZS",
+    "domain": "learning",
+    "provider": "UNESCO Institute for Statistics (UIS)",
+    "title": "小学完成率",
+    "unit": "%",
+    "summary": "以小学最后一年级新入学人数相对于对应入学年龄人口的比例估算。跨龄入学可使比率超过百分之百。",
+    "question": "小学阶段在哪个环节最容易失去学生？",
+    "test": "把末年级入学指标与同一届学生的逐年留校情况分开比较。",
+    "links": [
+      {
+        "id": "learning-access",
+        "reason": "跟踪从入学到接近小学毕业的持续就学。"
+      },
+      {
+        "id": "ht-quality-education-for-all",
+        "reason": "评估基础教育延续性，另用测评核对学习质量。"
+      }
+    ]
+  },
+  {
+    "code": "SE.SEC.CMPT.LO.ZS",
+    "domain": "learning",
+    "provider": "UNESCO Institute for Statistics (UIS)",
+    "title": "初中阶段完成率",
+    "unit": "%",
+    "summary": "以初中阶段末年级新入学人数除以对应入学年龄人口，包含不同年龄的新入学者。",
+    "question": "小学完成率的提升能否延续到初中？",
+    "test": "按当地学制错开年份比较小学和初中末年级指标，再核对实际升学记录。",
+    "links": [
+      {
+        "id": "learning-access",
+        "reason": "追踪基础教育阶段之间的衔接。"
+      },
+      {
+        "id": "ht-quality-education-for-all",
+        "reason": "用阶段完成情况检验普及目标。"
+      }
+    ]
+  },
+  {
+    "code": "SE.TER.ENRR",
+    "domain": "learning",
+    "provider": "UNESCO Institute for Statistics (UIS)",
+    "title": "高等教育毛入学率",
+    "unit": "%",
+    "summary": "以各年龄段高等教育在校人数除以对应年龄组人口。跨龄就读会影响比率。",
+    "question": "远程课程能否让传统学龄之外的学习者继续进修？",
+    "test": "从同等课程中分别统计不同年龄段的选课、完成和学分认可情况。",
+    "links": [
+      {
+        "id": "oer-2019",
+        "reason": "为开放课程扩大受众的设想提供就学背景。"
+      },
+      {
+        "id": "ht-quality-education-for-all",
+        "reason": "追踪继续教育机会，结合毕业或课程完成情况判读。"
+      }
+    ]
+  },
+  {
+    "code": "SE.XPD.TOTL.GD.ZS",
+    "domain": "learning",
+    "provider": "UNESCO Institute for Statistics (UIS)",
+    "title": "政府教育支出占 GDP 比重",
+    "unit": "%",
+    "summary": "各经济体政府教育支出与国内生产总值之比。上游以中位数汇总世界值。",
+    "question": "教育投入占比相近时，每个学生可用的资源相同吗？",
+    "test": "再查生均实际支出与师生人数，控制学龄人口比重后比较。",
+    "links": [
+      {
+        "id": "ht-quality-education-for-all",
+        "reason": "为教育服务扩展估算公共投入条件。"
+      }
+    ]
+  },
+  {
+    "code": "SE.PRM.ENRL.TC.ZS",
+    "domain": "learning",
+    "provider": "UNESCO Institute for Statistics (UIS)",
+    "title": "小学每位教师对应学生数",
+    "unit": "人/名教师",
+    "summary": "小学在校学生人数与小学教师人数之比。平均值会掩盖校际差距和班级安排。",
+    "question": "教师负担较重时，辅导工具能省下多少答疑时间？",
+    "test": "在学生数相近的班级记录每周答疑时长、批改时长和学习结果变化。",
+    "links": [
+      {
+        "id": "ht-ai-tutors-in-schools",
+        "reason": "把教师配置作为比较不同课堂的背景条件。"
+      },
+      {
+        "id": "ht-quality-education-for-all",
+        "reason": "观察学生可获得的教师资源。"
+      }
+    ]
+  },
+  {
+    "code": "SP.URB.TOTL.IN.ZS",
+    "domain": "society",
+    "provider": "UN Population Division · World Urbanization Prospects",
+    "title": "城镇人口占比",
+    "unit": "%",
+    "summary": "各国按本国统计定义识别的城镇居民占总人口的比例，序列经过上游平滑。",
+    "question": "人口向城镇集中会使城市绿地更难连通吗？",
+    "test": "把同年建成区边界和绿地斑块连通性叠加，控制城市人口密度差异。",
+    "links": [
+      {
+        "id": "urban-habitat",
+        "reason": "将城市生态需求与人口空间变化联系起来。"
+      },
+      {
+        "id": "ht-climate-neutral-construction",
+        "reason": "估计规划低排放建筑时的人口背景。"
+      }
+    ]
+  },
+  {
+    "code": "SP.POP.65UP.TO.ZS",
+    "domain": "society",
+    "provider": "UN Population Division · World Population Prospects",
+    "title": "65 岁及以上人口占比",
+    "unit": "%",
+    "summary": "年满 65 岁的居民占总人口的比重。",
+    "question": "社区照护设施扩容速度能跟上人口结构变化吗？",
+    "test": "按年龄组人口核算人均照护服务时数，同时比较等待时间变化。",
+    "links": [
+      {
+        "id": "ht-sustainable-aging-society",
+        "reason": "衡量年龄结构的长期变化。"
+      },
+      {
+        "id": "ht-household-and-care-robots",
+        "reason": "判断照护辅助设备适用范围仍需核对实际服务需求。"
+      }
+    ]
+  },
+  {
+    "code": "SP.DYN.LE00.IN",
+    "domain": "life",
+    "provider": "UN Population Division · NSOs · Eurostat",
+    "title": "出生时预期寿命",
+    "unit": "年",
+    "summary": "假定出生当年的分年龄死亡模式保持不变，新生儿预期能生存的年数。",
+    "question": "寿命延长的年份中，有多少时间保持了独立生活能力？",
+    "test": "为相同地区和年份补充健康预期寿命资料，比较两项之间的年数差。",
+    "links": [
+      {
+        "id": "ht-healthy-life-to-100-and-beyond",
+        "reason": "区分生存长度与健康生活年数。"
+      },
+      {
+        "id": "ht-sustainable-aging-society",
+        "reason": "估计不同年龄阶段的服务需求。"
+      }
+    ]
+  },
+  {
+    "code": "SH.XPD.CHEX.GD.ZS",
+    "domain": "life",
+    "provider": "WHO",
+    "title": "经常性卫生支出占 GDP 比重",
+    "unit": "%",
+    "summary": "当年消费的卫生产品与服务占国内生产总值的比重，不含建筑与大型设备等资本支出。",
+    "question": "卫生支出增长时，照护服务可及性如何变化？",
+    "test": "将相同年份的人均实际支出、服务等候时间与年龄结构配对比较。",
+    "links": [
+      {
+        "id": "ht-sustainable-aging-society",
+        "reason": "为长期照护方案提供卫生资源背景。"
+      }
+    ]
+  },
+  {
+    "code": "SI.POV.DDAY",
+    "domain": "society",
+    "provider": "World Bank · Poverty and Inequality Platform",
+    "title": "国际贫困线以下人口占比",
+    "unit": "%",
+    "summary": "按 2021 年购买力平价计算，每人每天生活水平低于 3 美元的人口比例。不同版本的贫困线需要分开比较。",
+    "question": "食品互助网络有没有覆盖负担最重的家庭？",
+    "test": "在同一购买力平价口径下，结合本地食品支出比例和匿名服务使用率检验覆盖。",
+    "links": [
+      {
+        "id": "food",
+        "reason": "为食品获取的经济门槛提供背景。"
+      },
+      {
+        "id": "ht-jobs-income-and-inequality-with-ai",
+        "reason": "跟踪低收入人口变化，另需专门研究识别技术影响。"
+      }
+    ]
+  },
+  {
+    "code": "SL.UEM.TOTL.ZS",
+    "domain": "society",
+    "provider": "International Labour Organization (ILO)",
+    "title": "失业率（国际劳工组织估计）",
+    "unit": "%",
+    "summary": "劳动力中没有工作、可以工作且正在求职的人口比例。序列采用国际劳工组织模型估计。",
+    "question": "任务自动化后，就业人数和劳动参与率分别发生了什么变化？",
+    "test": "在行业层面补充就业和退出劳动力市场的数据，按相同统计口径追踪。",
+    "links": [
+      {
+        "id": "ht-jobs-income-and-inequality-with-ai",
+        "reason": "评估就业变化需要同时观察失业和劳动参与。"
+      }
+    ]
+  },
+  {
+    "code": "SG.GEN.PARL.ZS",
+    "domain": "society",
+    "provider": "Inter-Parliamentary Union (IPU)",
+    "title": "议会女性席位占比",
+    "unit": "%",
+    "summary": "统计一院制议会或两院制下院中由女性担任的席位比例。",
+    "question": "席位增加能否让更多不同群体的议题进入议程？",
+    "test": "在公开会议记录中按提案主题统计发言与表决参与情况，和席位比例并列。",
+    "links": [
+      {
+        "id": "missing-voices",
+        "reason": "把席位分布与讨论中的实际参与区分开。"
+      },
+      {
+        "id": "agenda-2030",
+        "reason": "追踪公共决策中的性别代表性。"
+      }
+    ]
+  },
+  {
+    "code": "IS.SHP.GOOD.TU",
+    "domain": "engineering",
+    "provider": "UNCTAD",
+    "title": "集装箱港口吞吐量",
+    "unit": "标准箱",
+    "summary": "按 20 英尺标准箱计量沿海与国际集装箱流量，中转装卸可能重复计次。",
+    "question": "改经其他港口转运时，吞吐量上升是否伴随延误？",
+    "test": "配对航线、转运次数与起讫港运输时间，单独统计直达货运。",
+    "links": [
+      {
+        "id": "ht-resilient-low-carbon-logistics",
+        "reason": "在运输量背景下比较延误与燃料需求。"
+      },
+      {
+        "id": "ht-climate-neutral-global-shipping",
+        "reason": "用运输活动数据辅助解释航运排放变化。"
+      }
+    ]
+  },
+  {
+    "code": "NV.IND.MANF.ZS",
+    "domain": "engineering",
+    "provider": "National Statistical Offices, Central Banks & World Bank",
+    "title": "制造业增加值占 GDP 比重",
+    "unit": "%",
+    "summary": "制造业创造的增加值占国内生产总值的比例。该占比也会受到其他产业产出的影响。",
+    "question": "材料回收规模扩大后，单位制造业增加值消耗的原材料是否减少？",
+    "test": "补入不变价制造业增加值和原生材料用量，按行业分别核算消耗强度。",
+    "links": [
+      {
+        "id": "ht-true-circular-economy",
+        "reason": "结合制造规模研究材料再利用效果。"
+      },
+      {
+        "id": "ht-climate-neutral-construction",
+        "reason": "评估建筑材料制造环节时需另取分行业的投入与排放。"
+      }
+    ]
+  }
+]

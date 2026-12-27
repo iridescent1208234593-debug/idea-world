@@ -1,0 +1,2026 @@
+[
+  {
+    "id": "sw-pybamm",
+    "domain": "energy",
+    "title": "PyBaMM · 电池放电模拟",
+    "en": "PyBaMM",
+    "summary": "用可替换的电池模型模拟电压随负载和时间的变化。",
+    "question": "同样的标称容量能支撑多久的晚高峰？",
+    "test": "固定模型、温度和起始电量，比较平稳负载与双峰负载达到相同截止电压的时间。",
+    "tags": [
+      "开源软件",
+      "储能",
+      "pybamm"
+    ],
+    "url": "https://github.com/pybamm-team/PyBaMM",
+    "by": "pybamm-team 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/pybamm/26.12.1.0/",
+    "links": [
+      {
+        "id": "community-battery",
+        "reason": "给社区电池的可用时长提供单体模拟输入。"
+      },
+      {
+        "id": "ht-grid-scale-batteries",
+        "reason": "检查单体模型与整组可用容量之间的差异。"
+      }
+    ]
+  },
+  {
+    "id": "sw-pandapower",
+    "domain": "energy",
+    "title": "pandapower · 电网潮流计算",
+    "en": "pandapower",
+    "summary": "按母线、线路和负荷建立电网模型，计算节点电压和线路负载。",
+    "question": "增加屋顶光伏后哪些支路先接近容量上限？",
+    "test": "在同一个公开样例网逐级提高分布式发电，记录最大线路负载和电压范围。",
+    "tags": [
+      "开源软件",
+      "电网",
+      "pandapower"
+    ],
+    "url": "https://github.com/e2nIEE/pandapower",
+    "by": "e2nIEE 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/pandapower/3.5.6/",
+    "links": [
+      {
+        "id": "ht-stable-100-renewable-grid",
+        "reason": "对高比例可再生能源情景做稳态检查。"
+      },
+      {
+        "id": "rooftop-solar",
+        "reason": "估算分散接入带来的局部压力。"
+      }
+    ]
+  },
+  {
+    "id": "sw-pvanalytics",
+    "domain": "energy",
+    "title": "PVAnalytics · 光伏数据质检",
+    "en": "PVAnalytics",
+    "summary": "从光伏时序中标记缺口、异常平段和功率削顶。",
+    "question": "午间发电平台来自设备上限还是数据停更？",
+    "test": "给一条合成日曲线分别注入限幅和停更，比较各类标记的漏报与误报。",
+    "tags": [
+      "开源软件",
+      "发电曲线",
+      "pvanalytics"
+    ],
+    "url": "https://github.com/pvlib/pvanalytics",
+    "by": "pvlib 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/pvanalytics/0.2.2/",
+    "links": [
+      {
+        "id": "solar-mismatch",
+        "reason": "先排除测量异常，再估算午间可调电量。"
+      },
+      {
+        "id": "sensor-drift",
+        "reason": "提供时序异常的对照样本。"
+      }
+    ]
+  },
+  {
+    "id": "sw-pyomo",
+    "domain": "math",
+    "title": "Pyomo · 优化模型表达",
+    "en": "Pyomo",
+    "summary": "用变量、约束和目标函数描述调度问题，由所选求解器计算。",
+    "question": "只降低总成本会让少数居民等待更久吗？",
+    "test": "用六个虚构订单建立排程，加上等候上限后比较最大等待时间和总费用。",
+    "tags": [
+      "开源软件",
+      "调度",
+      "pyomo"
+    ],
+    "url": "https://github.com/Pyomo/pyomo",
+    "by": "Pyomo 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/pyomo/6.11.0/",
+    "links": [
+      {
+        "id": "demand-shift",
+        "reason": "用公平约束限制移峰造成的等待。"
+      },
+      {
+        "id": "pickup-window",
+        "reason": "把取货时间窗写进同一个排程问题。"
+      }
+    ]
+  },
+  {
+    "id": "sw-atlite",
+    "domain": "energy",
+    "title": "atlite · 风光潜力估算",
+    "en": "atlite",
+    "summary": "把带地理坐标的天气资料转换为风电或光伏出力时间序列。",
+    "question": "异地风电能否填补本地太阳能缺口？",
+    "test": "用同一年的逐时天气样本和相同装机容量，统计两个地点同时低出力的小时数。",
+    "tags": [
+      "开源软件",
+      "再分析资料",
+      "atlite"
+    ],
+    "url": "https://github.com/PyPSA/atlite",
+    "by": "PyPSA 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/atlite/0.8.0/",
+    "links": [
+      {
+        "id": "ht-all-renewable-energy-supply",
+        "reason": "估计跨区发电的互补时段。"
+      },
+      {
+        "id": "ht-seasonal-energy-storage",
+        "reason": "识别季节性缺口可能持续的时间。"
+      }
+    ]
+  },
+  {
+    "id": "sw-oemof-solph",
+    "domain": "energy",
+    "title": "oemof.solph · 多能源系统优化",
+    "en": "oemof.solph",
+    "summary": "用能量流连接热源、电源、储能和需求端，比较系统运行成本。",
+    "question": "热泵与储热组合何时能减少购电峰值？",
+    "test": "在同一周热负荷下替换两种储热容量，固定室内供热需求并记录峰值和热损耗。",
+    "tags": [
+      "开源软件",
+      "供热",
+      "oemof.solph"
+    ],
+    "url": "https://github.com/oemof/oemof-solph",
+    "by": "oemof 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/oemof.solph/0.6.7/",
+    "links": [
+      {
+        "id": "ht-heat-pumps-scale-up",
+        "reason": "对照提高热泵占比后的电热需求。"
+      },
+      {
+        "id": "ht-seasonal-energy-storage",
+        "reason": "可把储热损耗写入跨季节情景。"
+      }
+    ]
+  },
+  {
+    "id": "sw-linopy",
+    "domain": "energy",
+    "title": "Linopy · 时空线性规划",
+    "en": "Linopy",
+    "summary": "用带时间和地区标签的数组表达线性优化问题。",
+    "question": "只用典型日会低估所需的储能吗？",
+    "test": "保留相同需求总量，分别按逐日序列和典型日求解，比较满足全部负荷的最小容量。",
+    "tags": [
+      "开源软件",
+      "容量配置",
+      "linopy"
+    ],
+    "url": "https://github.com/PyPSA/linopy",
+    "by": "PyPSA 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/linopy/0.10.1/",
+    "links": [
+      {
+        "id": "ht-seasonal-energy-storage",
+        "reason": "量化压缩时间序列造成的容量偏差。"
+      },
+      {
+        "id": "ht-all-renewable-energy-supply",
+        "reason": "比较不同地域的供需约束。"
+      }
+    ]
+  },
+  {
+    "id": "sw-wntr",
+    "domain": "engineering",
+    "title": "WNTR · 供水网络模拟",
+    "en": "WNTR",
+    "summary": "用公开的示例管网模拟用水需求与供水压力的变化。",
+    "question": "错峰用水能让末端供水更稳定吗？",
+    "test": "在虚拟管网中平移一部分早高峰需求，比较各末端一天内的最低压力。",
+    "tags": [
+      "开源软件",
+      "供水",
+      "wntr"
+    ],
+    "url": "https://github.com/USEPA/WNTR",
+    "by": "USEPA 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/wntr/1.5.0/",
+    "links": [
+      {
+        "id": "ht-fresh-water-for-everyone",
+        "reason": "检查不同用水时段的服务差异。"
+      },
+      {
+        "id": "ht-safe-water-for-every-household",
+        "reason": "评估输配环节的供水连续性。"
+      }
+    ]
+  },
+  {
+    "id": "sw-osmnx",
+    "domain": "society",
+    "title": "OSMnx · 步行路网分析",
+    "en": "OSMnx",
+    "summary": "从开放地图构建道路网络，计算按道路行走的距离和用时。",
+    "question": "看起来很近的取货点是否真能步行到达？",
+    "test": "在一块公开街区内比较十个路口到取货点的直线与步行距离，标出绕行最多的位置。",
+    "tags": [
+      "开源软件",
+      "可达性",
+      "osmnx"
+    ],
+    "url": "https://github.com/gboeing/osmnx",
+    "by": "gboeing 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/osmnx/2.2.0/",
+    "links": [
+      {
+        "id": "route-access",
+        "reason": "把直线半径换成真实道路可达范围。"
+      },
+      {
+        "id": "ht-roads-without-deaths",
+        "reason": "给步行绕行与过街设施调查提供底图。"
+      }
+    ]
+  },
+  {
+    "id": "sw-momepy",
+    "domain": "society",
+    "title": "momepy · 城市形态测度",
+    "en": "momepy",
+    "summary": "从街道和建筑轮廓计算街区形态与连通性。",
+    "question": "相同建筑密度下，街区大小会影响步行绕行吗？",
+    "test": "选两片建筑密度相近的街区，比较街廓面积分布和绕行系数，检查边界裁剪的影响。",
+    "tags": [
+      "开源软件",
+      "街区",
+      "momepy"
+    ],
+    "url": "https://github.com/pysal/momepy",
+    "by": "pysal 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/momepy/1.0.0/",
+    "links": [
+      {
+        "id": "route-access",
+        "reason": "把可达差异追溯到街区结构。"
+      },
+      {
+        "id": "urban-habitat",
+        "reason": "给城市绿地破碎程度补充建成环境指标。"
+      }
+    ]
+  },
+  {
+    "id": "sw-rasterio",
+    "domain": "space",
+    "title": "Rasterio · 遥感栅格读写",
+    "en": "Rasterio",
+    "summary": "按地理范围读取影像窗口，保存像元位置、投影和无效值掩膜。",
+    "question": "拼接边缘的暗带是地表变化还是无效值？",
+    "test": "把两幅带重叠区的影像对齐，分别保留和忽略掩膜，统计边缘的异常像元数。",
+    "tags": [
+      "开源软件",
+      "卫星遥感",
+      "rasterio"
+    ],
+    "url": "https://github.com/rasterio/rasterio",
+    "by": "rasterio 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/rasterio/1.5.2/",
+    "links": [
+      {
+        "id": "surface-mosaic",
+        "reason": "复查拼接区的坐标和无效值。"
+      },
+      {
+        "id": "cloud-gaps",
+        "reason": "保留受云遮挡的位置供后续复核。"
+      }
+    ]
+  },
+  {
+    "id": "sw-geopandas",
+    "domain": "ecology",
+    "title": "GeoPandas · 空间叠加分析",
+    "en": "GeoPandas",
+    "summary": "对点、线和区域做空间连接、缓冲和相交计算。",
+    "question": "迁徙通道与现有保护地之间还差多远？",
+    "test": "在统一的米制投影下叠加示意迁徙线和保护地，按两种缓冲距离统计未覆盖长度。",
+    "tags": [
+      "开源软件",
+      "栖息地",
+      "geopandas"
+    ],
+    "url": "https://github.com/geopandas/geopandas",
+    "by": "geopandas 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/geopandas/1.2.1/",
+    "links": [
+      {
+        "id": "migration-corridor",
+        "reason": "定位保护区之间的覆盖缺口。"
+      },
+      {
+        "id": "ht-recovering-biodiversity",
+        "reason": "衡量示例恢复方案的空间覆盖。"
+      }
+    ]
+  },
+  {
+    "id": "sw-pystac-client",
+    "domain": "space",
+    "title": "PySTAC Client · 地球观测目录检索",
+    "en": "PySTAC Client",
+    "summary": "按足迹、时间和元数据条件检索支持 STAC 的观测目录。",
+    "question": "放宽云量限制能多找到多少张可用影像？",
+    "test": "固定一个湖区和一个季度，用两档云量上限检索并逐景检查湖面是否被遮挡。",
+    "tags": [
+      "开源软件",
+      "卫星目录",
+      "pystac-client"
+    ],
+    "url": "https://github.com/stac-utils/pystac-client",
+    "by": "stac-utils 及贡献者",
+    "license": "Apache-2.0",
+    "citation": "https://pypi.org/project/pystac-client/0.9.1/",
+    "links": [
+      {
+        "id": "cloud-gaps",
+        "reason": "用观测目录找同一地点的候选补景。"
+      },
+      {
+        "id": "earth-observation",
+        "reason": "保留可复查的影像标识。"
+      }
+    ]
+  },
+  {
+    "id": "sw-stackstac",
+    "domain": "space",
+    "title": "stackstac · 卫星时序堆叠",
+    "en": "stackstac",
+    "summary": "把多个 STAC 条目转成带时间轴的栅格数组。",
+    "question": "观测稀疏时月合成图容易偏向哪几天？",
+    "test": "固定地点和波段，按月统计有效像元数与取样日期分布，再移除一景复算。",
+    "tags": [
+      "开源软件",
+      "地表变化",
+      "stackstac"
+    ],
+    "url": "https://github.com/gjoseph92/stackstac",
+    "by": "gjoseph92 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/stackstac/0.5.1/",
+    "links": [
+      {
+        "id": "surface-mosaic",
+        "reason": "给合成图补上有效观测次数。"
+      },
+      {
+        "id": "ht-precision-agriculture",
+        "reason": "检查田块时序是否错过关键日期。"
+      }
+    ]
+  },
+  {
+    "id": "sw-xarray",
+    "domain": "space",
+    "title": "xarray · 多维观测数组",
+    "en": "xarray",
+    "summary": "按坐标与维度名称组合网格资料，便于逐时空单元比较。",
+    "question": "预报和观测时间差一小时会改变误差排名吗？",
+    "test": "取两组公开预报格点，按同一时区配对实测值，再平移一个时间步重算平均绝对误差。",
+    "tags": [
+      "开源软件",
+      "气象",
+      "xarray"
+    ],
+    "url": "https://github.com/pydata/xarray",
+    "by": "pydata 及贡献者",
+    "license": "Apache-2.0",
+    "citation": "https://pypi.org/project/xarray/2026.12.0/",
+    "links": [
+      {
+        "id": "ht-ai-weather-models",
+        "reason": "统一预报时效和实测时间坐标。"
+      },
+      {
+        "id": "sensor-drift",
+        "reason": "检查时间错位造成的假异常。"
+      }
+    ]
+  },
+  {
+    "id": "sw-xclim",
+    "domain": "ecology",
+    "title": "xclim · 极端气候指标",
+    "en": "xclim",
+    "summary": "依据逐日气象资料计算热浪、降水等气候指标。",
+    "question": "热浪阈值改变后，高风险年份排序是否稳定？",
+    "test": "用同一城市的公开日温序列，固定基准期并改变温度分位数，比较热浪天数排序。",
+    "tags": [
+      "开源软件",
+      "气候",
+      "xclim"
+    ],
+    "url": "https://github.com/Ouranosinc/xclim",
+    "by": "Ouranosinc 及贡献者",
+    "license": "Apache-2.0",
+    "citation": "https://pypi.org/project/xclim/1.0.2/",
+    "links": [
+      {
+        "id": "ht-paris-agreement-1-5-c-exceeded",
+        "reason": "为长期升温背景补充地方极端天气指标。"
+      },
+      {
+        "id": "ht-stable-climate-falling-co2",
+        "reason": "跟踪减排情景下极端天气指标的变化。"
+      }
+    ]
+  },
+  {
+    "id": "sw-flopy",
+    "domain": "ecology",
+    "title": "FloPy · 地下水模型接口",
+    "en": "FloPy",
+    "summary": "为 MODFLOW 等地下水模型准备网格输入并读取计算结果。",
+    "question": "旱季补给减少时湿地周边水位如何变化？",
+    "test": "对同一教学含水层改变补给时序，用固定求解器比较三个虚拟观测井的水位变化。",
+    "tags": [
+      "开源软件",
+      "地下水",
+      "flopy"
+    ],
+    "url": "https://github.com/modflowpy/flopy",
+    "by": "modflowpy 及贡献者",
+    "license": "CC0-1.0",
+    "citation": "https://pypi.org/project/flopy/3.12.0/",
+    "links": [
+      {
+        "id": "wetland-water",
+        "reason": "给湿地水量平衡增加地下水分量。"
+      },
+      {
+        "id": "ht-fresh-water-for-everyone",
+        "reason": "比较不同补给情景下的水位波动。"
+      }
+    ]
+  },
+  {
+    "id": "sw-landlab",
+    "domain": "ecology",
+    "title": "Landlab · 地貌演化模拟",
+    "en": "Landlab",
+    "summary": "在地形网格上组合径流、汇流和侵蚀过程。",
+    "question": "坡面初始形态对侵蚀热点有多大影响？",
+    "test": "给两块同坡度的合成地形加入不同起伏，用同样的降雨驱动，比较高侵蚀单元的位置。",
+    "tags": [
+      "开源软件",
+      "土壤",
+      "landlab"
+    ],
+    "url": "https://github.com/landlab/landlab",
+    "by": "landlab 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/landlab/2.12.0/",
+    "links": [
+      {
+        "id": "ht-stopping-soil-loss",
+        "reason": "在模拟坡面上筛选易侵蚀位置。"
+      },
+      {
+        "id": "local-terrain",
+        "reason": "检查地形细节对径流方向的影响。"
+      }
+    ]
+  },
+  {
+    "id": "sw-shapely",
+    "domain": "ecology",
+    "title": "Shapely · 几何连通检查",
+    "en": "Shapely",
+    "summary": "用平面几何运算判断区域相交、间隔和边界关系。",
+    "question": "两块绿地只在角点相接，能算作连续廊道吗？",
+    "test": "构造角点接触与窄带相连两组多边形，以不同最小宽度复核连通性。",
+    "tags": [
+      "开源软件",
+      "斑块",
+      "shapely"
+    ],
+    "url": "https://github.com/shapely/shapely",
+    "by": "shapely 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/shapely/2.2.0/",
+    "links": [
+      {
+        "id": "urban-habitat",
+        "reason": "把图上的接触与具有宽度的连接分开。"
+      },
+      {
+        "id": "migration-corridor",
+        "reason": "检查廊道最窄处的几何条件。"
+      }
+    ]
+  },
+  {
+    "id": "sw-pyproj",
+    "domain": "space",
+    "title": "pyproj · 坐标转换",
+    "en": "pyproj",
+    "summary": "调用 PROJ 在不同坐标参考系之间转换，并可计算椭球面距离。",
+    "question": "高纬地区的地图投影会放大多少面积误差？",
+    "test": "对一组跨纬度的样例多边形比较等面积投影和椭球面积，复查经纬度轴序。",
+    "tags": [
+      "开源软件",
+      "测绘",
+      "pyproj"
+    ],
+    "url": "https://github.com/pyproj4/pyproj",
+    "by": "pyproj4 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/pyproj/3.8.0/",
+    "links": [
+      {
+        "id": "earth-observation",
+        "reason": "统一不同观测产品的空间基准。"
+      },
+      {
+        "id": "solar-land",
+        "reason": "复核候选地面积是否受投影选择影响。"
+      }
+    ]
+  },
+  {
+    "id": "sw-scikit-maad",
+    "domain": "life",
+    "title": "scikit-maad · 声景多样性测量",
+    "en": "scikit-maad",
+    "summary": "把录音分成时频片段，计算反映声音分布的声学指数。",
+    "question": "雨声会把林地的清晨合唱误判得更丰富吗？",
+    "test": "在同一段授权鸟鸣上混入不同强度的雨声，对照指数变化与人工标记的物种数。",
+    "tags": [
+      "开源软件",
+      "生态声学",
+      "scikit-maad"
+    ],
+    "url": "https://github.com/scikit-maad/scikit-maad",
+    "by": "scikit-maad 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/scikit-maad/1.5.2/",
+    "links": [
+      {
+        "id": "ht-ai-bioacoustic-monitoring",
+        "reason": "提供可与识别模型比较的声学指标。"
+      },
+      {
+        "id": "observation-bias",
+        "reason": "检验环境噪声带来的观测偏差。"
+      }
+    ]
+  },
+  {
+    "id": "sw-opensoundscape",
+    "domain": "life",
+    "title": "OpenSoundscape · 野外录音分类",
+    "en": "OpenSoundscape",
+    "summary": "将长录音切成短片并批量预测目标叫声出现的时段。",
+    "question": "同一地点训练的分类器换到另一片林地还能找到目标鸟声吗？",
+    "test": "按地点划分训练和复核样本，对比两地人工标注片段的漏检率。",
+    "tags": [
+      "开源软件",
+      "动物声音",
+      "opensoundscape"
+    ],
+    "url": "https://github.com/kitzeslab/opensoundscape",
+    "by": "kitzeslab 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/opensoundscape/0.13.5/",
+    "links": [
+      {
+        "id": "ht-animal-sound-foundation-models",
+        "reason": "为跨地点识别能力设置简易基线。"
+      },
+      {
+        "id": "ht-decoding-animal-communication",
+        "reason": "从连续录音筛选可供复核的叫声。"
+      }
+    ]
+  },
+  {
+    "id": "sw-pyinaturalist",
+    "domain": "life",
+    "title": "pyinaturalist · 公众自然观察检索",
+    "en": "pyinaturalist",
+    "summary": "按类群、时间和区域查询 iNaturalist 公众观察记录。",
+    "question": "授粉昆虫的周末记录高峰和观察人数有关吗？",
+    "test": "按周几统计区域内的观察者数和记录数，对比分摊到每位观察者后的曲线。",
+    "tags": [
+      "开源软件",
+      "公民科学",
+      "pyinaturalist"
+    ],
+    "url": "https://github.com/pyinat/pyinaturalist",
+    "by": "pyinat 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/pyinaturalist/0.21.1/",
+    "links": [
+      {
+        "id": "pollinator-count",
+        "reason": "区分记录数量和采样投入。"
+      },
+      {
+        "id": "observation-bias",
+        "reason": "检查参与时间带来的偏差。"
+      }
+    ]
+  },
+  {
+    "id": "sw-pygbif",
+    "domain": "life",
+    "title": "pygbif · 物种分布记录检索",
+    "en": "pygbif",
+    "summary": "调用 GBIF 接口查找分类名和物种出现记录。",
+    "question": "把历史异名合并后，哪些地区的记录覆盖发生了变化？",
+    "test": "选一个常见物种，分别用原始学名和接受名查询，去重后比较占用网格数。",
+    "tags": [
+      "开源软件",
+      "物种分布",
+      "pygbif"
+    ],
+    "url": "https://github.com/gbif/pygbif",
+    "by": "gbif 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/pygbif/0.7.0/",
+    "links": [
+      {
+        "id": "ht-halting-mass-extinction",
+        "reason": "检查保护讨论所用分布资料的空缺。"
+      },
+      {
+        "id": "biodiversity",
+        "reason": "把分散的分类名称对应到观察记录。"
+      }
+    ]
+  },
+  {
+    "id": "sw-astropy",
+    "domain": "space",
+    "title": "Astropy · 天文坐标与时间换算",
+    "en": "Astropy",
+    "summary": "用统一的单位、时间标准和坐标系整理天文观测。",
+    "question": "两份星表中的位置差是坐标系造成的吗？",
+    "test": "给一组模拟恒星生成两套坐标，统一转换后比较最近邻配对误差。",
+    "tags": [
+      "开源软件",
+      "观测校准",
+      "astropy"
+    ],
+    "url": "https://github.com/astropy/astropy",
+    "by": "astropy 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/astropy/8.0.3/",
+    "links": [
+      {
+        "id": "ht-rubin-and-roman-sky-surveys",
+        "reason": "检验不同巡天星表的空间对齐。"
+      }
+    ]
+  },
+  {
+    "id": "sw-lightkurve",
+    "domain": "space",
+    "title": "Lightkurve · 恒星光变曲线分析",
+    "en": "Lightkurve",
+    "summary": "处理望远镜测得的亮度时间序列并寻找周期信号。",
+    "question": "去除缓慢亮度变化时会抹掉微弱的凌星信号吗？",
+    "test": "向样例曲线注入已知深度的周期凹陷，改变滤波窗口并测量恢复深度。",
+    "tags": [
+      "开源软件",
+      "系外行星",
+      "lightkurve"
+    ],
+    "url": "https://github.com/lightkurve/lightkurve",
+    "by": "lightkurve 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/lightkurve/2.6.0/",
+    "links": [
+      {
+        "id": "ht-finding-extraterrestrial-life",
+        "reason": "评估筛选候选行星时的漏检偏差。"
+      }
+    ]
+  },
+  {
+    "id": "sw-astroquery",
+    "domain": "space",
+    "title": "Astroquery · 天文档案联合检索",
+    "en": "Astroquery",
+    "summary": "从多个天文数据库按目标名称或天区查找观测资料。",
+    "question": "两个档案对同一天区有哪些波段互补？",
+    "test": "固定中心坐标与搜索半径，按观测波段、日期和仪器汇总返回的记录。",
+    "tags": [
+      "开源软件",
+      "星表",
+      "astroquery"
+    ],
+    "url": "https://github.com/astropy/astroquery",
+    "by": "astropy 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/astroquery/0.4.12/",
+    "links": [
+      {
+        "id": "ht-james-webb-space-telescope",
+        "reason": "定位与深空观测可配对的历史档案。"
+      },
+      {
+        "id": "ht-open-access-and-open-science",
+        "reason": "保留可重跑的公开档案查询条件。"
+      }
+    ]
+  },
+  {
+    "id": "sw-photutils",
+    "domain": "space",
+    "title": "Photutils · 天体测光",
+    "en": "Photutils",
+    "summary": "估计图像背景并在指定孔径内测量天体亮度。",
+    "question": "拥挤星野里多大的孔径最容易受到邻星干扰？",
+    "test": "向模拟图像逐步加入邻近光源，对比三种孔径下目标通量的偏差。",
+    "tags": [
+      "开源软件",
+      "图像测量",
+      "photutils"
+    ],
+    "url": "https://github.com/astropy/photutils",
+    "by": "astropy 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/photutils/3.2.0/",
+    "links": [
+      {
+        "id": "ht-rubin-and-roman-sky-surveys",
+        "reason": "评估密集天区源混叠造成的测量误差。"
+      }
+    ]
+  },
+  {
+    "id": "sw-astroplan",
+    "domain": "space",
+    "title": "Astroplan · 夜空观测排程",
+    "en": "Astroplan",
+    "summary": "按日落时间、目标高度和月光条件筛选合适的观测时段。",
+    "question": "增加第二个观测站能补上多少时间空档？",
+    "test": "为同一目标计算两站一周内的可见窗口，比较单站与联合覆盖时长。",
+    "tags": [
+      "开源软件",
+      "观测窗口",
+      "astroplan"
+    ],
+    "url": "https://github.com/astropy/astroplan",
+    "by": "astropy 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/astroplan/0.10.1/",
+    "links": [
+      {
+        "id": "ht-planetary-defense",
+        "reason": "测算对天体持续跟踪的时间覆盖。"
+      }
+    ]
+  },
+  {
+    "id": "sw-sgp4",
+    "domain": "space",
+    "title": "SGP4 · 卫星轨道推算",
+    "en": "SGP4",
+    "summary": "根据公开的卫星两行轨道根数推算不同时刻的位置。",
+    "question": "同一颗气象卫星的新旧轨道数据会给出多大的位置差？",
+    "test": "选取历史气象卫星两期公开根数，推算到相同历元并记录距离差。",
+    "tags": [
+      "开源软件",
+      "轨道观测",
+      "sgp4"
+    ],
+    "url": "https://github.com/brandon-rhodes/python-sgp4",
+    "by": "brandon-rhodes 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/sgp4/2.27/",
+    "links": [
+      {
+        "id": "ht-sustainable-earth-orbit",
+        "reason": "量化轨道记录随时间变旧带来的不确定性。"
+      },
+      {
+        "id": "tiros",
+        "reason": "用气象卫星历史记录讲解轨道推算。"
+      }
+    ]
+  },
+  {
+    "id": "sw-spiceypy",
+    "domain": "space",
+    "title": "SpiceyPy · 深空任务几何计算",
+    "en": "SpiceyPy",
+    "summary": "调用 SPICE 工具包和任务数据计算天体相对位置与光照角度。",
+    "question": "月表两次拍摄的明暗差别能由太阳高度解释多少？",
+    "test": "选有公开几何数据的月面影像对，计算同一地点的入射角并对照亮度变化。",
+    "tags": [
+      "开源软件",
+      "行星探测",
+      "spiceypy"
+    ],
+    "url": "https://github.com/AndrewAnnex/SpiceyPy",
+    "by": "AndrewAnnex 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/spiceypy/8.4.0/",
+    "links": [
+      {
+        "id": "ht-permanent-moon-base",
+        "reason": "为比较月面候选区域的光照条件提供量测方法。"
+      },
+      {
+        "id": "surface-mosaic",
+        "reason": "检查拼接亮度受成像几何影响的程度。"
+      }
+    ]
+  },
+  {
+    "id": "sw-rebound",
+    "domain": "physics",
+    "title": "REBOUND · 多体引力积分",
+    "en": "REBOUND",
+    "summary": "数值积分多个天体在相互引力下的运动。",
+    "question": "初始位置的微小误差多久会改变轨道预报？",
+    "test": "在简化的恒星和双行星系统中扰动一个初值，逐周期记录两次积分的位置差。",
+    "tags": [
+      "开源软件",
+      "天体力学",
+      "rebound"
+    ],
+    "url": "https://github.com/hannorein/rebound",
+    "by": "hannorein 及贡献者",
+    "license": "GPL-3.0-only",
+    "citation": "https://pypi.org/project/rebound/5.2.5/",
+    "links": [
+      {
+        "id": "ht-planetary-defense",
+        "reason": "说明轨道不确定性怎样随时间传播。"
+      }
+    ]
+  },
+  {
+    "id": "sw-healpy",
+    "domain": "space",
+    "title": "healpy · 全天球等面积网格",
+    "en": "healpy",
+    "summary": "用 HEALPix 网格把分散的天空观测聚合到等面积单元。",
+    "question": "变换网格分辨率会让巡天盲区看起来缩小吗？",
+    "test": "固定观测点集，逐级细分网格并报告空单元面积占比。",
+    "tags": [
+      "开源软件",
+      "球面分区",
+      "healpy"
+    ],
+    "url": "https://github.com/healpy/healpy",
+    "by": "healpy 及贡献者",
+    "license": "GPL-2.0-only",
+    "citation": "https://pypi.org/project/healpy/1.20.1/",
+    "links": [
+      {
+        "id": "ht-rubin-and-roman-sky-surveys",
+        "reason": "量化全天覆盖与空间分辨率之间的关系。"
+      }
+    ]
+  },
+  {
+    "id": "sw-h5py",
+    "domain": "computing",
+    "title": "h5py · 分块科学数据存储",
+    "en": "h5py",
+    "summary": "在 HDF5 文件中按数组切片读写大型观测数据。",
+    "question": "按时间和按空间分块分别适合哪些查询？",
+    "test": "将同一模拟观测立方体存成两种分块方式，重复计时单帧与单点长序列的读取。",
+    "tags": [
+      "开源软件",
+      "科学文件",
+      "h5py"
+    ],
+    "url": "https://github.com/h5py/h5py",
+    "by": "h5py 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/h5py/3.16.0/",
+    "links": [
+      {
+        "id": "ht-exascale-supercomputers",
+        "reason": "识别科学计算中数据吞吐的瓶颈。"
+      },
+      {
+        "id": "evidence-pack",
+        "reason": "为大型观测文件测试按需提取方式。"
+      }
+    ]
+  },
+  {
+    "id": "sw-metpy",
+    "domain": "physics",
+    "title": "MetPy · 气象量诊断",
+    "en": "MetPy",
+    "summary": "从温度、气压、风等观测变量计算气象诊断量。",
+    "question": "气压层采样太稀会改变对大气稳定度的判断吗？",
+    "test": "把同一条探空廓线逐级抽稀，比较算得的对流有效位能。",
+    "tags": [
+      "开源软件",
+      "大气物理",
+      "metpy"
+    ],
+    "url": "https://github.com/Unidata/MetPy",
+    "by": "Unidata 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/metpy/1.7.1/",
+    "links": [
+      {
+        "id": "ht-ai-weather-models",
+        "reason": "检查预报输入垂直分辨率对物理指标的影响。"
+      }
+    ]
+  },
+  {
+    "id": "sw-cartopy",
+    "domain": "space",
+    "title": "Cartopy · 地图投影对照",
+    "en": "Cartopy",
+    "summary": "将经纬度数据转换为多种地图投影并绘制空间分布。",
+    "question": "不同投影会让读者怎样判断高纬地区的变化面积？",
+    "test": "将同一组等面积样方分别绘在等面积和墨卡托投影上，测量图上面积比。",
+    "tags": [
+      "开源软件",
+      "制图",
+      "cartopy"
+    ],
+    "url": "https://github.com/SciTools/cartopy",
+    "by": "SciTools 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/cartopy/0.26.0/",
+    "links": [
+      {
+        "id": "earth-observation",
+        "reason": "解释卫星资料在地图展示中的形变。"
+      },
+      {
+        "id": "diagram-text",
+        "reason": "为地图补上投影和面积误差说明。"
+      }
+    ]
+  },
+  {
+    "id": "sw-geopy",
+    "domain": "society",
+    "title": "Geopy · 地理距离比较",
+    "en": "Geopy",
+    "summary": "在经纬度坐标间计算球面距离和椭球面测地距离。",
+    "question": "按直线距离分配服务点会忽略多少绕行？",
+    "test": "用模拟居民点计算最近站点，再与道路网络的最短路径排序对照。",
+    "tags": [
+      "开源软件",
+      "空间距离",
+      "geopy"
+    ],
+    "url": "https://github.com/geopy/geopy",
+    "by": "geopy 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/geopy/2.5.0/",
+    "links": [
+      {
+        "id": "route-access",
+        "reason": "量化直线距离近似造成的可达性误差。"
+      },
+      {
+        "id": "pantry-exchange",
+        "reason": "检查共享食品领取点的服务范围。"
+      }
+    ]
+  },
+  {
+    "id": "sw-pysal",
+    "domain": "society",
+    "title": "PySAL · 空间统计分析",
+    "en": "PySAL",
+    "summary": "按邻接关系构造空间权重并检验地区指标的聚集程度。",
+    "question": "教育资源稀缺的聚集区是否取决于邻居的定义？",
+    "test": "对公开地区汇总表分别使用接壤和最近邻权重，比较空间自相关系数。",
+    "tags": [
+      "开源软件",
+      "空间相关",
+      "pysal"
+    ],
+    "url": "https://github.com/pysal/pysal",
+    "by": "pysal 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/pysal/26.7/",
+    "links": [
+      {
+        "id": "ht-quality-education-for-all",
+        "reason": "为资源落差增加地域聚集视角。"
+      },
+      {
+        "id": "learning-access",
+        "reason": "找出可能连片缺少学习资源的地区。"
+      }
+    ]
+  },
+  {
+    "id": "sw-networkx",
+    "domain": "math",
+    "title": "NetworkX · 网络连通性分析",
+    "en": "NetworkX",
+    "summary": "在节点和边构成的网络上计算路径、连通分量和中心性。",
+    "question": "哪一条中转线路中断会使最多站点失去连接？",
+    "test": "在样例货运网络逐条移除线路，记录最大连通分量与绕行距离。",
+    "tags": [
+      "开源软件",
+      "图论",
+      "networkx"
+    ],
+    "url": "https://github.com/networkx/networkx",
+    "by": "networkx 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/networkx/3.7/",
+    "links": [
+      {
+        "id": "ht-resilient-low-carbon-logistics",
+        "reason": "定位运输网络的单点脆弱性。"
+      },
+      {
+        "id": "ht-self-healing-global-logistics",
+        "reason": "为重排路径提供无干预时的对照。"
+      }
+    ]
+  },
+  {
+    "id": "sw-statsmodels",
+    "domain": "math",
+    "title": "statsmodels · 时间序列与回归诊断",
+    "en": "statsmodels",
+    "summary": "拟合统计模型并检查残差、参数区间和样本外预测表现。",
+    "question": "需求模型在节假日后是否持续高估用量？",
+    "test": "按时间滚动划分训练与验证窗口，分工作日和节假日汇总预测残差。",
+    "tags": [
+      "开源软件",
+      "统计推断",
+      "statsmodels"
+    ],
+    "url": "https://github.com/statsmodels/statsmodels",
+    "by": "statsmodels 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/statsmodels/0.15.0/",
+    "links": [
+      {
+        "id": "ht-ai-demand-forecasts-and-digital-twins",
+        "reason": "给更复杂预测系统提供统计基线。"
+      },
+      {
+        "id": "demand-shift",
+        "reason": "核对错峰调度所依据的需求估计。"
+      }
+    ]
+  },
+  {
+    "id": "sw-arviz",
+    "domain": "math",
+    "title": "ArviZ · 贝叶斯模型诊断",
+    "en": "ArviZ",
+    "summary": "用后验样本检查采样收敛、参数区间和预测吻合度。",
+    "question": "换一个先验分布会显著改变气候敏感度的估计区间吗？",
+    "test": "在合成温度序列上比较两套先验，报告区间、有效样本数与收敛诊断。",
+    "tags": [
+      "开源软件",
+      "不确定性",
+      "arviz"
+    ],
+    "url": "https://github.com/arviz-devs/arviz",
+    "by": "arviz-devs 及贡献者",
+    "license": "Apache-2.0",
+    "citation": "https://pypi.org/project/arviz/1.4.0/",
+    "links": [
+      {
+        "id": "ht-climate-sensitivity-range",
+        "reason": "展示先验假设如何影响估计范围。"
+      },
+      {
+        "id": "ht-replication-crisis",
+        "reason": "让复核者检查参数估计是否稳定。"
+      }
+    ]
+  },
+  {
+    "id": "sw-cvxpy",
+    "domain": "math",
+    "title": "CVXPY · 凸优化建模",
+    "en": "CVXPY",
+    "summary": "用变量、约束和目标函数表达凸优化问题并调用求解器。",
+    "question": "保障每个服务点的最低供应量会增加多少运输成本？",
+    "test": "给四个站点设置模拟需求，逐步提高最低保障比例并记录最优成本和可行性。",
+    "tags": [
+      "开源软件",
+      "资源分配",
+      "cvxpy"
+    ],
+    "url": "https://github.com/cvxpy/cvxpy",
+    "by": "cvxpy 及贡献者",
+    "license": "Apache-2.0",
+    "citation": "https://pypi.org/project/cvxpy/1.10.0/",
+    "links": [
+      {
+        "id": "ht-secure-global-food-supply",
+        "reason": "评估公平分配与运输成本的取舍。"
+      },
+      {
+        "id": "pantry-exchange",
+        "reason": "模拟共享物资的分配规则。"
+      }
+    ]
+  },
+  {
+    "id": "sw-scikit-learn",
+    "domain": "computing",
+    "title": "scikit-learn · 机器学习基准试验",
+    "en": "scikit-learn",
+    "summary": "组合数据预处理、分类回归和交叉验证步骤。",
+    "question": "同一批材料的相近配方分入训练与测试后会高估多少准确度？",
+    "test": "比较随机切分与按材料家族分组切分时同一个回归器的绝对误差。",
+    "tags": [
+      "开源软件",
+      "模型评估",
+      "scikit-learn"
+    ],
+    "url": "https://github.com/scikit-learn/scikit-learn",
+    "by": "scikit-learn 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/scikit-learn/1.10.0/",
+    "links": [
+      {
+        "id": "ht-targeted-materials-prediction",
+        "reason": "检验模型对陌生材料家族的适用性。"
+      },
+      {
+        "id": "ht-replication-crisis",
+        "reason": "记录数据划分对结论的影响。"
+      }
+    ]
+  },
+  {
+    "id": "sw-scikit-fem",
+    "domain": "engineering",
+    "title": "scikit-fem · 有限元离散计算",
+    "en": "scikit-fem",
+    "summary": "在网格上组装方程并求解边界条件下的场分布。",
+    "question": "墙角热桥的峰值热流对网格粗细有多敏感？",
+    "test": "固定墙体截面和边界温度，逐级加密转角网格，检查总热流与峰值的收敛。",
+    "tags": [
+      "开源软件",
+      "传热",
+      "scikit-fem"
+    ],
+    "url": "https://github.com/kinnala/scikit-fem",
+    "by": "kinnala 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/scikit-fem/13.0.0/",
+    "links": [
+      {
+        "id": "ht-climate-neutral-construction",
+        "reason": "比较围护结构热损失的计算误差。"
+      }
+    ]
+  },
+  {
+    "id": "sw-pyvista",
+    "domain": "engineering",
+    "title": "PyVista · 三维场数据切片",
+    "en": "PyVista",
+    "summary": "在三维网格和体数据上生成切面、等值面和交互视图。",
+    "question": "一张固定截面会漏掉流场中哪些局部高值区？",
+    "test": "给样例速度场设同一阈值，对比一张截面、三向切片和等值面检出的连通区域数。",
+    "tags": [
+      "开源软件",
+      "体数据",
+      "pyvista"
+    ],
+    "url": "https://github.com/pyvista/pyvista",
+    "by": "pyvista 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/pyvista/0.49.3/",
+    "links": [
+      {
+        "id": "ht-predictable-turbulence",
+        "reason": "帮助定位需要回看原始速度场的区域。"
+      },
+      {
+        "id": "diagram-text",
+        "reason": "为三维科学图补充可核对的切面描述。"
+      }
+    ]
+  },
+  {
+    "id": "sw-pint",
+    "domain": "physics",
+    "title": "Pint · 物理量单位检查",
+    "en": "Pint",
+    "summary": "将单位绑定到数值并在计算中检查量纲和换算关系。",
+    "question": "两份能源表合并时哪些列容易把功率当成电量？",
+    "test": "准备含瓦、千瓦和千瓦时的样例表，在汇总前校验量纲并记录异常列。",
+    "tags": [
+      "开源软件",
+      "量纲",
+      "pint"
+    ],
+    "url": "https://github.com/hgrecco/pint",
+    "by": "hgrecco 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/pint/0.26.2/",
+    "links": [
+      {
+        "id": "ht-verified-science",
+        "reason": "在科学计算复核中增加单位核验。"
+      },
+      {
+        "id": "community-battery",
+        "reason": "检查容量、功率与用电时长的换算。"
+      }
+    ]
+  },
+  {
+    "id": "sw-bokeh",
+    "domain": "knowledge",
+    "title": "Bokeh · 联动数据视图",
+    "en": "Bokeh",
+    "summary": "让多张图共享同一批记录的选择状态。",
+    "question": "时间曲线上的离群峰值是否集中在一个观测站？",
+    "test": "把时间图与站点散点图联动，框选峰值后逐条核对入选记录的站号。",
+    "tags": [
+      "开源软件",
+      "交互探索",
+      "bokeh"
+    ],
+    "url": "https://github.com/bokeh/bokeh",
+    "by": "bokeh 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/bokeh/3.10.2/",
+    "links": [
+      {
+        "id": "sensor-drift",
+        "reason": "追查可疑偏差来自哪组传感器。"
+      },
+      {
+        "id": "claim-context",
+        "reason": "把图上判断关联到具体数据行。"
+      }
+    ]
+  },
+  {
+    "id": "sw-plotly",
+    "domain": "knowledge",
+    "title": "Plotly.py · 多维指标交互图",
+    "en": "Plotly.py",
+    "summary": "用交互式图表展示指标、时间和分类之间的关系。",
+    "question": "同一组地区在不同发展指标下会怎样改变排序？",
+    "test": "用公开地区汇总数据绘制平行坐标，切换指标后记录名次变化最大的地区。",
+    "tags": [
+      "开源软件",
+      "比较指标",
+      "plotly"
+    ],
+    "url": "https://github.com/plotly/plotly.py",
+    "by": "plotly 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/plotly/7.3.0/",
+    "links": [
+      {
+        "id": "ht-beyond-gdp-indicators-adopted",
+        "reason": "演示替换评价维度怎样影响结论。"
+      },
+      {
+        "id": "ht-measuring-beyond-gdp",
+        "reason": "为多维指标选择提供可复核的比较。"
+      }
+    ]
+  },
+  {
+    "id": "sw-jupyterlab",
+    "domain": "knowledge",
+    "title": "JupyterLab · 可执行研究笔记",
+    "en": "JupyterLab",
+    "summary": "把文字解释、计算单元和结果展示放进一份可重跑的研究笔记。",
+    "question": "从空白会话开始执行，论文中的图表还能生成吗？",
+    "test": "取一份附样例数据的笔记，重启内核后按顺序执行，核对关键表格和图中数值。",
+    "tags": [
+      "开源软件",
+      "结果复现",
+      "jupyterlab"
+    ],
+    "url": "https://github.com/jupyterlab/jupyterlab",
+    "by": "jupyterlab 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/jupyterlab/4.7.0/",
+    "links": [
+      {
+        "id": "reproduction",
+        "reason": "暴露依赖执行顺序的隐含状态。"
+      },
+      {
+        "id": "ht-verified-science",
+        "reason": "让读者逐步核对推导和结果。"
+      }
+    ]
+  },
+  {
+    "id": "sw-nbgrader",
+    "domain": "learning",
+    "title": "nbgrader · 编程作业复核",
+    "en": "nbgrader",
+    "summary": "在笔记本作业中组织题目、测试与人工评分记录。",
+    "question": "自动测试会把哪些等价解法判错？",
+    "test": "准备两种正确写法和两种常见错误，比较自动得分与教师盲评并修订测试。",
+    "tags": [
+      "开源软件",
+      "教学反馈",
+      "nbgrader"
+    ],
+    "url": "https://github.com/jupyter/nbgrader",
+    "by": "jupyter 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/nbgrader/0.9.6/",
+    "links": [
+      {
+        "id": "ht-ai-tutors-in-schools",
+        "reason": "提供可单独复核的评分参照。"
+      },
+      {
+        "id": "first-task",
+        "reason": "验证入门任务能否给出可靠反馈。"
+      }
+    ]
+  },
+  {
+    "id": "sw-sphinx",
+    "domain": "learning",
+    "title": "Sphinx · 课程文档构建",
+    "en": "Sphinx",
+    "summary": "从结构化文档生成带索引与交叉引用的本地网页。",
+    "question": "课程离线打包后，哪些章节会丢失必要的图例或引用？",
+    "test": "生成一套课程的本地站点，断网打开并抽查文内链接、插图和术语索引。",
+    "tags": [
+      "开源软件",
+      "离线阅读",
+      "sphinx"
+    ],
+    "url": "https://github.com/sphinx-doc/sphinx",
+    "by": "sphinx-doc 及贡献者",
+    "license": "BSD-2-Clause",
+    "citation": "https://pypi.org/project/sphinx/9.2.0/",
+    "links": [
+      {
+        "id": "offline-library",
+        "reason": "检验课程在断网条件下的可读性。"
+      },
+      {
+        "id": "course-update",
+        "reason": "用构建警告追查更新后失效的引用。"
+      }
+    ]
+  },
+  {
+    "id": "sw-manim",
+    "domain": "learning",
+    "title": "Manim · 数学过程演示",
+    "en": "Manim",
+    "summary": "把几何对象和公式推演编排成可重复生成的动画。",
+    "question": "逐步展示面积变换会改善学习者对公式的迁移使用吗？",
+    "test": "将同一推导做成静态图与分步演示，请两组学习者解一道新题并比较错误类型。",
+    "tags": [
+      "开源软件",
+      "数学教育",
+      "manim"
+    ],
+    "url": "https://github.com/ManimCommunity/manim",
+    "by": "ManimCommunity 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/manim/0.22.1/",
+    "links": [
+      {
+        "id": "retention",
+        "reason": "把分步演示与延迟回忆测验结合。"
+      },
+      {
+        "id": "ht-personal-tutor-for-everyone",
+        "reason": "提供可按学习进度拆分的数学示范。"
+      }
+    ]
+  },
+  {
+    "id": "sw-librosa",
+    "domain": "arts",
+    "title": "librosa · 声音事件与节奏分析",
+    "en": "librosa",
+    "summary": "从录音中提取频谱、起音和节拍等时间特征。",
+    "question": "只靠起音强度能定位多少需要描述的非语言声音？",
+    "test": "用自录的掌声、敲门声和环境底噪，比较候选起点与人工字幕时间的差值。",
+    "tags": [
+      "开源软件",
+      "声音档案",
+      "librosa"
+    ],
+    "url": "https://github.com/librosa/librosa",
+    "by": "librosa 及贡献者",
+    "license": "ISC",
+    "citation": "https://pypi.org/project/librosa/1.1.0/",
+    "links": [
+      {
+        "id": "sound-captions",
+        "reason": "辅助定位字幕里常漏掉的环境事件。"
+      }
+    ]
+  },
+  {
+    "id": "sw-nltk",
+    "domain": "arts",
+    "title": "NLTK · 文本语料统计",
+    "en": "NLTK",
+    "summary": "用分词、频次和上下文索引检查语料中的词汇分布。",
+    "question": "一份语言档案是否过度依赖少数主题的材料？",
+    "test": "对已授权并分词的文本按主题等量抽样，比较词汇覆盖率与低频词比例。",
+    "tags": [
+      "开源软件",
+      "语言记录",
+      "nltk"
+    ],
+    "url": "https://github.com/nltk/nltk",
+    "by": "nltk 及贡献者",
+    "license": "Apache-2.0",
+    "citation": "https://pypi.org/project/nltk/3.10.4/",
+    "links": [
+      {
+        "id": "ht-every-language-documented",
+        "reason": "量化档案中不同使用场景的覆盖。"
+      },
+      {
+        "id": "ht-saving-endangered-languages",
+        "reason": "帮助发现仍缺记录的词汇使用环境。"
+      }
+    ]
+  },
+  {
+    "id": "sw-spacy",
+    "domain": "arts",
+    "title": "spaCy · 文本标注流程",
+    "en": "spaCy",
+    "summary": "把分词、词性和实体识别组织成可逐步检查的文本处理流程。",
+    "question": "通用模型在地方历史文本中最容易漏掉哪些地名？",
+    "test": "抽取一批公共领域短句并手工标注，按旧称与新称分别计算地名召回率。",
+    "tags": [
+      "开源软件",
+      "语言技术",
+      "spacy"
+    ],
+    "url": "https://github.com/explosion/spaCy",
+    "by": "explosion 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/spacy/3.8.21/",
+    "links": [
+      {
+        "id": "ht-ai-for-low-resource-languages",
+        "reason": "衡量通用模型迁移到资料稀少语料的偏差。"
+      },
+      {
+        "id": "ht-ai-reads-archives-and-inscriptions",
+        "reason": "检查档案转写之后的地名索引。"
+      }
+    ]
+  },
+  {
+    "id": "sw-rapidfuzz",
+    "domain": "knowledge",
+    "title": "RapidFuzz · 相似题名匹配",
+    "en": "RapidFuzz",
+    "summary": "通过字符串相似度给题名或术语生成候选配对。",
+    "question": "自动合并参考文献时多高的阈值仍会误合并不同作品？",
+    "test": "造一组含错字、同名异作和简繁差异的题名对，逐档比较误合并和漏配数。",
+    "tags": [
+      "开源软件",
+      "档案去重",
+      "rapidfuzz"
+    ],
+    "url": "https://github.com/rapidfuzz/RapidFuzz",
+    "by": "rapidfuzz 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/rapidfuzz/4.0.1/",
+    "links": [
+      {
+        "id": "merge-risk",
+        "reason": "为人工复核建立候选阈值。"
+      },
+      {
+        "id": "ht-vetting-the-ai-paper-flood",
+        "reason": "辅助查找相近题名，保留独立判断。"
+      }
+    ]
+  },
+  {
+    "id": "sw-pytesseract",
+    "domain": "arts",
+    "title": "pytesseract · 档案文字识别接口",
+    "en": "pytesseract",
+    "summary": "在 Python 中调用 Tesseract，取回识别文字及位置等信息。",
+    "question": "校正扫描倾斜能让多少旧刊文字恢复可检索性？",
+    "test": "对公共领域印刷页分别在校正前后识别，按人工转写计算字符错误率。",
+    "tags": [
+      "开源软件",
+      "数字人文",
+      "pytesseract"
+    ],
+    "url": "https://github.com/madmaze/pytesseract",
+    "by": "madmaze 及贡献者",
+    "license": "Apache-2.0",
+    "citation": "https://pypi.org/project/pytesseract/0.3.13/",
+    "links": [
+      {
+        "id": "ht-ai-reads-archives-and-inscriptions",
+        "reason": "提供印刷档案文字识别的对照流程。"
+      },
+      {
+        "id": "ht-records-readable-for-centuries",
+        "reason": "检查纸面记录转为检索文本时的损失。"
+      }
+    ]
+  },
+  {
+    "id": "sw-captum",
+    "domain": "computing",
+    "title": "Captum · 模型归因分析",
+    "en": "Captum",
+    "summary": "为 PyTorch 模型计算输入特征对某次预测的归因。",
+    "question": "一幅图像换背景后，分类器的重要区域会跟着背景移动吗？",
+    "test": "固定前景并替换三种背景，比较分类分数与前景区域的归因占比。",
+    "tags": [
+      "开源软件",
+      "可解释性",
+      "captum"
+    ],
+    "url": "https://github.com/meta-pytorch/captum",
+    "by": "meta-pytorch 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/captum/0.9.0/",
+    "links": [
+      {
+        "id": "ht-ai-alignment-and-interpretability",
+        "reason": "检查判断依据是否随无关背景漂移。"
+      }
+    ]
+  },
+  {
+    "id": "sw-fairlearn",
+    "domain": "computing",
+    "title": "Fairlearn · 模型分组评估",
+    "en": "Fairlearn",
+    "summary": "按预先定义的群组比较模型误差与预测分布。",
+    "question": "总体准确率改善时会掩盖哪些群组的性能下降？",
+    "test": "用合成分类表比较两个模型，报告每组样本量、误报率和漏报率。",
+    "tags": [
+      "开源软件",
+      "算法公平",
+      "fairlearn"
+    ],
+    "url": "https://github.com/fairlearn/fairlearn",
+    "by": "fairlearn 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/fairlearn/0.16.0/",
+    "links": [
+      {
+        "id": "ht-reliable-honest-ai",
+        "reason": "揭示汇总分数遗漏的群组差异。"
+      },
+      {
+        "id": "missing-voices",
+        "reason": "检查小样本群体的表现是否被忽略。"
+      }
+    ]
+  },
+  {
+    "id": "sw-codecarbon",
+    "domain": "computing",
+    "title": "CodeCarbon · 计算能耗估计",
+    "en": "CodeCarbon",
+    "summary": "估算计算任务的用电和相关碳排放，结果依赖硬件与电力参数。",
+    "question": "缩短训练时间是否也会降低每次推理的估算能耗？",
+    "test": "同机重复两套模型训练与固定批次推理，分别记录耗时、估算用电和测量方法。",
+    "tags": [
+      "开源软件",
+      "绿色计算",
+      "codecarbon"
+    ],
+    "url": "https://github.com/mlco2/codecarbon",
+    "by": "mlco2 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/codecarbon/3.3.3/",
+    "links": [
+      {
+        "id": "ht-the-computing-energy-wall",
+        "reason": "比较计算性能提升背后的用电代价。"
+      },
+      {
+        "id": "ht-ai-accelerators-and-data-centers",
+        "reason": "为硬件比较补充单位任务能耗。"
+      }
+    ]
+  },
+  {
+    "id": "sw-dvc",
+    "domain": "knowledge",
+    "title": "DVC · 研究数据版本追踪",
+    "en": "DVC",
+    "summary": "记录数据文件与流水线步骤对应的版本信息。",
+    "question": "更换一批观测文件后哪些结论必须重算？",
+    "test": "搭一条清洗、统计与作图流水线，替换一个输入文件并核对被标记的下游步骤。",
+    "tags": [
+      "开源软件",
+      "版本控制",
+      "dvc"
+    ],
+    "url": "https://github.com/treeverse/dvc",
+    "by": "treeverse 及贡献者",
+    "license": "Apache-2.0",
+    "citation": "https://pypi.org/project/dvc/3.68.0/",
+    "links": [
+      {
+        "id": "evidence-pack",
+        "reason": "给证据包绑定输入版本。"
+      },
+      {
+        "id": "ht-verified-science",
+        "reason": "让复核者定位每次结论变动的输入。"
+      }
+    ]
+  },
+  {
+    "id": "sw-mlflow",
+    "domain": "knowledge",
+    "title": "MLflow · 实验运行记录",
+    "en": "MLflow",
+    "summary": "集中记录模型实验的参数、指标和输出文件。",
+    "question": "两个得分接近的模型是否只在特定随机种子下领先？",
+    "test": "对同一个公开小数据集各运行五次，保存配置并逐种子比较验证误差。",
+    "tags": [
+      "开源软件",
+      "可重复性",
+      "mlflow"
+    ],
+    "url": "https://github.com/mlflow/mlflow",
+    "by": "mlflow 及贡献者",
+    "license": "Apache-2.0",
+    "citation": "https://pypi.org/project/mlflow/3.19.0/",
+    "links": [
+      {
+        "id": "ht-replication-crisis",
+        "reason": "补齐只报告最佳运行遗漏的波动。"
+      },
+      {
+        "id": "reproduction",
+        "reason": "为复跑建立可查的实验台账。"
+      }
+    ]
+  },
+  {
+    "id": "sw-pooch",
+    "domain": "knowledge",
+    "title": "Pooch · 样例数据缓存",
+    "en": "Pooch",
+    "summary": "为科学数据文件维护来源地址、版本和本地缓存。",
+    "question": "重新下载的样例文件是否与原实验一致？",
+    "test": "为两个版本的公开样本建清单，分别在空缓存和旧缓存运行，核对载入版本。",
+    "tags": [
+      "开源软件",
+      "数据版本",
+      "pooch"
+    ],
+    "url": "https://github.com/fatiando/pooch",
+    "by": "fatiando 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/pooch/1.9.0/",
+    "links": [
+      {
+        "id": "reproduction",
+        "reason": "在重跑前确认样本版本。"
+      },
+      {
+        "id": "offline-branches",
+        "reason": "检查离线环境能否复用必要输入。"
+      }
+    ]
+  },
+  {
+    "id": "sw-pandera",
+    "domain": "computing",
+    "title": "Pandera · 数据表规则校验",
+    "en": "Pandera",
+    "summary": "声明列类型、取值范围和缺失规则，批量检查数据表。",
+    "question": "一次单位或字段变更会悄悄影响多少行数据？",
+    "test": "给合成观测表注入空值、越界数和列改名，对照预设错误表统计漏检项。",
+    "tags": [
+      "开源软件",
+      "数据清洗",
+      "pandera"
+    ],
+    "url": "https://github.com/unionai-oss/pandera",
+    "by": "unionai-oss 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/pandera/0.37.1/",
+    "links": [
+      {
+        "id": "evidence-pack",
+        "reason": "在贡献者提交表格时标明格式缺口。"
+      },
+      {
+        "id": "ht-verified-science",
+        "reason": "为独立复算提供输入检查。"
+      }
+    ]
+  },
+  {
+    "id": "sw-hypothesis",
+    "domain": "computing",
+    "title": "Hypothesis · 性质测试",
+    "en": "Hypothesis",
+    "summary": "按给定约束生成测试输入并缩小失败样例。",
+    "question": "两个离线分支合并后会遗失任一方独有的证据吗？",
+    "test": "生成带重复和乱序记录的两份列表，检查合并结果是否保留全部独立来源。",
+    "tags": [
+      "开源软件",
+      "软件验证",
+      "hypothesis"
+    ],
+    "url": "https://github.com/HypothesisWorks/hypothesis",
+    "by": "HypothesisWorks 及贡献者",
+    "license": "MPL-2.0",
+    "citation": "https://pypi.org/project/hypothesis/6.179.0/",
+    "links": [
+      {
+        "id": "offline-branches",
+        "reason": "复现人工不易想到的更新顺序。"
+      },
+      {
+        "id": "merge-risk",
+        "reason": "把失败组合缩成能读懂的反例。"
+      }
+    ]
+  },
+  {
+    "id": "sw-pymatgen",
+    "domain": "physics",
+    "title": "pymatgen · 晶体结构分析",
+    "en": "pymatgen",
+    "summary": "读取晶体结构并比较晶格、组成与局部配位。",
+    "question": "同一晶体换了晶胞表示会在候选库中重复出现吗？",
+    "test": "给样例晶体构造等价晶胞，改变匹配容差，核对重复与误合并的比例。",
+    "tags": [
+      "开源软件",
+      "材料学",
+      "pymatgen"
+    ],
+    "url": "https://github.com/materialsproject/pymatgen",
+    "by": "materialsproject 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/pymatgen/2026.10.24/",
+    "links": [
+      {
+        "id": "ht-ai-discovers-new-materials",
+        "reason": "复核候选材料的新颖性。"
+      },
+      {
+        "id": "ht-materials-made-to-order",
+        "reason": "为目标结构检索削减重复候选。"
+      }
+    ]
+  },
+  {
+    "id": "sw-phonopy",
+    "domain": "physics",
+    "title": "Phonopy · 晶格振动分析",
+    "en": "Phonopy",
+    "summary": "从位移与受力数据计算晶格振动频率和声子谱。",
+    "question": "候选晶体中的低频异常是否来自模拟单元过小？",
+    "test": "比较两种超胞尺寸的公开受力样例，检查同一波矢处的最低频率。",
+    "tags": [
+      "开源软件",
+      "声子",
+      "phonopy"
+    ],
+    "url": "https://github.com/phonopy/phonopy",
+    "by": "phonopy 及贡献者",
+    "license": "BSD-3-Clause",
+    "citation": "https://pypi.org/project/phonopy/4.16.0/",
+    "links": [
+      {
+        "id": "ht-targeted-materials-prediction",
+        "reason": "复核候选晶体的动力学稳定性线索。"
+      }
+    ]
+  },
+  {
+    "id": "sw-build123d",
+    "domain": "engineering",
+    "title": "build123d · 参数化零件设计",
+    "en": "build123d",
+    "summary": "用可调尺寸和几何操作定义三维实体零件。",
+    "question": "改动一种连接件的板厚会破坏哪些装配间隙？",
+    "test": "生成三个板厚版本，对配套零件执行相交检查并列出冲突体积。",
+    "tags": [
+      "开源软件",
+      "数字制造",
+      "build123d"
+    ],
+    "url": "https://github.com/build123d/build123d",
+    "by": "build123d 及贡献者",
+    "license": "Apache-2.0",
+    "citation": "https://pypi.org/project/build123d/0.15.0/",
+    "links": [
+      {
+        "id": "ht-3d-printing-in-production",
+        "reason": "在打印前比较尺寸改动造成的干涉。"
+      },
+      {
+        "id": "ht-a-world-without-waste",
+        "reason": "减少试制时可以提前发现的材料浪费。"
+      }
+    ]
+  },
+  {
+    "id": "sw-open3d",
+    "domain": "engineering",
+    "title": "Open3D · 点云配准",
+    "en": "Open3D",
+    "summary": "对三维点云做抽样、对齐和几何距离估计。",
+    "question": "稀疏扫描能保留多少地形边缘细节？",
+    "test": "对同一块授权地形点云做三档降采样，配准回原始数据后比较边缘误差。",
+    "tags": [
+      "开源软件",
+      "三维测量",
+      "open3d"
+    ],
+    "url": "https://github.com/isl-org/Open3D",
+    "by": "isl-org 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/open3d/0.20.0/",
+    "links": [
+      {
+        "id": "ht-lidar-maps-hidden-ancient-cities",
+        "reason": "检验激光测绘中细节保留程度。"
+      },
+      {
+        "id": "local-terrain",
+        "reason": "量化简化地形的几何损失。"
+      }
+    ]
+  },
+  {
+    "id": "sw-trimesh",
+    "domain": "engineering",
+    "title": "Trimesh · 三角网格检查",
+    "en": "Trimesh",
+    "summary": "读取三角网格并检查封闭性、连通性和体积。",
+    "question": "一个缺面会让材料用量估算偏离多少？",
+    "test": "从已知体积的模型依次删去不同位置的三角面，核对封闭性警告和体积读数。",
+    "tags": [
+      "开源软件",
+      "三维打印",
+      "trimesh"
+    ],
+    "url": "https://github.com/mikedh/trimesh",
+    "by": "mikedh 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/trimesh/5.2.6/",
+    "links": [
+      {
+        "id": "ht-3d-printing-in-production",
+        "reason": "在切片前发现模型几何缺陷。"
+      }
+    ]
+  },
+  {
+    "id": "sw-meshio",
+    "domain": "engineering",
+    "title": "meshio · 仿真网格格式转换",
+    "en": "meshio",
+    "summary": "在多种网格文件格式间读写节点、单元和关联数据。",
+    "question": "把旧仿真文件迁移到新格式会丢掉边界分组吗？",
+    "test": "对含两个边界组的网格做往返转换，按坐标与单元集合核对标签。",
+    "tags": [
+      "开源软件",
+      "数据互通",
+      "meshio"
+    ],
+    "url": "https://github.com/nschloe/meshio",
+    "by": "nschloe 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/meshio/5.3.5/",
+    "links": [
+      {
+        "id": "ht-avoiding-a-digital-dark-age",
+        "reason": "检查历史仿真资料能否长期读取。"
+      },
+      {
+        "id": "ht-records-readable-for-centuries",
+        "reason": "用可复算的结构对比检验格式迁移。"
+      }
+    ]
+  },
+  {
+    "id": "sw-xesmf",
+    "domain": "ecology",
+    "title": "xESMF · 气候网格重映射",
+    "en": "xESMF",
+    "summary": "把不同网格上的气候变量重映射到共同分辨率。",
+    "question": "区域降水总量在换网格后还能守恒吗？",
+    "test": "对同一片流域比较双线性与守恒插值前后的面积加权降水总量。",
+    "tags": [
+      "开源软件",
+      "气候资料",
+      "xesmf"
+    ],
+    "url": "https://github.com/pangeo-data/xESMF",
+    "by": "pangeo-data 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/xesmf/0.9.2/",
+    "links": [
+      {
+        "id": "ht-ai-weather-models",
+        "reason": "定位预报评估中由网格转换引入的误差。"
+      },
+      {
+        "id": "wetland-water",
+        "reason": "减少估算流域水量时的尺度偏差。"
+      }
+    ]
+  },
+  {
+    "id": "sw-tsfresh",
+    "domain": "computing",
+    "title": "tsfresh · 时间序列特征提取",
+    "en": "tsfresh",
+    "summary": "将连续测量窗口转换为可比较的统计特征。",
+    "question": "波动加大能否区分系统转变和短时噪声？",
+    "test": "构造已知转折点与纯噪声两组序列，按滑窗提取特征并统计提前量和误报率。",
+    "tags": [
+      "开源软件",
+      "早期信号",
+      "tsfresh"
+    ],
+    "url": "https://github.com/blue-yonder/tsfresh",
+    "by": "blue-yonder 及贡献者",
+    "license": "MIT",
+    "citation": "https://pypi.org/project/tsfresh/0.22.0/",
+    "links": [
+      {
+        "id": "ht-tipping-point-early-warning",
+        "reason": "先在已知对照上筛选预警指标。"
+      },
+      {
+        "id": "ht-predicting-tipping-points",
+        "reason": "检验候选信号的假阳性比例。"
+      }
+    ]
+  },
+  {
+    "id": "sw-xgboost",
+    "domain": "computing",
+    "title": "XGBoost · 梯度提升树预测",
+    "en": "XGBoost",
+    "summary": "在表格数据上训练逐轮修正预测误差的树模型。",
+    "question": "增加天气特征能改善陌生地区的用电预测吗？",
+    "test": "按地区留出测试集，对比仅用历史用电与加入天气后的峰值误差。",
+    "tags": [
+      "开源软件",
+      "需求预测",
+      "xgboost"
+    ],
+    "url": "https://github.com/dmlc/xgboost",
+    "by": "dmlc 及贡献者",
+    "license": "Apache-2.0",
+    "citation": "https://pypi.org/project/xgboost/3.5.0/",
+    "links": [
+      {
+        "id": "ht-ai-demand-forecasts-and-digital-twins",
+        "reason": "测试额外观测对需求预测的实际贡献。"
+      },
+      {
+        "id": "ht-stable-100-renewable-grid",
+        "reason": "为电力调度估算负荷预测偏差。"
+      }
+    ]
+  }
+]

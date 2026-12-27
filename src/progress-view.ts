@@ -1,3 +1,4 @@
+import { resources, collections, collectionOf } from './resources'
 import { assessment, progressOf, stages } from './progress'
 import { domains, type Domain, type Idea } from './model'
 import { browse, allPeriods } from './browse'
@@ -14,6 +15,8 @@ type Project = (typeof projects)[keyof typeof projects]
 const teams = new Map<string, Project>(Object.entries(projects))
 
 export function statusMark(n: Idea) {
+  const category = collectionOf(n.id)
+  if (category) return `<b class="status-mark" style="--tint:#28776a">${collections[category]}</b>`
   const key = progressOf(n)
   return key === 'unknown'
     ? ''
@@ -76,7 +79,10 @@ export function progressView(domain: Domain | null, active: string) {
   const temporal = browse.axis === 'era'
   const row = temporal ? browse.era : domain
   const rows = temporal ? [...eraKeys, 'undated'] : domains
-  const { streams, unknown } = summarize(index.data.nodes, temporal)
+  const { streams, unknown } = summarize(
+    index.data.nodes.filter((n) => !resources.has(n.id)),
+    temporal,
+  )
   const stage = outcomes.find((s) => s === browse.stage)
   const total = streams.reduce((n, s) => n + s.nodes.length, 0)
   const selected = streams

@@ -6,7 +6,7 @@
 
 | 用途 | 当前实现 | 验证入口 |
 | --- | --- | --- |
-| 检索与关联 | MiniSearch 在浏览器内检索中英文关键词。Cytoscape.js 以无界面模式计算关联路径。 | [索引与图算法](../src/atlas.ts) · [图谱和检索测试](../tests/atlas.test.ts) |
+| 检索与关联 | MiniSearch 在浏览器内检索中英文关键词。广度优先搜索直接在已有邻接表上计算关联路径。 | [索引与图算法](../src/atlas.ts) · [图谱和检索测试](../tests/atlas.test.ts) |
 | 本地协作 | Zod 校验记录和导入文件。应用重放分叉、修订、关联及证据，遇到并行覆盖时保留本地记录。 | [贡献记录](contributions.md) · [交换测试](../tests/contributions.test.ts) |
 | 光伏移峰 | simple-statistics 计算一天的购电量、峰值和波动。 | [实验设计及输入](experiment.md) · [逐时平衡测试](../tests/experiment.test.ts) |
 

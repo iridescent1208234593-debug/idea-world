@@ -34,10 +34,15 @@ import reserved from '../LICENSE.md?raw'
 import techLicense from '../docs/licenses/TechTree-MIT.txt?raw'
 import thirdParty from '../THIRD-PARTY.txt?raw'
 import './spirit.css'
+import { frontier } from './frontier'
+import { firstGoal, keys, emptyCamera } from './constellation'
+import { attachOrbit } from './orbit'
+import { linkedResources } from './resources'
+import './frontier.css'
 const logo = 'data:image/svg+xml,' + encodeURIComponent(mark)
 
 document.querySelector<HTMLLinkElement>('#favicon')!.href = logo
-type Page = 'home' | 'sources' | 'map' | 'list' | 'timeline' | 'tree' | 'progress' | 'work'
+type Page = 'frontier' | 'home' | 'sources' | 'map' | 'list' | 'timeline' | 'tree' | 'progress' | 'work'
 const app = document.querySelector<HTMLElement>('#app')!
 const modal = document.querySelector<HTMLDialogElement>('#modal')!
 let page: Page = 'home',
@@ -46,6 +51,9 @@ let page: Page = 'home',
   active = '',
   tab = 'idea'
 let map: ReturnType<typeof attachMap> | undefined
+let focus = firstGoal,
+  lastGoal = firstGoal
+const camera = emptyCamera()
 let webRoute = false
 let from = ''
 let sourceFilter = 'implementation'
@@ -82,6 +90,8 @@ function toolbar() {
     <div class="matches" hidden></div>
   </div>
   <div class="tools">
+  ${page === 'frontier' ? `<div class="switch-orbits"><button data-aim="${esc(lastGoal)}" aria-pressed="${!keys.includes(focus)}">探索目标</button><button data-aim="all" aria-pressed="${keys.includes(focus)}">全部资源</button></div>` : ''}
+  ${page === 'map' ? `<button class="path ghost" data-page="frontier" aria-label="未来星图">${icon('Orbit', 18)}<span>未来星图</span></button>` : ''}
    ${
      page === 'timeline' || page === 'tree'
        ? `<div class="tabs mode">
@@ -107,6 +117,7 @@ function rememberView() {
   const state = new URLSearchParams()
   if (page !== 'home') state.set('view', page)
   if (active) state.set('idea', active)
+  if (page === 'frontier') state.set('focus', focus)
   if (domain) state.set('domain', domain)
   if (page === 'tree' && webRoute) state.set('trail', 'web')
   if (page === 'tree' && active && from) state.set('from', from)
@@ -123,16 +134,27 @@ function restore() {
   const id = primary(state.get('idea') || '')
   active = index.byId.has(id) ? id : ''
   const next = state.get('view') as Page
-  page = ['map', 'list', 'timeline', 'tree', 'progress', 'work', 'sources'].includes(next)
+  page = ['map', 'list', 'timeline', 'tree', 'progress', 'work', 'sources', 'frontier'].includes(next)
     ? next
     : active
       ? 'map'
       : 'home'
   webRoute = page === 'tree' && state.get('trail') === 'web'
   from = state.get('from') || ''
+  if (page === 'frontier') {
+    const key = state.get('focus') || firstGoal
+    focus =
+      keys.includes(key) ||
+      (index.byId.has(key) &&
+        (linkedResources.has(key) || index.links(key).some((e) => e.type === 'depends_on' && e.from === key)))
+        ? key
+        : firstGoal
+    if (!keys.includes(focus)) lastGoal = focus
+    Object.assign(camera, emptyCamera())
+  }
   if (active && page === 'work') page = 'map'
   const group = state.get('domain') as Domain
-  domain = domains.includes(group) ? group : null
+  domain = domains.includes(group) && (page !== 'frontier' || keys.includes(focus)) ? group : null
   if (page === 'progress') {
     if (browse.stage === 'unknown' || browse.stage === 'known') browse.stage = ''
     if (browse.axis === 'era') domain = null
@@ -182,7 +204,10 @@ function render(track = true, top = false) {
   document
     .querySelectorAll('nav button')
     .forEach((b) =>
-      b.classList.toggle('active', b.getAttribute('data-page') === (page === 'timeline' ? 'tree' : page)),
+      b.classList.toggle(
+        'active',
+        b.getAttribute('data-page') === (page === 'frontier' ? 'map' : page === 'timeline' ? 'tree' : page),
+      ),
     )
   document.querySelector('#total')!.textContent = records.length ? String(records.length) : ''
   if (page === 'home') {
@@ -202,27 +227,35 @@ function render(track = true, top = false) {
     <button aria-label="放大" data-do="in">${icon('Plus')}</button><i></i><button aria-label="居中" data-do="fit">${icon('Maximize')}</button></div>
     <div class="map-hint">${icon('MousePointer2', 14)}拖动旋转　·　按住 Shift 拖动平移　·　滚轮缩放</div>`
   view.className = page + (n ? ' has-detail' : '')
+  const space = page === 'frontier' ? frontier(focus, domain, active) : null
+  const oldStars = samePage && !top ? view.querySelector('.star-list')?.scrollTop : 0
   const tree = page === 'tree' ? worldTree(domain, active, webRoute, from) : null
   view.innerHTML = `<div class="workspace">
  ${
    tree
      ? toolbar() + tree.content
-     : page === 'progress'
-       ? toolbar() + progressView(domain, active)
-       : page === 'work'
-         ? contributions()
-         : toolbar() +
-           (page === 'map' && n ? '' : filters()) +
-           (page === 'map'
-             ? board
-             : page === 'timeline'
-               ? timeline(domain)
-               : page === 'sources'
-                 ? library(domain, sourceFilter)
-                 : database(domain, kind, active))
+     : space
+       ? toolbar() + space.content
+       : page === 'progress'
+         ? toolbar() + progressView(domain, active)
+         : page === 'work'
+           ? contributions()
+           : toolbar() +
+             (page === 'map' && n ? '' : filters()) +
+             (page === 'map'
+               ? board
+               : page === 'timeline'
+                 ? timeline(domain)
+                 : page === 'sources'
+                   ? library(domain, sourceFilter)
+                   : database(domain, kind, active))
  }
  <button class="about" data-do="about">${icon('CircleHelp', 16)} <span>关于点子世界</span></button>
  </div>${n ? detail(n, tab, page, tree?.context) : ''}`
+  if (space) {
+    view.querySelector('.star-list')!.scrollTop = oldStars ?? 0
+    map = attachOrbit(view, space.scene, camera, active, openIdea)
+  }
   if (tree) map = attachTree(view, tree, openIdea)
   if (page === 'progress') attachFlows(view, selectFlow)
   const side = view.querySelector<HTMLElement>('.filters')
@@ -303,6 +336,14 @@ function openIdea(id: string, nextTab = 'idea', via = '') {
   }
   render()
 }
+function explore(key: string) {
+  modal.close()
+  page = 'frontier'
+  focus = key
+  if (!keys.includes(key)) lastGoal = key
+  Object.assign(camera, emptyCamera())
+  reset()
+}
 function reset() {
   resetCamera()
   webRoute = false
@@ -324,7 +365,7 @@ function about() {
     heading('关于点子世界') +
       `
  <div class="info"><p>点子可以像代码一样分叉。选一个问题，提出另一条路线，再把验证结果或失败记录留给下一个人。</p>
- <p>当前有 ${index.data.nodes.length} 个点子、${index.data.edges.length} 条关系和 ${index.data.evidence.length} 项来源及证据。每种颜色代表一个领域。点的大小反映关联数量，选中点子可以查看具体关系与依据。</p>
+ <p>当前有 ${index.data.nodes.length} 个节点、${index.data.edges.length} 条关系和 ${index.data.evidence.length} 项来源及证据。点子图谱按领域着色。未来星图可从目标追到前置技术和可用资源，也可以按学科查看全部研究资源。</p>
  <p>个人操作保存在这台设备的浏览器中。导出 JSON 可离线交换记录。GitHub 提案需由你手动确认。</p>
  <button class="lab" data-do="lab">${icon('SlidersHorizontal')} 试一试光伏移峰实验 ${icon('ArrowUpRight')}</button>
  <p>© 2026 佳霖 · iridescently 和贡献者。原创代码按 AGPL-3.0-only 开源，原创图谱文字按 ${external('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')} 开放，均允许依许可商用。品牌和个人标识另行保留，第三方资料遵循各自许可。</p>
@@ -349,6 +390,12 @@ function record(draft: Draft) {
 }
 function run(action: string) {
   switch (action) {
+    case 'stars': {
+      const drawer = view.querySelector('.star-menu')!
+      const shown = drawer.classList.toggle('expanded')
+      drawer.querySelector('.toggle-stars')!.setAttribute('aria-expanded', String(shown))
+      break
+    }
     case 'fullscreen':
       if (document.fullscreenElement) document.exitFullscreen()
       else document.documentElement.requestFullscreen().catch(() => toast('当前浏览器不支持全屏。'))
@@ -454,7 +501,8 @@ document.addEventListener('click', (e) => {
   if (!b) return
   const d = b.dataset
   try {
-    if (d.page) {
+    if (d.aim || d.page === 'frontier') explore(d.aim || lastGoal)
+    else if (d.page) {
       page = d.page as Page
       sourceFilter = 'implementation'
       reset()
@@ -549,6 +597,7 @@ document.addEventListener('click', (e) => {
       openIdea(d.id, 'idea', d.from)
     } else if (d.domain !== undefined) {
       webRoute = false
+      if (page === 'frontier') Object.assign(camera, emptyCamera())
       domain = (d.domain as Domain) || null
       active = ''
       browse.p = 0
@@ -600,6 +649,17 @@ document.addEventListener('click', (e) => {
 
 document.addEventListener('change', (e) => {
   const el = e.target as HTMLSelectElement
+  if (el.id === 'focus-atlas') {
+    explore(el.value)
+    return
+  }
+  if (el.id === 'focus-domain') {
+    domain = (el.value as Domain) || null
+    Object.assign(camera, emptyCamera())
+    active = ''
+    render(true, true)
+    return
+  }
   if (el.dataset.browse) {
     const key = el.dataset.browse as 'feed' | 'group' | 'era' | 'stage' | 'links' | 'p' | 'ring'
     if (key === 'era' || key === 'stage') webRoute = false

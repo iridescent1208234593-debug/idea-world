@@ -1,3 +1,5 @@
+import { resources, collectionCounts } from './resources'
+import { resourceNote } from './resource-view'
 import { dated, chooseProvider, historical, paging, pageOf, feedNotes, dossier } from './browse'
 import { provenance, formatYear, sourceCounts } from './corpus'
 import { kinds, topic, relations, references } from './catalog'
@@ -92,7 +94,7 @@ export function detail(n: Idea, tab: string, page: string, context = '') {
   const refs = provenance.get(n.id)
   const year = page === 'timeline' || page === 'tree' ? dated(n).year : n.year
   const tabs = {
-    idea: refs ? '条目' : '构想',
+    idea: resources.has(n.id) ? '资源' : refs ? '条目' : '构想',
     links: '关联 ' + edges.length,
     evidence: '证据 ' + sources.length,
     log: '记录 ' + history.length,
@@ -107,7 +109,7 @@ export function detail(n: Idea, tab: string, page: string, context = '') {
    <section><h3>${icon('Focus')}最小验证步骤</h3><p>${esc(n.test)}</p></section>
    ${lab ? `<button data-do="lab" class="lab">${icon('SlidersHorizontal')} 试一试光伏移峰实验 ${icon('ArrowUpRight')}</button>` : ''}
    <div class="tags">${n.tags.map((tag) => `<button data-search="${esc(tag)}"># ${esc(tag)}</button>`).join('')}</div>
-   <div class="inline"><button class="ghost" data-edit="revise">${icon('Pencil')}修订</button><button class="ghost" data-edit="link">${icon('Link2')}关联点子</button><button class="ghost" data-do="path">${icon('Route')}找路径</button></div>`
+   <div class="inline">${resources.has(n.id) ? '' : `<button class="ghost" data-edit="revise">${icon('Pencil')}修订</button>`}<button class="ghost" data-edit="link">${icon('Link2')}关联点子</button><button class="ghost" data-do="path">${icon('Route')}找路径</button></div>`
   } else if (tab === 'links') {
     body =
       `<button class="ghost" data-edit="link">${icon('Link2')}关联点子</button>` +
@@ -138,7 +140,7 @@ export function detail(n: Idea, tab: string, page: string, context = '') {
       history.map(historyRow).join('') +
       (/^local-[a-f0-9]{32}$/.test(n.id)
         ? ''
-        : refs
+        : refs || resources.has(n.id)
           ? '<p class="hint">开放数据 · open-2026-12</p>'
           : '<p class="hint">初始图谱 · atlas-0.2</p>')
   }
@@ -149,7 +151,7 @@ export function detail(n: Idea, tab: string, page: string, context = '') {
     <div class="detail-tabs">${Object.entries(tabs)
       .map(([k, v]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${v}</button>`)
       .join('')}</div>
-    <div class="detail-body">${tab === 'idea' ? context + progressNote(n) : ''}${body}</div>
+    <div class="detail-body">${tab === 'idea' ? context + (resources.has(n.id) ? '' : progressNote(n)) + resourceNote(n.id) : ''}${body}</div>
     <footer><button data-edit="fork" class="primary">${icon('GitFork')}分叉方案</button><button data-edit="evidence" class="ghost">${icon('FilePlus2')}补充证据</button></footer>
  </aside>`
 }
@@ -177,10 +179,11 @@ export function library(filter: Domain | null, category: string) {
     category === 'other' ? e.kind !== 'implementation' && e.kind !== 'reference' : e.kind === category,
   )
   const tabs = { implementation: '项目与实现', reference: '参考资料', other: '实验与证据', feeds: '开放数据' }
-  return `<article class="page library"><div class="heading"><h1>项目与资料 <small>${category === 'feeds' ? sourceCounts.size : items.length}</small></h1>
+  return `<article class="page library"><div class="heading"><h1>项目与资料 <small>${category === 'feeds' ? sourceCounts.size + collectionCounts.size : items.length}</small></h1>
  <div class="tabs">${Object.entries(tabs)
    .map(([k, v]) => `<button data-source-kind="${k}" class="${k === category ? 'on' : ''}">${v}</button>`)
    .join('')}</div></div>
+ <button class="open-frontier" data-page="frontier">${icon('Orbit')} 未来星图 · 三维浏览 ${resources.size.toLocaleString('zh-CN')} 个研究资源 ${icon('ArrowUpRight', 15)}</button>
  ${category === 'feeds' ? feedNotes() : '<p>点击相关条目进入详情。外部项目与资料按各自许可使用。</p>' + paging(items.length)}
  ${
    category === 'feeds'

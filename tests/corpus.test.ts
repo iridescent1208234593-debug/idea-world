@@ -1,3 +1,4 @@
+import { resourceGraph } from '../src/resources'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import bridges from '../content/open/bridges.json'
@@ -71,7 +72,11 @@ describe('开放资料索引', () => {
       classified_as: 13707,
       related_to: 11212,
     })
-    expect([seed.nodes.length, seed.edges.length, seed.evidence.length]).toEqual([13601, 33639, 14121])
+    expect([seed.nodes.length, seed.edges.length, seed.evidence.length]).toEqual([
+      13601 + resourceGraph.nodes.length,
+      33639 + resourceGraph.edges.length,
+      14121 + resourceGraph.evidence.length,
+    ])
   })
 
   it('逐条核对独立的原始文件，保留标题、出处、授权和全部原始关系的方向', () => {

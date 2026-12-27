@@ -162,7 +162,7 @@ header nav :focus-visible {
   border-radius: 8px;
 }
 #view:is(.list, .timeline, .sources, .work),
-#view:is(.map, .progress, .tree) :is(.detail, .matches),
+#view:is(.map, .progress, .tree, .frontier) :is(.detail, .matches),
 dialog {
   --bg: #f6f2e7;
   --glass: #fffdf6;

@@ -1,3 +1,5 @@
+import { resourceFeeds } from './resource-view'
+import { collections, collectionOf } from './resources'
 import { type Idea, type Domain } from './model'
 import {
   dateOf,
@@ -18,6 +20,7 @@ import './browse.css'
 const sources: Record<string, string> = {
   '': '全部数据源',
   native: '点子世界原创',
+  ...collections,
   ...Object.fromEntries(Object.entries(providers).map(([key, v]) => [key, v[0]])),
 }
 export const pageSize = 50
@@ -50,6 +53,8 @@ function accepts(r: Reference) {
 }
 export function eligible(n: Idea) {
   const refs = provenance.get(n.id)
+  const category = collectionOf(n.id)
+  if (category) return !browse.feed || category === browse.feed
   return browse.feed === 'native' ? !refs : !browse.feed || !!refs?.some(accepts)
 }
 export function scope(domain: Domain | null) {
@@ -64,6 +69,7 @@ export function dated(n: Idea) {
   return { ...n, year: raw?.year }
 }
 export function inScope(n: Idea, period = browse.era) {
+  if (browse.stage && collectionOf(n.id)) return false
   const original = index.byId.get(n.id) ?? n
   const match =
     browse.stage === 'known'
@@ -92,7 +98,14 @@ export function chooseProvider(time = false) {
       for (const row of group) if (providerOf(row.id) === browse.feed) categories.add(subject(row))
   }
   const feed =
-    '<select aria-label="数据来源" data-browse="feed">' + options(sources, browse.feed) + '</select>'
+    '<select aria-label="数据来源" data-browse="feed">' +
+    options(
+      time
+        ? Object.fromEntries(Object.entries(sources).filter(([key]) => !Object.hasOwn(collections, key)))
+        : sources,
+      browse.feed,
+    ) +
+    '</select>'
   const groups = categories.size
     ? '<select aria-label="来源分类" data-browse="group">' +
       options(
@@ -184,6 +197,7 @@ export function pageOf<T>(items: T[], key: 'p' | 'links' = 'p') {
 }
 export function feedNotes() {
   return (
+    resourceFeeds() +
     '<div class="feeds">' +
     [...sourceCounts]
       .map(([code, count]) => {
